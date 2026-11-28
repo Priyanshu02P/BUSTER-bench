@@ -1,0 +1,21 @@
+# core (enough for DRY_RUN = True)
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+scipy
+tqdm
+ipykernel
+jupyter
+ipywidgets
+# real runs
+datasets
+torch
+transformers
+accelerate
+bitsandbytes      # 4-bit (32B)
+# optional
+vllm              # fast serving for 14B/32B and the full fold
+gliner            # stage-1 candidates for Format B (1.4 realistic test, 1.1 if Format B is chosen)
+pytest
