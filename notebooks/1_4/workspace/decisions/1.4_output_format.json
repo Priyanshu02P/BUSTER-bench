@@ -1,0 +1,28 @@
+{
+ "hypothesis": "1.4",
+ "chosen_format": "A",
+ "reason": "Format B gain -3.5 [-6.6, -0.4] points does not meet the \u22652-point / CI>0 rule using B \u00b7 stage-1 candidates.",
+ "oracle_ceiling_f1": 0.482903981264637,
+ "share_docs_with_conflict_fold5": 0.022546419098143235,
+ "share_mentions_in_conflicts_fold5": 0.00984866682680759,
+ "b_minus_a_typed_f1": {
+  "point": -0.034894813437079564,
+  "lo": -0.06551280318579009,
+  "hi": -0.004156081915846526,
+  "variant": "B \u00b7 stage-1 candidates"
+ },
+ "b_supported": false,
+ "provisional_because_oracle_candidates_only": false,
+ "candidates_for_B": "stage1",
+ "stage1_recall_ceiling": 0.6180811808118081,
+ "parse_failure_rate": {
+  "A \u00b7 text+label": 0.05714285714285714,
+  "B \u00b7 oracle candidates": 0.06015037593984962,
+  "B \u00b7 stage-1 candidates": 0.13636363636363635
+ },
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "n_documents": 100,
+ "evaluator_version": "1.0.0",
+ "dry_run": false,
+ "timestamp": "2026-11-29 10:00:53"
+}
