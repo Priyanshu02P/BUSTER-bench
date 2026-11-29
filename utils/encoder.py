@@ -112,7 +112,23 @@ def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc]
     va_dl = DataLoader(va_w, batch_size=cfg.micro_batch * 2, shuffle=False, collate_fn=col)
 
     model = AutoModelForTokenClassification.from_pretrained(
-        cfg.model_name, num_labels=len(BIO_LABELS), id2label=dict(enumerate(BIO_LABELS)), label2id=L2I).to(device)
+        cfg.model_name, num_labels=len(BIO_LABELS), id2label=dict(enumerate(BIO_LABELS)), label2id=L2I
+    ).to(device)
+
+    # Kaggle dual-T4: replicate the encoder on both GPUs and split each batch.
+    # Keep a single optimizer over the wrapped model; DataParallel gathers the
+    # per-device scalar losses into a vector, so reduce them before backward.
+    use_data_parallel = (
+        device.startswith("cuda")
+        and torch.cuda.device_count() > 1
+        and not isinstance(model, torch.nn.DataParallel)
+    )
+    if use_data_parallel:
+        device_ids = list(range(torch.cuda.device_count()))
+        model = torch.nn.DataParallel(model, device_ids=device_ids, output_device=device_ids[0])
+        if verbose:
+            gpu_names = [torch.cuda.get_device_name(i) for i in device_ids]
+            print(f"  DataParallel enabled on {len(device_ids)} GPUs: {gpu_names}")
     no_decay = ("bias", "LayerNorm.weight")
     groups = [{"params": [p for n, p in model.named_parameters() if not any(x in n for x in no_decay)],
                "weight_decay": cfg.weight_decay},
@@ -130,6 +146,9 @@ def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc]
         for i, (ids, mask, lab) in enumerate(tr_dl, 1):
             with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=amp):
                 loss = model(input_ids=ids.to(device), attention_mask=mask.to(device), labels=lab.to(device)).loss
+                # DataParallel returns one loss per replica; average to a scalar.
+                if loss.ndim > 0:
+                    loss = loss.mean()
             scaler.scale(loss / cfg.grad_accum).backward()
             run += loss.item(); n += 1
             if i % cfg.grad_accum == 0 or i == len(tr_dl):
@@ -138,7 +157,10 @@ def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc]
         model.eval(); vl, vn = 0.0, 0
         with torch.no_grad():
             for ids, mask, lab in va_dl:
-                vl += model(input_ids=ids.to(device), attention_mask=mask.to(device), labels=lab.to(device)).loss.item(); vn += 1
+                val_loss = model(input_ids=ids.to(device), attention_mask=mask.to(device), labels=lab.to(device)).loss
+                if val_loss.ndim > 0:
+                    val_loss = val_loss.mean()
+                vl += val_loss.item(); vn += 1
         vl /= max(1, vn)
         hist["epoch"].append(ep); hist["train_loss"].append(run / max(1, n)); hist["val_loss"].append(vl)
         if verbose:
@@ -167,8 +189,13 @@ def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc]
         prob = prob_sum / np.maximum(cnt[:, None], 1)            # average over overlapping windows
         tags = [BIO_LABELS[i] for i in prob.argmax(1)]
         preds[d.doc_id] = tags_to_mentions(d, tags, prob.max(1))
+    base_model = model.module if isinstance(model, torch.nn.DataParallel) else model
     meta = {"model": cfg.model_name, "n_train_windows": len(tr_w), "best_val_loss": best_val,
-            "n_params": int(sum(p.numel() for p in model.parameters()))}
+            "n_params": int(sum(p.numel() for p in base_model.parameters())),
+            "data_parallel": isinstance(model, torch.nn.DataParallel),
+            "gpu_count": torch.cuda.device_count() if device.startswith("cuda") else 0,
+            "gpu_names": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+                         if device.startswith("cuda") else []}
     del model; torch.cuda.empty_cache()
     return EncoderResult(preds, hist, best_ep, epochs, time.time() - t0, False, meta)
 
