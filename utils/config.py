@@ -109,13 +109,17 @@ class ModelSpec:
     hf_id: str
     params_b: float     # billions of parameters (for plots)
     quant4: bool = False
+    parallel: str = "model"     # 2 x T4 strategy: "data" = one full replica per GPU, "model" = layers split over both GPUs
+    batch_size: int = 1         # HF generate batch. 1 = the setting that avoided CUDA OOM in 1.4 (5k-token prompts on a T4). Raise only after checking peak memory in meta.json
 
 
+# 2 x 15 GB T4 (Kaggle).  fp16 weights: 3B = 6.2 GB (fits one GPU), 7B = 15.2 GB (needs both), 14B = 29.5 GB (does NOT fit
+# in 2 x ~14.5 GB once KV cache is added), 32B = 65 GB.  Hence: 3B data-parallel, 7B model-parallel fp16, 14B and 32B NF4.
 MODEL_SWEEP = [
-    ModelSpec("qwen2.5-3b",  "Qwen/Qwen2.5-3B-Instruct",  3.1,  False),   # existing (paper)
-    ModelSpec("qwen2.5-7b",  "Qwen/Qwen2.5-7B-Instruct",  7.6,  False),
-    ModelSpec("qwen2.5-14b", "Qwen/Qwen2.5-14B-Instruct", 14.8, False),
-    ModelSpec("qwen2.5-32b", "Qwen/Qwen2.5-32B-Instruct", 32.8, True),     # 4-bit on T4s: CONFOUND, state it
+    ModelSpec("qwen2.5-3b",  "Qwen/Qwen2.5-3B-Instruct",  3.1,  False, parallel="data",  batch_size=1),   # existing (paper)
+    ModelSpec("qwen2.5-7b",  "Qwen/Qwen2.5-7B-Instruct",  7.6,  False, parallel="model", batch_size=1),
+    ModelSpec("qwen2.5-14b", "Qwen/Qwen2.5-14B-Instruct", 14.8, True,  parallel="model", batch_size=1),   # 4-bit on T4s: CONFOUND, state it
+    ModelSpec("qwen2.5-32b", "Qwen/Qwen2.5-32B-Instruct", 32.8, True,  parallel="model", batch_size=1),   # 4-bit on T4s: CONFOUND, state it
 ]
 
 # --------------------------------------------------------------------------- #
