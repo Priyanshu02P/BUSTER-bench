@@ -161,7 +161,7 @@ def run_llm_extraction(ws, run_id: str, backend: Backend, docs: Sequence[Doc], f
             outs = backend.generate(reqs)
             with raw_path.open("a") as fh:
                 for k, o in zip(keys, outs):
-                    rec = {"key": k, "text": o.text, "n_in": o.n_in, "n_out": o.n_out}
+                    rec = {"key": k, "text": o.text, "n_in": o.n_in, "n_out": o.n_out, "shots_kept": getattr(o, "shots_kept", None)}
                     cache[k] = rec; fh.write(json.dumps(rec) + "\n")
 
     # ---- parse + aggregate (cheap, always recomputed from raw outputs) -------------------------------
@@ -205,6 +205,7 @@ def run_llm_extraction(ws, run_id: str, backend: Backend, docs: Sequence[Doc], f
     meta = {"format": fmt, "n_shots": n_shots, "n_chunks_called": n_calls, "parse_failures": n_fail,
             "parse_failure_rate": n_fail / max(1, n_calls), "invalid_items": n_bad,
             "tokens_in": tok_in, "tokens_out": tok_out, "wall_clock_s": time.time() - t0,
+            "shots_kept_hist": dict(Counter(str(r.get("shots_kept")) for r in cache.values() if not r.get("skipped"))),
             "serving": backend.describe(), **(extra_meta or {})}
     save_run(ws, run_id, preds, meta, [d.doc_id for d in docs])
     return preds, meta

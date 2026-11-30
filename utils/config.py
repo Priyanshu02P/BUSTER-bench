@@ -111,15 +111,26 @@ class ModelSpec:
     quant4: bool = False
     parallel: str = "model"     # 2 x T4 strategy: "data" = one full replica per GPU, "model" = layers split over both GPUs
     batch_size: int = 1         # HF generate batch. 1 = the setting that avoided CUDA OOM in 1.4 (5k-token prompts on a T4). Raise only after checking peak memory in meta.json
+    max_new_tokens: int | None = None    # None -> LLM.max_new_tokens (768). 1.1 lowers it to 256 for 3B/7B/14B to save memory and time
+    max_input_tokens: int | None = None  # None -> no cap. Otherwise whole few-shot examples are dropped from the END of the prompt until it fits
+                                         # (instructions, the first examples and the real chunk are always kept; see llm.fit_messages)
 
 
-# 2 x 15 GB T4 (Kaggle).  fp16 weights: 3B = 6.2 GB (fits one GPU), 7B = 15.2 GB (needs both), 14B = 29.5 GB (does NOT fit
-# in 2 x ~14.5 GB once KV cache is added), 32B = 65 GB.  Hence: 3B data-parallel, 7B model-parallel fp16, 14B and 32B NF4.
+# 2 x 15 GB T4 (Kaggle).  fp16 weights: 3B = 6.2 GB (fits one GPU), 7B = 15.2 GB (needs both, crashed), 14B = 29.5 GB (does NOT fit
+# in 2 x ~14.5 GB once KV cache is added), 32B = 65 GB.  Hence: 3B data-parallel fp16; 7B, 14B and 32B NF4, model-parallel.
+# 1.1 memory-saving settings (deviation from 1.4's 768 new tokens / uncapped ~5k-token prompts; stored in every meta.json).
+# ONE input cap for all capped models, so every size sees the same number of few-shot examples (otherwise "size" would be confounded with "shots").
+SWEEP_MAX_NEW_TOKENS = 256
+SWEEP_MAX_INPUT_TOKENS = 3072      # ~ instructions + 2 examples + the real chunk (a 5-shot prompt is ~5,000 tokens). Lower it if OOM persists.
+
 MODEL_SWEEP = [
-    ModelSpec("qwen2.5-3b",  "Qwen/Qwen2.5-3B-Instruct",  3.1,  False, parallel="data",  batch_size=1),   # existing (paper)
-    ModelSpec("qwen2.5-7b",  "Qwen/Qwen2.5-7B-Instruct",  7.6,  False, parallel="model", batch_size=1),
-    ModelSpec("qwen2.5-14b", "Qwen/Qwen2.5-14B-Instruct", 14.8, True,  parallel="model", batch_size=1),   # 4-bit on T4s: CONFOUND, state it
-    ModelSpec("qwen2.5-32b", "Qwen/Qwen2.5-32B-Instruct", 32.8, True,  parallel="model", batch_size=1),   # 4-bit on T4s: CONFOUND, state it
+    ModelSpec("qwen2.5-3b",  "Qwen/Qwen2.5-3B-Instruct",  3.1,  False, parallel="data",  batch_size=1,
+              max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # fp16, one replica per GPU
+    ModelSpec("qwen2.5-7b",  "Qwen/Qwen2.5-7B-Instruct",  7.6,  True,  parallel="model", batch_size=1,
+              max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # 4-bit NF4 (was fp16): CONFOUND, state it
+    ModelSpec("qwen2.5-14b", "Qwen/Qwen2.5-14B-Instruct", 14.8, True,  parallel="model", batch_size=1,
+              max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # 4-bit on T4s: CONFOUND, state it
+    ModelSpec("qwen2.5-32b", "Qwen/Qwen2.5-32B-Instruct", 32.8, True,  parallel="model", batch_size=1),   # unchanged (768 new tokens, no input cap)
 ]
 
 # --------------------------------------------------------------------------- #

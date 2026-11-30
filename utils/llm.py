@@ -35,6 +35,7 @@ class GenResult:
     text: str
     n_in: int
     n_out: int
+    shots_kept: int | None = None      # few-shot examples actually present in the prompt (None = no input cap applied)
 
 
 class Backend:
@@ -61,6 +62,36 @@ def resolve_dtype(dtype: str = "auto") -> str:
     return "float16"
 
 
+def is_oom(e: BaseException) -> bool:
+    """True for CUDA/host out-of-memory style failures (also when wrapped in another exception's text)."""
+    return "out of memory" in f"{type(e).__name__} {e}".lower() or type(e).__name__ in ("OutOfMemoryError", "MemoryError")
+
+
+_EX, _REAL = "### Example ", "### Now the real input"
+
+
+def fit_messages(messages: list[dict], count_tokens, max_tokens: int | None) -> tuple[list[dict], int | None]:
+    """Cap the prompt length WITHOUT cutting text mid-way: whole few-shot examples are dropped from the END of the
+    example list until the prompt fits. Always kept: system message, instructions, the first examples (the greedy
+    label-coverage order puts the most informative ones first) and the real chunk. If it still does not fit with zero
+    examples, the prompt is sent as is (the OOM back-off then decides). Returns (messages, examples_kept).
+    ``count_tokens(messages) -> int`` must count the chat-templated prompt."""
+    if not max_tokens:
+        return messages, None
+    user = messages[-1]["content"]
+    if _REAL not in user:
+        return messages, None
+    pre, real = user.split(_REAL, 1)
+    parts = pre.split(_EX)                       # [instructions, ex1, ex2, ...]
+    head, exs = parts[0], parts[1:]
+    n = len(exs)
+    while True:
+        cand = messages[:-1] + [{**messages[-1], "content": head + "".join(_EX + e for e in exs[:n]) + _REAL + real}]
+        if n == 0 or count_tokens(cand) <= max_tokens:
+            return cand, n
+        n -= 1
+
+
 def balanced_max_memory(reserve_gib: float = 2.0) -> dict[int, str]:
     """Per-GPU weight budget = total VRAM minus ``reserve_gib`` kept free for KV cache and activations."""
     import torch
@@ -82,13 +113,17 @@ class HFBackend(Backend):
     """
     name = "hf-transformers"
 
-    def __init__(self, spec: ModelSpec, batch_size: int | None = None, max_new_tokens: int = LLM.max_new_tokens,
+    def __init__(self, spec: ModelSpec, batch_size: int | None = None, max_new_tokens: int | None = None,
                  dtype: str = "auto", device: str | None = None, device_map: str = "balanced",
-                 max_memory: dict | None = None):
+                 max_memory: dict | None = None, max_input_tokens: int | None = None,
+                 cpu_offload: bool = False, cpu_mem_gib: float = 24.0, offload_reserve_gib: float = 5.0):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
         self.dtype = resolve_dtype(dtype)
-        self.spec, self.max_new_tokens = spec, max_new_tokens
+        self.spec = spec
+        self.max_new_tokens = max_new_tokens or getattr(spec, "max_new_tokens", None) or LLM.max_new_tokens
+        self.max_input_tokens = max_input_tokens or getattr(spec, "max_input_tokens", None)
+        self.cpu_offload = cpu_offload
         self.batch_size = batch_size or getattr(spec, "batch_size", 4)
         self.tok = AutoTokenizer.from_pretrained(spec.hf_id, padding_side="left")
         if self.tok.pad_token is None:
@@ -96,18 +131,26 @@ class HFBackend(Backend):
         if device is not None:
             kw = {"device_map": {"": device}}
             self.placement = f"single:{device}"
+        elif cpu_offload:
+            # Last resort: leave extra VRAM for activations and let accelerate spill layers that do not fit to CPU RAM.
+            # Much slower (weights cross PCIe at every forward pass). UNTESTED on Kaggle T4 x2.
+            mm = balanced_max_memory(offload_reserve_gib); mm["cpu"] = f"{cpu_mem_gib:.0f}GiB"
+            kw = {"device_map": "auto", "max_memory": mm}
+            self.placement = "model_parallel+cpu_offload"
         else:
             kw = {"device_map": device_map, "max_memory": max_memory or balanced_max_memory()}
             self.placement = f"model_parallel:{device_map}"
         if spec.quant4:
             kw["quantization_config"] = BitsAndBytesConfig(
-                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=getattr(torch, self.dtype))
+                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=getattr(torch, self.dtype),
+                llm_int8_enable_fp32_cpu_offload=bool(cpu_offload))
         else:
             kw["torch_dtype"] = getattr(torch, self.dtype)
         self.model = AutoModelForCausalLM.from_pretrained(spec.hf_id, **kw).eval()
         self._torch = torch
 
     oom_retries = 0
+    n_prompts = n_capped = 0           # prompts seen / prompts that lost at least one few-shot example to the input cap
 
     def describe(self):
         rev = getattr(self.model.config, "_commit_hash", None)
@@ -116,7 +159,8 @@ class HFBackend(Backend):
         return {"backend": self.name, "model": self.spec.hf_id, "revision": rev, "quantised_4bit": self.spec.quant4,
                 "dtype": self.dtype, "placement": self.placement, "devices_used": sorted({str(v) for v in dm.values()}),
                 "batch_size": self.batch_size, "oom_backoffs": self.oom_retries, "peak_alloc_gib_per_visible_gpu": peak,
-                "max_new_tokens": self.max_new_tokens, "decoding": "greedy"}
+                "max_new_tokens": self.max_new_tokens, "max_input_tokens": self.max_input_tokens,
+                "cpu_offload": self.cpu_offload, "decoding": "greedy"}
 
     def _run_batch(self, texts, ids):
         torch = self._torch
@@ -150,18 +194,26 @@ class HFBackend(Backend):
         if len(ids) == 1:
             n_tok = len(self.tok(texts[ids[0]]).input_ids)
             raise RuntimeError(f"CUDA OOM on a SINGLE prompt of {n_tok} tokens with {self.spec.key} "
-                               f"({'4-bit' if self.spec.quant4 else self.dtype}, {self.placement}). Options: lower max_new_tokens, "
-                               f"lower reserve in max_memory, use a smaller model / 4-bit, or CPU-offload.")
+                               f"({'4-bit' if self.spec.quant4 else self.dtype}, {self.placement}). Options: lower max_new_tokens or "
+                               f"max_input_tokens, raise the VRAM reserve, use 4-bit, or CPU-offload.")
         h = len(ids) // 2
         return self._run_batch_safe(texts, ids[:h]) + self._run_batch_safe(texts, ids[h:])
 
+    def _count(self, messages) -> int:
+        return len(self.tok(self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)).input_ids)
+
     def generate(self, reqs):
-        texts = [self.tok.apply_chat_template(r.messages, tokenize=False, add_generation_prompt=True) for r in reqs]
+        fitted = [fit_messages(r.messages, self._count, self.max_input_tokens) for r in reqs]
+        kept = [k for _, k in fitted]
+        self.n_prompts += len(reqs)
+        self.n_capped += sum(1 for r, (m, k) in zip(reqs, fitted) if k is not None and m[-1]["content"] != r.messages[-1]["content"])
+        texts = [self.tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True) for m, _ in fitted]
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))           # length-sort: less padding
         out: list[GenResult | None] = [None] * len(texts)
         for s in range(0, len(order), self.batch_size):
             ids = order[s:s + self.batch_size]
             for i, r in zip(ids, self._run_batch_safe(texts, ids)):
+                r.shots_kept = kept[i]
                 out[i] = r
         return out
 
@@ -279,10 +331,11 @@ class HFDataParallelBackend(Backend):
 class VLLMBackend(Backend):
     name = "vllm"
 
-    def __init__(self, spec: ModelSpec, max_new_tokens: int = LLM.max_new_tokens, gpu_mem_util: float = 0.90,
+    def __init__(self, spec: ModelSpec, max_new_tokens: int | None = None, gpu_mem_util: float = 0.90,
                  tensor_parallel: int = 1, max_model_len: int = 32768, dtype: str = "half"):
         from vllm import LLM as _LLM, SamplingParams
         from transformers import AutoTokenizer
+        max_new_tokens = max_new_tokens or getattr(spec, "max_new_tokens", None) or LLM.max_new_tokens
         self.spec, self.max_new_tokens = spec, max_new_tokens
         self.tok = AutoTokenizer.from_pretrained(spec.hf_id)
         kw = dict(model=spec.hf_id, enable_prefix_caching=True, gpu_memory_utilization=gpu_mem_util,
