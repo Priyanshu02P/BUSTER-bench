@@ -95,7 +95,7 @@ def _collate(batch, pad_id):
 
 def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc], test_docs: Sequence[Doc],
                               seed: int, cfg: EncoderConfig = EncoderConfig(), epochs: int | None = None,
-                              device: str | None = None, verbose: bool = True) -> EncoderResult:
+                              device: str | None = None, verbose: bool = True, save_dir: str | None = None) -> EncoderResult:
     import torch
     from torch.utils.data import DataLoader
     from transformers import AutoModelForTokenClassification, AutoTokenizer, get_linear_schedule_with_warmup
@@ -169,6 +169,8 @@ def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc]
             best_val, best_ep = vl, ep
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best_state); model.eval()
+    if save_dir:                                           # 1.1a: keep the best-val-loss checkpoint (fp32 master weights) for post-training quantisation
+        (model.module if isinstance(model, torch.nn.DataParallel) else model).save_pretrained(save_dir); tok.save_pretrained(save_dir)
 
     preds = {}
     for d in test_docs:
@@ -198,6 +200,66 @@ def train_predict_transformer(train_docs: Sequence[Doc], val_docs: Sequence[Doc]
                          if device.startswith("cuda") else []}
     del model; torch.cuda.empty_cache()
     return EncoderResult(preds, hist, best_ep, epochs, time.time() - t0, False, meta)
+
+
+# --------------------------------------------------------------------------- #
+# 1.1a: inference of a SAVED checkpoint at a chosen weight precision (post-training quantisation, no retraining)
+# --------------------------------------------------------------------------- #
+@dataclass
+class PrecisionResult:
+    preds: dict[str, list[Mention]]
+    probs: dict[str, np.ndarray]            # doc_id -> (n_words, n_labels) softmax averaged over overlapping windows
+    meta: dict
+
+
+def predict_with_precision(model_dir: str, docs: Sequence[Doc], precision: str = "fp16", cfg: EncoderConfig = EncoderConfig(),
+                           batch_windows: int = 8, device: str = "cuda:0") -> PrecisionResult:
+    """Load ``model_dir`` (written by ``train_predict_transformer(save_dir=...)``) at ``precision`` and tag ``docs``.
+
+    precision: "fp32" | "fp16" (weights cast to half, no autocast) | "int8" (bitsandbytes LLM.int8) | "nf4" | "fp4" (bitsandbytes 4-bit).
+    bitsandbytes leaves the output head, embeddings and LayerNorms in 16-bit; ``meta`` records how many Linear layers were really quantised.
+    ``batch_windows`` only changes padding/batching: running fp16 at two batch sizes gives the noise floor of the pipeline itself.
+    """
+    import torch
+    from transformers import AutoModelForTokenClassification, AutoTokenizer
+    from .llm import bnb_config, count_quantised_linear
+
+    t0 = time.time()
+    tok = AutoTokenizer.from_pretrained(model_dir, add_prefix_space=True)
+    quant = precision in ("int8", "nf4", "fp4")
+    if quant:
+        model = AutoModelForTokenClassification.from_pretrained(
+            model_dir, torch_dtype=torch.float16, quantization_config=bnb_config(precision, torch.float16), device_map={"": device})
+    elif precision in ("fp16", "fp32"):
+        model = AutoModelForTokenClassification.from_pretrained(
+            model_dir, torch_dtype=torch.float16 if precision == "fp16" else torch.float32).to(device)
+    else:
+        raise ValueError(f"unsupported precision {precision!r}")
+    model.eval()
+    foot = model.get_memory_footprint() / 2**30; nq = count_quantised_linear(model)
+    preds, probs = {}, {}
+    for d in docs:
+        wins = _encode_doc_windows(tok, d, cfg, False)
+        prob_sum = np.zeros((d.n_tokens, len(BIO_LABELS))); cnt = np.zeros(d.n_tokens)
+        with torch.no_grad():
+            for s in range(0, len(wins), batch_windows):
+                b = wins[s:s + batch_windows]
+                ids, mask, _ = _collate(b, tok.pad_token_id)
+                pr = torch.softmax(model(input_ids=ids.to(device), attention_mask=mask.to(device)).logits.float(), -1).cpu().numpy()
+                for bi, w in enumerate(b):
+                    prev = None
+                    for pos, wi in enumerate(w["word_ids"]):
+                        if wi is not None and wi != prev:
+                            prob_sum[wi] += pr[bi, pos]; cnt[wi] += 1
+                        prev = wi
+        prob = prob_sum / np.maximum(cnt[:, None], 1)
+        probs[d.doc_id] = prob.astype(np.float32)
+        preds[d.doc_id] = tags_to_mentions(d, [BIO_LABELS[i] for i in prob.argmax(1)], prob.max(1))
+    meta = {"precision": precision, "batch_windows": batch_windows, "memory_footprint_gib": round(foot, 3), **nq,
+            "seconds": round(time.time() - t0, 1), "model_dir": str(model_dir), "device": device,
+            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"}
+    del model; torch.cuda.empty_cache()
+    return PrecisionResult(preds, probs, meta)
 
 
 # --------------------------------------------------------------------------- #

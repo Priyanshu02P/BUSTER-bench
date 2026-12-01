@@ -62,6 +62,28 @@ def resolve_dtype(dtype: str = "auto") -> str:
     return "float16"
 
 
+def bnb_config(precision: str, compute_dtype, cpu_offload: bool = False):
+    """bitsandbytes config for the 1.1a precision ladder. ``precision`` in {"int8", "nf4", "fp4"}.
+    int8 = LLM.int8() (outlier columns > threshold 6.0 stay fp16); nf4/fp4 = 4-bit, no double quantisation, fp16 compute on T4."""
+    from transformers import BitsAndBytesConfig
+    if precision == "int8":
+        return BitsAndBytesConfig(load_in_8bit=True, llm_int8_threshold=6.0, llm_int8_enable_fp32_cpu_offload=bool(cpu_offload))
+    if precision in ("nf4", "fp4"):
+        return BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=precision, bnb_4bit_compute_dtype=compute_dtype,
+                                  bnb_4bit_use_double_quant=False, llm_int8_enable_fp32_cpu_offload=bool(cpu_offload))
+    raise ValueError(f"not a bitsandbytes precision: {precision!r}")
+
+
+def count_quantised_linear(model) -> dict:
+    """How many nn.Linear-like layers bitsandbytes actually replaced (the rest, e.g. the output head, stays 16-bit)."""
+    q = tot = 0
+    for m in model.modules():
+        n = type(m).__name__
+        if n in ("Linear4bit", "Linear8bitLt"): q += 1; tot += 1
+        elif n == "Linear": tot += 1
+    return {"linear_quantised": q, "linear_total": tot}
+
+
 def is_oom(e: BaseException) -> bool:
     """True for CUDA/host out-of-memory style failures (also when wrapped in another exception's text)."""
     return "out of memory" in f"{type(e).__name__} {e}".lower() or type(e).__name__ in ("OutOfMemoryError", "MemoryError")
@@ -140,12 +162,20 @@ class HFBackend(Backend):
         else:
             kw = {"device_map": device_map, "max_memory": max_memory or balanced_max_memory()}
             self.placement = f"model_parallel:{device_map}"
-        if spec.quant4:
-            kw["quantization_config"] = BitsAndBytesConfig(
-                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=getattr(torch, self.dtype),
-                llm_int8_enable_fp32_cpu_offload=bool(cpu_offload))
+        self.precision = spec.effective_precision
+        if spec.precision is None:
+            # legacy path (1.1): exactly what 1.1 ran, so old runs stay reproducible
+            if spec.quant4:
+                kw["quantization_config"] = bnb_config("nf4", getattr(torch, self.dtype), bool(cpu_offload))
+            else:
+                kw["torch_dtype"] = getattr(torch, self.dtype)
         else:
+            # 1.1a path: the non-quantised parts (embeddings, norms, lm_head) are set to the same 16-bit dtype in EVERY arm
             kw["torch_dtype"] = getattr(torch, self.dtype)
+            if self.precision in ("int8", "nf4", "fp4"):
+                kw["quantization_config"] = bnb_config(self.precision, getattr(torch, self.dtype), bool(cpu_offload))
+            elif self.precision != "fp16":
+                raise ValueError(f"unsupported LLM precision {self.precision!r} (fp16, int8, nf4, fp4)")
         self.model = AutoModelForCausalLM.from_pretrained(spec.hf_id, **kw).eval()
         self._torch = torch
 
@@ -156,7 +186,12 @@ class HFBackend(Backend):
         rev = getattr(self.model.config, "_commit_hash", None)
         dm = getattr(self.model, "hf_device_map", None) or {}
         peak = [round(self._torch.cuda.max_memory_allocated(i) / 2**30, 2) for i in range(self._torch.cuda.device_count())]
+        try: foot = round(self.model.get_memory_footprint() / 2**30, 3)
+        except Exception: foot = None
+        try: nq = count_quantised_linear(self.model)
+        except Exception: nq = {}
         return {"backend": self.name, "model": self.spec.hf_id, "revision": rev, "quantised_4bit": self.spec.quant4,
+                "precision": self.precision, "memory_footprint_gib": foot, **nq,
                 "dtype": self.dtype, "placement": self.placement, "devices_used": sorted({str(v) for v in dm.values()}),
                 "batch_size": self.batch_size, "oom_backoffs": self.oom_retries, "peak_alloc_gib_per_visible_gpu": peak,
                 "max_new_tokens": self.max_new_tokens, "max_input_tokens": self.max_input_tokens,

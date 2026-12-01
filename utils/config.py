@@ -114,6 +114,11 @@ class ModelSpec:
     max_new_tokens: int | None = None    # None -> LLM.max_new_tokens (768). 1.1 lowers it to 256 for 3B/7B/14B to save memory and time
     max_input_tokens: int | None = None  # None -> no cap. Otherwise whole few-shot examples are dropped from the END of the prompt until it fits
                                          # (instructions, the first examples and the real chunk are always kept; see llm.fit_messages)
+    precision: str | None = None         # 1.1a: "fp16" | "int8" | "nf4" | "fp4". None = legacy behaviour of 1.1 (quant4 -> NF4, else 16-bit; torch_dtype untouched for 4-bit)
+
+    @property
+    def effective_precision(self) -> str:
+        return self.precision or ("nf4" if self.quant4 else "fp16")
 
 
 # 2 x 15 GB T4 (Kaggle).  fp16 weights: 3B = 6.2 GB (fits one GPU), 7B = 15.2 GB (needs both, crashed), 14B = 29.5 GB (does NOT fit
@@ -132,6 +137,10 @@ MODEL_SWEEP = [
               max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # 4-bit on T4s: CONFOUND, state it
     ModelSpec("qwen2.5-32b", "Qwen/Qwen2.5-32B-Instruct", 32.8, True,  parallel="model", batch_size=1),   # unchanged (768 new tokens, no input cap)
 ]
+
+# Weight precision ladder (1.1a). bits = nominal storage width of the quantised weights.
+# bitsandbytes keeps embeddings, norms and the output head in 16-bit, so the real memory saving is below bits/16.
+PRECISION_BITS = {"fp32": 32, "fp16": 16, "int8": 8, "nf4": 4, "fp4": 4}
 
 # --------------------------------------------------------------------------- #
 # Workspace layout
