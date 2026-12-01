@@ -1,0 +1,59 @@
+# BUSTER-bench
+
+Experiments on **entity-role extraction from M&A press releases** (the BUSTER benchmark): when does a fine-tuned encoder beat a prompted LLM, and what limits each of them? Everything is pre-registered, scored by one frozen evaluator, and reproducible from the saved prediction files.
+
+## Task, data, metrics
+
+- **Task.** Find every mention in an English business-transaction document (SEC EDGAR press releases) and give it one of six roles: buying company, selling company, acquired company, legal advisor, other (generic) advisor, annual revenue.
+- **Data.** Hugging Face `expertai/BUSTER`. Train: FOLD 1 to 3 (2,270 documents). Validation: FOLD 4 (755; checkpoint choice only). Test: FOLD 5 (754 documents, 4,163 mentions), never tuned on. LLM runs use a **100-document sample** of FOLD 5 (seed 13, 542 mentions), the same documents in every experiment.
+- **Metrics.** *Typed exact micro-F1* (primary: span and role must both match), role macro-F1 (mean of the six per-role F1), document macro-F1, untyped F1, and a five-way error breakdown (correct, wrong role, boundary, missed, spurious). Confidence intervals and differences are **paired document bootstraps** (1,000 resamples, one shared index matrix, seed 13).
+- **Systems.** RoBERTa-base token classifier (5.1a recipe); Qwen2.5-Instruct few-shot (Format A: the model returns `{text, label}` pairs, labels are copied to all occurrences of a string).
+
+## Experiments
+
+| ID | Question | Status | Headline result | Document |
+|---|---|---|---|---|
+| **1.4** | Does the output format limit LLM extraction? | done | A perfect LLM is capped at 0.483 F1 by label propagation (expansion to unannotated occurrences, not role conflicts). A mention-level format does not help once spans must be detected (-3.5 points). | [`notebooks/1_4`](notebooks/1_4/README.md) |
+| **5.1a** | How many labelled documents does RoBERTa need? | done | Typed F1 0.32 at 100 documents (seed range 0.24 to 0.48), 0.64 at 500, 0.71 at 2,270. | [`notebooks/5_1a`](notebooks/5_1a/README.md) |
+| **1.1** | Does a bigger few-shot LLM close the gap? | done | No: 3B/7B/14B score 0.217/0.217/0.246 against RoBERTa 0.680. Size buys recall, not precision. | [`notebooks/1_1`](notebooks/1_1/README.md) |
+| **1.1a** | Does weight precision change the outcome? | done, partial | Quantisation barely moves F1 but changes 56 to 75% of a 3B model's predictions; FP4 costs 2 to 6 points. RoBERTa int8 arm failed. | [`notebooks/1_1a`](notebooks/1_1a/README.md) |
+| **5.1b** | Where does RoBERTa overtake the LLM, and do more shots change that? | revised, ready to run | – | `indev/5.1b_llm_shots_and_crossover.ipynb`, [pre-registration](notebooks/5_1b/workspace/prereg/5.1-llm.md) |
+
+Not started: 1.2, 1.3, 2.1, 4.1 (named as follow-ups in the 1.1 notebook).
+
+## What we know so far, and how far to trust it
+
+1. **The LLM gap is large and stable.** 43 to 46 points below RoBERTa on the same documents, CI excluding zero, for 3B, 7B and 14B (1.1).
+2. **The LLM's problem is precision.** 1.7 to 3.1 spurious predictions per gold mention (RoBERTa 0.3), growing with model size (1.1), consistent with the propagation ceiling of 0.483 (1.4).
+3. **The scale of the LLM runs is not what their labels say.** The "5-shot" runs of 1.1 and 1.1a had **2 examples** per prompt (the 3,072-token cap dropped the rest), and 7B/14B were 4-bit. Do not cite them as 5-shot, and do not read the 3B to 14B trend as a pure size effect (1.1a).
+4. **F1 hides prediction churn.** Two runs of the same 3B model that differ in dtype, batch size and prompt length agree on 34% of mentions yet score 0.215 and 0.217; 4-bit weights give 25 to 44% agreement. At 100 documents (CI about ±3 points) differences of a few points between runs are not interpretable.
+5. **Pre-registered rules need a tolerance matched to the data.** 1.1a's "no gain" tolerance (0.005) is below the 100-document CI, so the rule tested the ordering of point estimates; 1.1's "F1 rises with size" passed on a +0.04-point step.
+
+## Repository layout
+
+```
+utils/                     the helper package (imported as buster_lib.utils): config, data, evaluator, stats, prompts, propagation,
+                           shots, llm (HF / data-parallel / vLLM / mock back-ends), encoder, drift, runs, viz, synthetic; tests: pytest utils
+notebooks/<id>/            a finished experiment: executed notebook, README.md (hypothesis document), workspace/
+notebooks/<id>/workspace/  prereg/ (committed BEFORE the run) · runs/<run_id>/ (predictions.csv, meta.json, raw_outputs.jsonl)
+                           results/ · figures/ · decisions/ · artifacts/
+indev/                     git-ignored: notebooks not yet run (see indev/README.md)
+```
+
+## Conventions
+
+- **Run ids.** `llm_<model>_fmt<A|B>_shots<k>[_<tag>]`, `roberta_n<size>_s<seed>`. A tag marks any difference in set-up (`t14` = the 1.4 run, `p-nf4` = precision arm, `nocap` = no prompt cap). **`shots<k>` is the nominal number: check `shots_kept_hist` in `meta.json` for what the prompts really held.**
+- **Standard prediction schema.** `run_id, document_id, start, end, text, label, confidence, source_stage`, plus a `meta.json` with the serving set-up, GPU, token counts and the ids of the scored documents. Any run can be re-scored on any subset of its documents.
+- **Pre-registration.** Hypothesis, systems, metrics and decision rule are written to `workspace/prereg/` and applied mechanically by the notebook. Committing the file before the run is what makes the order checkable; revisions made after seeing other experiments are logged in the file.
+- **Dry run.** `BUSTER_DRY_RUN=1`: synthetic data, mock LLM, simulated encoders, outputs in `workspace_DRYRUN/`, figures watermarked. Plumbing only.
+- **Evaluator** version 1.0.0 is frozen; a self-test (gold against gold gives F1 = 1.0 under every protocol) runs in every notebook.
+
+## Run
+
+```bash
+pip install -r requirements.txt
+pytest utils                       # 13 tests
+BUSTER_DRY_RUN=1 jupyter lab       # rehearse any notebook on CPU
+```
+
+Real runs use Kaggle "GPU T4 × 2" with Internet on; each notebook clones this repository as `buster_lib` and restores the committed outputs of the experiments it depends on, so **push the workspaces and any patched `utils/` before cloning**.

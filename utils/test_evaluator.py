@@ -1,9 +1,8 @@
-import sys, pathlib
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+"""Sanity tests for evaluator.py and stats.py (run from the repo root: pytest utils)."""
 import numpy as np
-from buster_lib.synthetic import make_synthetic_folds
-from buster_lib.data import get_splits, Mention
-from buster_lib import evaluator as ev, stats
+from .synthetic import make_synthetic_folds
+from .data import get_splits, Mention
+from . import evaluator as ev, stats
 
 def _docs():
     f = make_synthetic_folds(n_train=30, n_val=9, n_test=20)

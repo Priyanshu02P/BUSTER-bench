@@ -11,7 +11,7 @@ the pre-registration note *before* the run (workbook section 4).
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field, asdict, replace
 from pathlib import Path
 
 # --------------------------------------------------------------------------- #
@@ -125,6 +125,10 @@ class ModelSpec:
 # in 2 x ~14.5 GB once KV cache is added), 32B = 65 GB.  Hence: 3B data-parallel fp16; 7B, 14B and 32B NF4, model-parallel.
 # 1.1 memory-saving settings (deviation from 1.4's 768 new tokens / uncapped ~5k-token prompts; stored in every meta.json).
 # ONE input cap for all capped models, so every size sees the same number of few-shot examples (otherwise "size" would be confounded with "shots").
+# EFFECTIVE SHOTS (measured in 1.1 / 1.1a, meta.json -> shots_kept_hist): with this cap the nominal "5-shot" prompt kept only
+# 2 examples for 221 of 245 chunks, 3 for 23 and 1 for one chunk (mean 2.08). A one-shot costs about 830 tokens, the instructions plus the
+# real chunk about 830 more, so a prompt of k shots is roughly 830 + 835 k tokens (k = 20: about 17,500). Any experiment that varies the
+# number of shots (5.1b) must therefore run UNCAPPED: see ``shots_curve_spec``.
 SWEEP_MAX_NEW_TOKENS = 256
 SWEEP_MAX_INPUT_TOKENS = 3072      # ~ instructions + 2 examples + the real chunk (a 5-shot prompt is ~5,000 tokens). Lower it if OOM persists.
 
@@ -137,6 +141,13 @@ MODEL_SWEEP = [
               max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # 4-bit on T4s: CONFOUND, state it
     ModelSpec("qwen2.5-32b", "Qwen/Qwen2.5-32B-Instruct", 32.8, True,  parallel="model", batch_size=1),   # unchanged (768 new tokens, no input cap)
 ]
+
+def shots_curve_spec(spec: ModelSpec) -> ModelSpec:
+    """Spec for experiments that vary the number of shots (5.1b): no input cap (so k shots really are k shots) and the paper's
+    768 new tokens (so the output budget does not depend on the memory trade-offs of the 1.1 sweep). Everything else (model,
+    precision, parallel strategy, batch size 1) is unchanged."""
+    return replace(spec, max_input_tokens=None, max_new_tokens=None)
+
 
 # Weight precision ladder (1.1a). bits = nominal storage width of the quantised weights.
 # bitsandbytes keeps embeddings, norms and the output head in 16-bit, so the real memory saving is below bits/16.

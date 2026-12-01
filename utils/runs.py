@@ -228,3 +228,27 @@ def run_covers(ws, run_id: str, docs: Sequence[Doc]) -> bool:
         return False
     meta = json.loads((Path(ws.runs) / run_id / "meta.json").read_text())
     return {d.doc_id for d in docs} <= set(meta["doc_ids_covered"])
+
+
+def raw_output_stats(ws, run_id: str) -> dict:
+    """Per-chunk generation statistics of a finished LLM run, read from raw_outputs.jsonl (restricted to the run's own documents).
+
+    * ``tokens_in_mean`` / ``tokens_out_mean``  prompt / generated tokens per chunk
+    * ``share_at_cap``     share of chunks whose generation used the whole ``max_new_tokens`` budget (such an output is cut off, usually
+                           unbalanced JSON, i.e. a parse failure and therefore a miss). NaN when the cap is unknown (mock back-end)
+    * ``shots_kept_mean``  mean number of few-shot examples really in the prompt (NaN if the run did not record it)
+    * ``shots_kept_hist``  the same as a histogram {"2": 221, ...} as stored in meta.json
+    """
+    d = Path(ws.runs) / run_id
+    meta = json.loads((d / "meta.json").read_text())
+    docs = set(meta.get("doc_ids_covered", []))
+    recs = [json.loads(l) for l in (d / "raw_outputs.jsonl").read_text().splitlines() if l.strip()]
+    recs = [r for r in recs if not r.get("skipped") and (not docs or r["key"].rsplit("::", 1)[0] in docs)]
+    n_in = np.array([r["n_in"] for r in recs], float); n_out = np.array([r["n_out"] for r in recs], float)
+    cap = (meta.get("serving") or {}).get("max_new_tokens") or meta.get("max_new_tokens")
+    kept = [r["shots_kept"] for r in recs if r.get("shots_kept") is not None]
+    return {"n_chunks": len(recs), "tokens_in_mean": float(n_in.mean()) if len(recs) else float("nan"),
+            "tokens_out_mean": float(n_out.mean()) if len(recs) else float("nan"),
+            "share_at_cap": float((n_out >= cap).mean()) if (cap and len(recs)) else float("nan"),
+            "max_new_tokens": cap, "shots_kept_mean": float(np.mean(kept)) if kept else float("nan"),
+            "shots_kept_hist": meta.get("shots_kept_hist")}

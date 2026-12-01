@@ -1,0 +1,52 @@
+{
+ "hypothesis": "1.1a",
+ "verdict": "NOT SUPPORTED",
+ "conditions": {
+  "RoBERTa (full fold)": null,
+  "Qwen2.5-3B (100 docs)": {
+   "a_ordered_drift": true,
+   "b_detectable": true,
+   "c_no_f1_gain": false,
+   "all": false
+  }
+ },
+ "tol_f1": 0.005,
+ "format": "A",
+ "n_shots": 5,
+ "model_key": "qwen2.5-3b",
+ "llm_reference_run": "llm_qwen2.5-3b_fmtA_shots5",
+ "llm_arms": {
+  "fp16": "llm_qwen2.5-3b_fmtA_shots5",
+  "fp16-rerun": "llm_qwen2.5-3b_fmtA_shots5_p-fp16-rerun",
+  "int8": "llm_qwen2.5-3b_fmtA_shots5_p-int8",
+  "nf4": "llm_qwen2.5-3b_fmtA_shots5_p-nf4",
+  "fp4": "llm_qwen2.5-3b_fmtA_shots5_p-fp4"
+ },
+ "llm_sample_docs": 100,
+ "roberta_seeds": [
+  13
+ ],
+ "roberta_test_docs": 754,
+ "roberta_arms": [
+  "fp32",
+  "fp16",
+  "nf4",
+  "fp4",
+  "fp16-bs3"
+ ],
+ "failed": {
+  "int8 (seed 13)": "RuntimeError: cublasLt ran into an error!"
+ },
+ "compute_dtype": "float16 (T4 has no bf16)",
+ "drift_nf4": {
+  "RoBERTa (full fold)": 0.2475552336110105,
+  "Qwen2.5-3B (100 docs)": 0.7077720207253886
+ },
+ "dF1_nf4_points": {
+  "RoBERTa (full fold)": -0.7114224099904809,
+  "Qwen2.5-3B (100 docs)": -0.49879799243649214
+ },
+ "dry_run": false,
+ "evaluator_version": "1.0.0",
+ "timestamp": "2026-12-01 02:41:20"
+}

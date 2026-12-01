@@ -97,9 +97,9 @@ def fit_messages(messages: list[dict], count_tokens, max_tokens: int | None) -> 
     example list until the prompt fits. Always kept: system message, instructions, the first examples (the greedy
     label-coverage order puts the most informative ones first) and the real chunk. If it still does not fit with zero
     examples, the prompt is sent as is (the OOM back-off then decides). Returns (messages, examples_kept).
+    Without a cap nothing is dropped and ``examples_kept`` is the number of examples present in the prompt (it was ``None`` before
+    5.1b; the value is stored per chunk in raw_outputs.jsonl and summarised in meta.json -> shots_kept_hist).
     ``count_tokens(messages) -> int`` must count the chat-templated prompt."""
-    if not max_tokens:
-        return messages, None
     user = messages[-1]["content"]
     if _REAL not in user:
         return messages, None
@@ -107,6 +107,8 @@ def fit_messages(messages: list[dict], count_tokens, max_tokens: int | None) -> 
     parts = pre.split(_EX)                       # [instructions, ex1, ex2, ...]
     head, exs = parts[0], parts[1:]
     n = len(exs)
+    if not max_tokens:
+        return messages, n                       # uncapped: nothing is dropped, but the count is still recorded (5.1b checks it)
     while True:
         cand = messages[:-1] + [{**messages[-1], "content": head + "".join(_EX + e for e in exs[:n]) + _REAL + real}]
         if n == 0 or count_tokens(cand) <= max_tokens:
