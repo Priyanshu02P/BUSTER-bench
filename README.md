@@ -17,9 +17,9 @@ Experiments on **entity-role extraction from M&A press releases** (the BUSTER be
 | **5.1a** | How many labelled documents does RoBERTa need? | done | Typed F1 0.32 at 100 documents (seed range 0.24 to 0.48), 0.64 at 500, 0.71 at 2,270. | [`notebooks/5_1a`](notebooks/5_1a/README.md) |
 | **1.1** | Does a bigger few-shot LLM close the gap? | done | No: 3B/7B/14B score 0.217/0.217/0.246 against RoBERTa 0.680. Size buys recall, not precision. | [`notebooks/1_1`](notebooks/1_1/README.md) |
 | **1.1a** | Does weight precision change the outcome? | done, partial | Quantisation barely moves F1 but changes 56 to 75% of a 3B model's predictions; FP4 costs 2 to 6 points. RoBERTa int8 arm failed. | [`notebooks/1_1a`](notebooks/1_1a/README.md) |
-| **5.1b** | Where does RoBERTa overtake the LLM, and do more shots change that? | revised, ready to run | – | `indev/5.1b_llm_shots_and_crossover.ipynb`, [pre-registration](notebooks/5_1b/workspace/prereg/5.1-llm.md) |
+| **5.1b** | Where does RoBERTa overtake the LLM, and do more shots change that? | done, partial (10 and 20 shots did not run) | Qwen2.5-3B typed F1 0.115, 0.186, 0.205, 0.216 at 0, 1, 3, 5 shots (precision flat, recall up). RoBERTa beats the 5-shot LLM from 100 documents on the seed mean (+10.0 points, CI +6.1 to +13.7) but only 1 of 3 seeds is significant. Saturation by 10 shots untested: **verdict undecided**. | [`notebooks/5_1b`](notebooks/5_1b/README.md) |
 
-Not started: 1.2, 1.3, 2.1, 4.1 (named as follow-ups in the 1.1 notebook).
+Not started: 1.2, 1.3, 2.1, 4.1 (named as follow-ups in the 1.1 notebook). To finish 5.1b: find and fix the 10-shot failure, run 10 and 20 shots, make the saturation check return "undecided" on an incomplete grid.
 
 ## What we know so far, and how far to trust it
 
@@ -28,6 +28,10 @@ Not started: 1.2, 1.3, 2.1, 4.1 (named as follow-ups in the 1.1 notebook).
 3. **The scale of the LLM runs is not what their labels say.** The "5-shot" runs of 1.1 and 1.1a had **2 examples** per prompt (the 3,072-token cap dropped the rest), and 7B/14B were 4-bit. Do not cite them as 5-shot, and do not read the 3B to 14B trend as a pure size effect (1.1a).
 4. **F1 hides prediction churn.** Two runs of the same 3B model that differ in dtype, batch size and prompt length agree on 34% of mentions yet score 0.215 and 0.217; 4-bit weights give 25 to 44% agreement. At 100 documents (CI about ±3 points) differences of a few points between runs are not interpretable.
 5. **Pre-registered rules need a tolerance matched to the data.** 1.1a's "no gain" tolerance (0.005) is below the 100-document CI, so the rule tested the ordering of point estimates; 1.1's "F1 rises with size" passed on a +0.04-point step.
+6. **More shots buy recall, not precision (5.1b).** 0, 1, 3, 5 uncapped shots: typed F1 0.115, 0.186, 0.205, 0.216; precision stays at 0.12 to 0.14 while recall rises from 0.11 to 0.46 and spurious predictions from 425 to 1,447 (542 gold mentions). Only the first step (+7.1 points) is clearly above the noise (step CIs about ±3.2).
+7. **A real 5-shot prompt scores like the old 2-example one, with different predictions (5.1b).** 0.216 against 0.217, 33.5% of mentions identical; the same 5-shot prompt served differently (1.4 run) is 82% identical. Shots move predictions much more than serving does, and F1 hides it.
+8. **The crossover is at about 100 training documents, and it is fragile (5.1b).** Seed-mean RoBERTa is 10.4 points below the 5-shot LLM at 50 documents and 10.0 above at 100 (CI +6.1 to +13.7); per seed at 100 documents: +1.5 and +3.2 (CIs include 0) and +25.2. Quote "between 50 and 100 documents, seed-dependent". The LLM stays competitive only on legal advisor (F1 67 against 65 for full-data RoBERTa, on 100 documents).
+9. **Pre-registered hypothesis 5.1 is undecided.** Its first half holds on the seed mean; its second half (LLM flat by 10 shots) needs the 10- and 20-shot levels, which did not run. The 10-shot failure has no recorded cause, and the printed "saturation = 5" is a fall-back default, not a measurement (see `notebooks/5_1b`, section 2.5).
 
 ## Repository layout
 
@@ -37,7 +41,7 @@ utils/                     the helper package (imported as buster_lib.utils): co
 notebooks/<id>/            a finished experiment: executed notebook, README.md (hypothesis document), workspace/
 notebooks/<id>/workspace/  prereg/ (committed BEFORE the run) · runs/<run_id>/ (predictions.csv, meta.json, raw_outputs.jsonl)
                            results/ · figures/ · decisions/ · artifacts/
-indev/                     git-ignored: notebooks not yet run (see indev/README.md)
+indev/                     git-ignored: notebooks not yet run, and unexecuted sources of finished ones (see indev/README.md)
 ```
 
 ## Conventions
