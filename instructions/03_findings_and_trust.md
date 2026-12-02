@@ -15,6 +15,8 @@
 | F9 | Crossover with the 5-shot 3B at roughly 50-100 train docs, **seed-dependent** (1 of 3 seeds significant at 100) | 5.1b | Low-Medium |
 | F10 | LLM competitive only on LEGAL advisor (F1 67 vs RoBERTa 65; 14B 88.9) | 1.1, 5.1b; 13 mentions | Low (tiny cell) |
 | F11 | Quantisation lengthens outputs and raises parse failures (3B: 1.6% -> 7-16%) | 1.1a | Medium |
+| F12 | vLLM has not produced any result: both vLLM arms of 1.3 failed (`1.3_summary.json`: "data-parallel worker 0 failed", empty message). 1.3's verdict (NOT SUPPORTED; ratio 1,672x before, 928x after against GPU RoBERTa; HF batched gave only a 1.8x shrink) is therefore HF-only, with **one timing repeat** | `notebooks/1_3/workspace/results/1.3_summary.json` | Medium for "HF batching alone does not close the gap"; **Low** for any statement about vLLM or prefix caching |
+| F13 | The LoRA code (1.2) has never run on a GPU: module docstrings say UNTESTED, no `notebooks/1_2/` exists, and all seven OOM attempts failed before the first optimizer step | `lora.py`, `lora_worker.py`, user's Kaggle logs 2026-12-02 | High that no LoRA result exists; the cause of the OOMs is **not established** (see below) |
 
 ## Claims you must NOT make (traps already found)
 
@@ -27,6 +29,9 @@
 7. **"The output format does not matter."** Only that mention-level B with *this* detector did not beat A. The 0.483 ceiling still means Format A cannot compete with an encoder on this metric.
 8. **"Quantisation barely matters"** from F1 alone (F7).
 9. **Citing the paper's numbers (554x cost, 12,117 spurious, 7.8-pt H1 margin) as repo-verified.** Paper is not in the zip.
+10. **"3B is too big to fine-tune on 2 x T4"** from the 2026-12-02 OOMs. The arithmetic (`08_spec_1.2_lora.md` 2.2) says NF4 at micro-batch 1 needs about 7-8 GiB of 14.5 and fp16 at micro-batch 1 about 10.5-11.5 GiB. Only fp16 at micro-batch 2 should genuinely not fit. The cause (occupied GPU, different code, a larger real peak) is unproven until the full OOM message is read.
+11. **Any 1.2 number before gate G0 and G1 in `08_spec_1.2_lora.md` pass.** Format C round-trip ceiling is unmeasured.
+12. **"The LoRA model that was evaluated is the model that was trained"** when the adapter was trained on an NF4 base and merged into fp16 (`lora.py` docstring). Measure the validation-loss gap first.
 
 ## Known defects and loose ends (fix list)
 
@@ -43,6 +48,14 @@
 | GLiNER-vs-LLM confound: chunk 200 vs 500 words, shots 5 vs 3 | paper comparison | share one chunking in 2.1 |
 | `unique` protocol normalisation is a placeholder | `evaluator.default_normalise` | swap in the paper's normalisation before reporting unique-entity scores |
 | 7-mention discrepancy in FOLD_4 (4.3) | `data.get_splits` warning text | trace when running 4.3 |
+| LoRA smoke test does not cover the worst case | `lora_worker.py` | probe runs on the longest of the 96 smoke examples (data cut before the probe); `evaluate()` uses batches of 2 whatever the micro-batch and is not probed, so an OOM can appear at the first epoch end | probe the longest of the full set and of the validation set; evaluation micro-batch = training micro-batch (spec C3) |
+| OOM evidence is destroyed | `lora.py`, `lora_worker.py` | `oom.json` holds 500 characters and is deleted at the start of every attempt; the log line has no PyTorch message ("tried to allocate", "other processes") | spec C1 |
+| **Probe ran in eval mode (FIXED 2026-12-02, unverified on GPU)** | `lora_worker.py` | `from_pretrained` gives an eval-mode model; HF skips gradient checkpointing in eval mode (checked: 0 vs 2 checkpoint calls); the probe ran before `model.train()`, so it OOMed on memory training never uses. Plausible root cause of all seven OOMs | `model.train()` before the probe; regression test `test_lora_loss.py` |
+| Attempts launch back to back with no GPU check | `lora.py` | attempts 18-20 s apart; notebook kernel memory and leftover children are not checked | spec C5 |
+| Logged runs are not reproducible from the repo | Kaggle logs vs HEAD `a5e7890` | 7.4 M trainable parameters = attention-only r16 (derived); HEAD hard-codes all seven projections (29.9 M); `max_len` 2048 vs default 2560; the "fix: OOM peft patches" commit was reverted | make `target_modules` a config field, record commit and package versions in `done.json` (spec C4); print the commit on Kaggle (the clone cell does not refresh an existing `buster_lib/`) |
+| 11:39 failure undiagnosed | Kaggle, exit code 1 on both ranks | no out-of-memory text; the launcher raises `TrainingError` with a log tail only for non-OOM failures | send `error_rank0.txt` or the `TrainingError` text |
+| `LLM.max_new_tokens = 768` is project-wide | `config.py` | truncates Format C (0.55-1.0 k tokens per chunk) | pass `merged_spec`'s 2048 and check `share_at_cap` |
+| Docs one snapshot behind the code | `instructions/` | written at `3fb4957`; HEAD is `a5e7890` with `lora*`, `tagged`, `serving`, `cost`, `notebooks/1_3` | `04_code_map.md` now has an "Added since the first snapshot" section; bump `00_START_HERE.md` and `07_session_log.md` (spec C12) |
 
 ## Lessons the project already wrote down (keep applying)
 

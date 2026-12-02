@@ -2,6 +2,8 @@
 
 13 tests, all pass (`pytest utils`): `test_drift.py` (3), `test_evaluator.py` (4), `test_llm.py` (6). GPU, GLiNER, vLLM and bitsandbytes paths are **untestable without a GPU** and have no unit tests.
 
+> **Snapshot gap (found 2026-12-02, 1.2 design session).** This file was written at HEAD `3fb4957`. The repo at HEAD `a5e7890` ("Revert 'fix: OOM peft patches'") also has `lora.py`, `lora_worker.py`, `tagged.py`, `serving.py`, `cost.py` and the tests `test_lora.py`, `test_tagged.py`, `test_serving.py`, `test_cost.py`, plus `notebooks/1_3/`. They are documented in the "Added since the first snapshot" section below. **Those tests were not run in this session** (no GPU, packages not installed), so the "13 passed" count is stale. `notebooks/1_2/` does not exist in the repo: the OOM logs come from a Kaggle notebook that is not committed.
+
 ## Important: the dataset is NOT in the zip
 
 Gold documents come from Hugging Face `expertai/BUSTER` (`data.load_buster_hf`). In this chat sandbox `huggingface.co` is not on the network allow-list, so **F1 cannot be recomputed here**; only things that need no gold work (reading `predictions.csv`, mention-level agreement between runs, error-free summaries from `meta.json`/`results/*.csv`). If the user needs live re-scoring, ask them to upload the dataset (as JSONL for `load_buster_jsonl`) or to enable the domain. Headline numbers are already stored in `workspace/results/*.csv|json`, so most questions do not need re-scoring.
@@ -24,6 +26,39 @@ Gold documents come from Hugging Face `expertai/BUSTER` (`data.load_buster_hf`).
 | `drift.py` | mention agreement / drift between runs, ratio bootstrap, token-level KL, chunk agreement | added for 1.1a |
 | `viz.py` | figure helpers, colours, dry-run watermark | |
 | `synthetic.py` | synthetic corpus for dry runs | |
+
+## Added since the first snapshot (read from code, 2026-12-02; not executed)
+
+| Module | Purpose | Key facts |
+|---|---|---|
+| `tagged.py` | **Format C** (hypothesis 1.2): the model copies the chunk and wraps each mention in role tags `<BUY> </BUY>`, `<SELL>`, `<ACQ>`, `<LEGAL>`, `<ADV>`, `<REV>`; no string propagation, so the 0.483 Format A ceiling does not apply | `build_prompt_c`, `render_tagged`, `parse_tagged` (aligns with difflib if the model changed words; chunk output under 80% word coverage counts as a parse failure), `chunk_gold_spans`, `spans_to_mentions`, `aggregate_chunks` (overlap resolution: keep the chunk where the mention is most central), `build_sft_examples(docs, neg_keep=1.0)` (one example per 500/100 chunk), `run_tagged_extraction` (resumable, same schema as `runs.run_llm_extraction`, writes tokens, coverage, unaligned spans), `MockTaggedBackend` |
+| `lora.py` | Launcher for LoRA training: `LoraTrainConfig`, `train_lora`, `merge_adapter`, `merged_spec`, `estimate_training` | Defaults: Qwen2.5-3B-Instruct, `quant="none"` (fp16), r16, alpha 32, dropout 0.05, 2 epochs, lr 1e-4, effective batch 16, micro-batch 2, `max_len` 2560, 150 FOLD_4 validation chunks, checkpoint every 50 steps, `reserve_gib` 5. **Fallback chain**: DDP micro-batch 2, DDP 1, model-parallel 2, model-parallel 1; the next step is tried only after an OOM signal (exit 17, `oom.json`, exit -9/137, or an out-of-memory string in the last 6,000 characters of the log); any other failure raises `TrainingError` with the log tail. Sets `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`. `merged_spec` default `max_new_tokens=2048` |
+| `lora_worker.py` | Training worker (standalone, run through torchrun or directly) | Custom loop: fp16 autocast + GradScaler, fp32 LoRA weights over a frozen fp16 or NF4 base, gradient checkpointing (`use_reentrant=False`), accumulation to a constant effective batch. **LoRA targets are hard-coded to all seven projections** (q,k,v,o,gate,up,down; 29.9 M parameters at r16 on Qwen2.5-3B). **Ranks load the model one after the other with a barrier (serial loading)**. Resume is strategy-independent (epoch permutation `Random(seed*1000+e)`; step s consumes examples `[s*B,(s+1)*B)`). A forward/backward **probe** on the longest `mb` examples runs before step 1. Exit codes: 0 ok, **17 CUDA OOM** (writes `oom.json`, error truncated to 500 characters), 3 persistent NaN. Other failures write `error_rank<k>.txt`. Outputs in the run folder: `config.json`, `train.jsonl`, `val.jsonl`, `train_log.jsonl`, `ckpt/state.pt`, `best/`, `last/`, `done.json`, `logs/<stamp>_<strategy>_mb<k>.log` |
+| `serving.py` | Resilient inference chain for Kaggle: data-parallel replicas (serial load), then model-parallel; OOM at load or generate moves one step down and **retries the same requests**; every attempt recorded in `meta.json -> serving.attempts` | `prefetch_weights`, `full_error_text`, `classify_failure`, `VLLMDataParallelBackend`, `ResilientBackend` |
+| `cost.py` | Cost model for 1.3 and 1.2: dollars per 1,000 documents, ratio, break-even volume | `Measurement`, `usd_per_1000`, `cost_table`, `encoder_fixed_cost(train_seconds, train_gpus, ...)`, `break_even_docs`, `break_even_table`, `verdict_13`, `measurement_from_meta`, `time_roberta_inference`. Prices are "suggested" assumptions; the ratio does not depend on them when both run on the same GPU type |
+
+### Serial loading, where it is and is not
+
+- **Training:** `lora_worker.py`, loop over ranks with `dist.barrier()` (confirmed by a real log: rank 0 44 s including the download, rank 1 10 s).
+- **Inference:** `HFDataParallelBackend(serial_load=True)` by default (replica g+1 starts only after replica g reported ready). `serial_load=False` restores start-all-then-wait. Model-parallel is one process.
+- **Merge:** single process on `cuda:0`; run with both GPUs free.
+- `serving.prefetch_weights` (download once in the parent) exists but `lora_worker.py` does not call it.
+
+### LoRA training memory model (derived, 3B, T4 about 14.5 GiB usable)
+
+fp16 weights about 5.8 GiB; NF4 about 2.5 GiB (embeddings and norms are cast to fp32 by `prepare_model_for_kbit_training`); full-sequence logits for 1,835 tokens are 0.52 GiB fp16 and 1.04 GiB fp32, and the loss path peaks at about 3-4 GiB per sequence (6-8 GiB at micro-batch 2). Expected peaks: fp16 mb1 about 10.5-11.5 GiB, fp16 mb2 14-16 GiB (over), NF4 mb1 about 7-8 GiB. Full derivation: `08_spec_1.2_lora.md` section 2.2.
+
+### LoRA changes made 2026-12-02 (CPU-tested only)
+
+`LoraTrainConfig` gained `targets` (`"all"`/`"attn"`), `chunked_loss` (default True: LM head only on labelled positions, in 512-position checkpointed slices, equal to the HF loss in value and gradients, `test_lora_loss.py`) and `require_free_gib` (the launcher kills stale workers and refuses to start while a GPU has more than that in use). The worker probes train and eval on the longest examples of the FULL sets, in train mode, logs free GPU memory at stages, keeps the full OOM text (`oom_<strategy>_mb<k>_rank<r>.json`), and the launcher keeps earlier attempts' evidence under `logs/*_prev_*`. `done.json` records targets, commit and package versions.
+
+### Known blind spots of the LoRA smoke test (code facts; the first three were fixed, see above)
+
+- With `max_steps` set, the data are cut to `effective_batch * max_steps` examples **before** the probe, so the probe covers the longest of 96 examples, not of the training set.
+- `evaluate()` uses batches of 2 whatever the micro-batch, and the probe does not run it.
+- The launcher deletes `oom.json` at the start of each attempt and the worker's log line carries no PyTorch message, so the allocation size and the "other processes" figures are lost.
+- A `done.json` in the output folder makes `train_lora` return without training; use one output folder per configuration.
+- `LLM.max_new_tokens = 768` (project-wide) would truncate Format C output (about 0.55-1.0 k tokens per chunk); use `merged_spec`'s value and check `raw_output_stats(...)['share_at_cap']`.
 
 ## Run folder schema
 
@@ -54,12 +89,14 @@ print(S.paired_diff(a, b, idx).fmt())
 
 ## vLLM status and gaps (matters for roadmap Phase 0 / 1.3)
 
-`VLLMBackend` exists: `enable_prefix_caching=True`, `max_model_len=32768`, `dtype="half"`, greedy, `quantization="bitsandbytes"` when `spec.quant4`, tensor parallel = GPU count for `parallel="model"`. It has **never produced a reported result**. Gaps: no AWQ/GPTQ path in `ModelSpec` (roadmap wants official AWQ-int4); no batching/timing instrumentation for 1.3 cost numbers; `max_model_len=32768` is too large for 2 x T4 KV cache with a 32B model; no LoRA adapter support; LLM-side only `Format A/B` prompts, no inline-tagging or token-classification head for the LoRA arms.
+`VLLMBackend` exists: `enable_prefix_caching=True`, `max_model_len=32768`, `dtype="half"`, greedy, `quantization="bitsandbytes"` when `spec.quant4`, tensor parallel = GPU count for `parallel="model"`. It has **never produced a reported result**. Gaps: no AWQ/GPTQ path in `ModelSpec` (roadmap wants official AWQ-int4); no batching/timing instrumentation for 1.3 cost numbers; `max_model_len=32768` is too large for 2 x T4 KV cache with a 32B model; no LoRA adapter loading in `VLLMBackend` (serve a merged model by path instead, `lora.merge_adapter` + `merged_spec`). Inline tagging now exists (`tagged.py`, Format C); a token-classification head for a LoRA arm does **not** exist. **vLLM still has no reported result: both vLLM arms failed in 1.3** (`notebooks/1_3/workspace/results/1.3_summary.json`: "data-parallel worker 0 failed", message empty).
 
 ## Kaggle workflow gotchas
 
 - Notebook clones the repo as `buster_lib` and restores dependency outputs from the committed `notebooks/<id>/workspace`. **Push patched `utils/` and workspaces before cloning**; the clone cell does not refresh an existing `buster_lib/`.
 - 5.1b's restore cell copies only the prereg file; to avoid re-running 67 minutes, copy `runs/llm_qwen2.5-3b_fmtA_shots{0,1,3,5}_nocap` into the new session's `workspace/runs/`, then set `SHOTS=(10,20)`.
+- LoRA: out directory under `/kaggle/working` and save a notebook version per epoch; the session cap (12 h) deletes the folder, and resume needs `ckpt/state.pt`.
+- Before any LoRA run: restart the kernel, check `nvidia-smi` shows under 1 GiB used on both GPUs, and print the commit of `/kaggle/working/buster_lib` (a stale clone is possible, see above).
 - `HF_TOKEN` must be set for model/dataset downloads. `FREE_WEIGHTS_AFTER` purges cached weights.
 - One model per session is safest; raw outputs are cached every few documents (`BLOCK_DOCS`), finished levels skipped.
 - Dry-run default: `BUSTER_DRY_RUN` unset means ON. Set `BUSTER_DRY_RUN=0` for real runs.
