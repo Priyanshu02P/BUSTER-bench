@@ -1,0 +1,6 @@
+{
+ "hypothesis": "1.3",
+ "verdict": "NOT SUPPORTED",
+ "best_arm": "hf_batched",
+ "dry_run": false
+}

@@ -1,0 +1,98 @@
+{
+ "format": "A",
+ "n_shots": 5,
+ "n_chunks_called": 19,
+ "parse_failures": 0,
+ "parse_failure_rate": 0.0,
+ "invalid_items": 0,
+ "tokens_in": 95362,
+ "tokens_out": 617,
+ "wall_clock_s": 51.624969482421875,
+ "resumed": false,
+ "shots_kept_hist": {
+  "5": 19
+ },
+ "serving": {
+  "backend": "hf-transformers-data-parallel",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": null,
+  "quantised_4bit": false,
+  "precision": "fp16",
+  "memory_footprint_gib": 5.748,
+  "linear_quantised": 0,
+  "linear_total": 253,
+  "dtype": "float16",
+  "placement": "data_parallel:2x",
+  "devices_used": [],
+  "batch_size": 4,
+  "oom_backoffs": 0,
+  "peak_alloc_gib_per_visible_gpu": [
+   5.75
+  ],
+  "max_new_tokens": 768,
+  "max_input_tokens": null,
+  "cpu_offload": false,
+  "decoding": "greedy",
+  "n_replicas": 2,
+  "serial_load": true,
+  "strategy_used": "data",
+  "strategies_allowed": [
+   "data",
+   "model"
+  ],
+  "attempts": [
+   {
+    "strategy": "data",
+    "phase": "load",
+    "ok": true,
+    "seconds": 28.2
+   }
+  ],
+  "engine": "hf"
+ },
+ "run_id": "warmup",
+ "evaluator_version": "1.0.0",
+ "gpu": "Tesla T4",
+ "doc_ids_covered": [
+  "1000694-000110465920067846-tm2021120d1_ex99-1",
+  "1001601-000114420415054463-v420022_ex99-1",
+  "1001604-000100160405000225-alterrasalepressrelease",
+  "1002517-000095013507005433-b66715ncexv99w1",
+  "1002590-000119312504219238-dex991",
+  "1004724-000100472415000051-ex9913"
+ ],
+ "n_predictions": 94,
+ "config": {
+  "encoder": {
+   "model_name": "roberta-base",
+   "epochs": 5,
+   "lr": 3e-05,
+   "effective_batch": 16,
+   "micro_batch": 4,
+   "max_length": 512,
+   "window_overlap": 128,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "extended_epochs": 10,
+   "small_data_threshold": 100
+  },
+  "llm": {
+   "chunk_size": 500,
+   "chunk_overlap": 100,
+   "n_shots": 5,
+   "max_new_tokens": 768,
+   "temperature": 0.0,
+   "shot_selection": "greedy_label_coverage"
+  },
+  "seeds": {
+   "sample": 13,
+   "train": [
+    13,
+    21,
+    42
+   ],
+   "bootstrap": 13
+  },
+  "n_bootstrap": 1000
+ }
+}
