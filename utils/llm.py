@@ -84,9 +84,19 @@ def count_quantised_linear(model) -> dict:
     return {"linear_quantised": q, "linear_total": tot}
 
 
-def is_oom(e: BaseException) -> bool:
-    """True for CUDA/host out-of-memory style failures (also when wrapped in another exception's text)."""
-    return "out of memory" in f"{type(e).__name__} {e}".lower() or type(e).__name__ in ("OutOfMemoryError", "MemoryError")
+_OOM_MARKERS = ("out of memory", "cuda oom", "outofmemory", "cublas_status_alloc_failed", "cuda error: out of memory",
+                "died without a message", "oom-killed", "cannot allocate memory")
+
+
+def is_oom(e: BaseException | str) -> bool:
+    """True for CUDA/host out-of-memory style failures (also when wrapped in another exception's text).
+
+    Matches the message ``HFBackend._run_batch_safe`` raises for a single prompt that does not fit ("CUDA OOM on a SINGLE prompt"),
+    which the earlier "out of memory"-only test MISSED (the 5.1b 10-shot failure was most likely this), and a data-parallel worker
+    that died without a message (the kernel's host-RAM OOM killer). Accepts an exception or its text."""
+    if isinstance(e, str):
+        return any(m in e.lower() for m in _OOM_MARKERS)
+    return any(m in f"{type(e).__name__} {e}".lower() for m in _OOM_MARKERS) or type(e).__name__ in ("OutOfMemoryError", "MemoryError")
 
 
 _EX, _REAL = "### Example ", "### Now the real input"
@@ -307,7 +317,11 @@ class HFDataParallelBackend(Backend):
     """
     name = "hf-transformers-data-parallel"
 
-    def __init__(self, spec: ModelSpec, n_gpus: int | None = None, _factory: str | None = None, **kw):
+    def __init__(self, spec: ModelSpec, n_gpus: int | None = None, _factory: str | None = None, serial_load: bool = True, **kw):
+        """``serial_load=True`` (default): replica g+1 is started only after replica g reported ready. Loading both replicas at the
+        same time doubles the peak HOST-RAM use (two copies of the shards in flight; Kaggle has ~29 GB), makes both read the same
+        cache files at once, and was a suspect for 'worker died without a message'. It costs one extra model-load time (~1 min for
+        a 3B once the weights are cached). ``serial_load=False`` restores the old start-all-then-wait behaviour."""
         import multiprocessing as mp
         if n_gpus is None:
             import torch
@@ -315,14 +329,24 @@ class HFDataParallelBackend(Backend):
         n = n_gpus
         if n < 1:
             raise RuntimeError("data parallel needs at least one CUDA device")
-        self.spec, self.n, self._ctx = spec, n, mp.get_context("spawn")
+        self.spec, self.n, self._ctx, self.serial_load = spec, n, mp.get_context("spawn"), serial_load
         self.in_qs = [self._ctx.Queue() for _ in range(n)]
         self.out_qs = [self._ctx.Queue() for _ in range(n)]
         self.procs = [self._ctx.Process(target=_dp_worker, args=(spec, g, kw, self.in_qs[g], self.out_qs[g], _factory), daemon=True)
                       for g in range(n)]
-        for p in self.procs:
-            p.start()
-        self.replica_info = [self._recv(g)[1] for g in range(n)]           # blocks until every replica has loaded
+        self.replica_info: list[dict] = []
+        try:
+            if serial_load:
+                for g in range(n):
+                    self.procs[g].start()
+                    self.replica_info.append(self._recv(g)[1])             # replica g is fully loaded before g+1 starts
+            else:
+                for p in self.procs:
+                    p.start()
+                self.replica_info = [self._recv(g)[1] for g in range(n)]   # blocks until every replica has loaded
+        except BaseException:
+            self.close()                                                   # do not leave half-loaded replicas holding VRAM
+            raise
 
     def _recv(self, g: int):
         import queue
@@ -339,7 +363,7 @@ class HFDataParallelBackend(Backend):
 
     def describe(self):
         d = dict(self.replica_info[0])
-        d.update({"backend": self.name, "placement": f"data_parallel:{self.n}x", "n_replicas": self.n})
+        d.update({"backend": self.name, "placement": f"data_parallel:{self.n}x", "n_replicas": self.n, "serial_load": self.serial_load})
         return d
 
     def generate(self, reqs):
@@ -354,9 +378,13 @@ class HFDataParallelBackend(Backend):
         return out
 
     def close(self):
-        for q in self.in_qs:
-            q.put(None)
+        for q, p in zip(self.in_qs, self.procs):
+            if p.is_alive():
+                try: q.put(None)
+                except Exception: pass
         for p in self.procs:
+            if p.pid is None:                                              # never started
+                continue
             p.join(timeout=60)
             if p.is_alive():
                 p.terminate()
@@ -366,34 +394,58 @@ class HFDataParallelBackend(Backend):
 # vLLM (recommended for full-fold runs and for 1.3 cost measurements)
 # --------------------------------------------------------------------------- #
 class VLLMBackend(Backend):
+    """vLLM engine. ``prefix_caching`` is a switch because 1.3 measures its effect. T4 notes: fp16 only (``dtype="half"``), no
+    FlashAttention-2 (vLLM falls back to another attention backend; UNTESTED on Kaggle T4 x2 for the vLLM version you install -
+    check ``describe()`` and the first-batch timing before trusting a long run)."""
     name = "vllm"
 
     def __init__(self, spec: ModelSpec, max_new_tokens: int | None = None, gpu_mem_util: float = 0.90,
-                 tensor_parallel: int = 1, max_model_len: int = 32768, dtype: str = "half"):
+                 tensor_parallel: int = 1, max_model_len: int = 16384, dtype: str = "half", prefix_caching: bool = True,
+                 enforce_eager: bool = False, max_num_seqs: int | None = None, quantization: str | None = None):
         from vllm import LLM as _LLM, SamplingParams
         from transformers import AutoTokenizer
         max_new_tokens = max_new_tokens or getattr(spec, "max_new_tokens", None) or LLM.max_new_tokens
-        self.spec, self.max_new_tokens = spec, max_new_tokens
+        self.spec, self.max_new_tokens, self.prefix_caching = spec, max_new_tokens, prefix_caching
+        self.tensor_parallel, self.max_model_len, self.gpu_mem_util = tensor_parallel, max_model_len, gpu_mem_util
         self.tok = AutoTokenizer.from_pretrained(spec.hf_id)
-        kw = dict(model=spec.hf_id, enable_prefix_caching=True, gpu_memory_utilization=gpu_mem_util,
-                  tensor_parallel_size=tensor_parallel, max_model_len=max_model_len, dtype=dtype)
-        if spec.quant4:
+        kw = dict(model=spec.hf_id, enable_prefix_caching=prefix_caching, gpu_memory_utilization=gpu_mem_util,
+                  tensor_parallel_size=tensor_parallel, max_model_len=max_model_len, dtype=dtype, enforce_eager=enforce_eager)
+        if max_num_seqs:
+            kw["max_num_seqs"] = max_num_seqs
+        if quantization:
+            kw["quantization"] = quantization
+        elif spec.quant4:
             kw["quantization"] = "bitsandbytes"
         self.llm = _LLM(**kw)
         self.sp = SamplingParams(temperature=0.0, max_tokens=max_new_tokens)
+        self.n_prompts = self.cached_tokens = self.prompt_tokens = 0
 
     def describe(self):
         return {"backend": self.name, "model": self.spec.hf_id, "quantised_4bit": self.spec.quant4,
-                "prefix_caching": True, "max_new_tokens": self.max_new_tokens, "decoding": "greedy"}
+                "prefix_caching": self.prefix_caching, "tensor_parallel": self.tensor_parallel, "max_model_len": self.max_model_len,
+                "gpu_mem_util": self.gpu_mem_util, "max_new_tokens": self.max_new_tokens, "decoding": "greedy",
+                "prompts_seen": self.n_prompts, "prompt_tokens_seen": self.prompt_tokens,
+                "cached_prompt_tokens": self.cached_tokens,        # 0 when the vLLM version does not report it (then: unknown, not zero)
+                "cached_share": (self.cached_tokens / self.prompt_tokens) if self.prompt_tokens and self.cached_tokens else None}
 
     def generate(self, reqs):
         prompts = [self.tok.apply_chat_template(r.messages, tokenize=False, add_generation_prompt=True) for r in reqs]
         outs = self.llm.generate(prompts, self.sp)
-        return [GenResult(o.outputs[0].text, len(o.prompt_token_ids), len(o.outputs[0].token_ids)) for o in outs]
+        res = []
+        for r, o in zip(reqs, outs):
+            self.n_prompts += 1; self.prompt_tokens += len(o.prompt_token_ids)
+            self.cached_tokens += int(getattr(o, "num_cached_tokens", 0) or 0)
+            res.append(GenResult(o.outputs[0].text, len(o.prompt_token_ids), len(o.outputs[0].token_ids),
+                                 shots_kept=fit_messages(r.messages, None, None)[1]))
+        return res
 
     def close(self):
         import torch
-        del self.llm; gc.collect(); torch.cuda.empty_cache()
+        try:
+            self.llm.llm_engine.engine_core.shutdown()          # V1 engine runs in a child process; ignore if the attribute is absent
+        except Exception:
+            pass
+        self.llm = None; gc.collect(); torch.cuda.empty_cache()
 
 
 # --------------------------------------------------------------------------- #

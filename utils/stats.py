@@ -122,3 +122,17 @@ def seed_summary(values: Sequence[float]) -> tuple[float, float]:
     """mean and sample standard deviation across training seeds (ddof=1 when >1 seed)."""
     v = np.asarray(values, dtype=float)
     return float(v.mean()), float(v.std(ddof=1)) if len(v) > 1 else 0.0
+
+
+def noninferiority(diff: PairedDiff, margin: float) -> str:
+    """Three-way verdict for 'A matches or beats B' with an equivalence margin (same units as the metric, e.g. 0.03 = 3 F1 points).
+
+        'non-inferior'  the CI lower bound of A-B is above -margin   (A is at most ``margin`` worse, with 95% confidence)
+        'inferior'      the CI upper bound of A-B is below -margin   (A is worse by more than ``margin``)
+        'undecided'     the CI straddles -margin: the data cannot tell (typical on 100 documents for a rare role)
+    The margin must be fixed in the pre-registration, and a CI half-width above the margin means 'undecided' is the expected outcome."""
+    if diff.lo > -margin:
+        return "non-inferior"
+    if diff.hi < -margin:
+        return "inferior"
+    return "undecided"

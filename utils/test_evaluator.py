@@ -35,3 +35,12 @@ def test_unique_protocol_ignores_duplicates():
     dup = {d.doc_id: [Mention(m.start, m.end, m.text, m.label) for m in d.mentions] * 2}
     s = ev.score(dup, [d], "unique", True)
     assert s.totals[1] == 0 and s.totals[2] == 0
+
+
+def test_noninferiority_three_way():
+    import numpy as np
+    from .stats import PairedDiff, noninferiority
+    mk = lambda lo, hi: PairedDiff((lo + hi) / 2, (lo + hi) / 2, lo, hi, 0.5)
+    assert noninferiority(mk(-0.02, 0.04), 0.03) == "non-inferior"
+    assert noninferiority(mk(-0.12, -0.05), 0.03) == "inferior"
+    assert noninferiority(mk(-0.09, 0.02), 0.03) == "undecided"
