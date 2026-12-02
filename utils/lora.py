@@ -46,6 +46,9 @@ class LoraTrainConfig:
     lr: float = 1e-4                     # (suggested) conservative for fp16 on T4; 2e-4 is common for QLoRA
     effective_batch: int = 16            # (paper's encoder value, reused)
     micro_batch: int = 2
+    targets: str = "all"                 # "attn" = q,k,v,o only (7.4 M parameters at r16 on the 3B) | "all" = also gate,up,down (29.9 M)
+    chunked_loss: bool = True            # LM head only on labelled positions, in slices (same loss value, much less memory)
+    require_free_gib: float = 1.0        # launcher refuses to start an attempt while a GPU has more than this many GiB in use
     max_len: int = 2560                  # tokens of prompt + target; a 500-word chunk is ~1.6 to 1.9k
     warmup_ratio: float = 0.03
     weight_decay: float = 0.0
@@ -68,6 +71,51 @@ def _cmd(strategy: str, mb: int, cfg_path: Path, n_gpus: int) -> list[str]:
     return [sys.executable] + base
 
 
+def _gpu_used_gib() -> list[float] | None:
+    """Per-GPU memory in use (GiB) from nvidia-smi, or None when it is not available (CPU box, unit tests)."""
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=20)
+        return [float(x) / 1024 for x in r.stdout.split() if x.strip()] if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def _kill_stale_workers() -> None:
+    """Leftover workers of an earlier attempt would keep their GPU memory. Only processes running OUR worker script are matched."""
+    try:
+        subprocess.run(["pkill", "-9", "-f", str(WORKER)], capture_output=True, timeout=20)
+    except Exception:
+        pass
+
+
+def wait_gpus_free(max_used_gib: float, timeout_s: float = 90.0, poll_s: float = 3.0) -> list[float] | None:
+    """Wait until every GPU shows at most ``max_used_gib`` in use. Raises TrainingError (with nvidia-smi's process list) on timeout:
+    an attempt on an occupied card fails with an out-of-memory error that says nothing about the model."""
+    t0 = time.time(); used = _gpu_used_gib()
+    while used is not None and max(used, default=0.0) > max_used_gib and time.time() - t0 < timeout_s:
+        time.sleep(poll_s); used = _gpu_used_gib()
+    if used is not None and max(used, default=0.0) > max_used_gib:
+        try:
+            who = subprocess.run(["nvidia-smi"], capture_output=True, text=True, timeout=20).stdout[-2500:]
+        except Exception:
+            who = "(nvidia-smi failed)"
+        raise TrainingError(f"GPU memory in use before the attempt: {[round(u, 1) for u in used]} GiB (limit {max_used_gib}). Another process "
+                            f"(often this notebook's own kernel: restart it) holds the card. nvidia-smi:\n{who}")
+    return used
+
+
+def _commit() -> str | None:
+    try:
+        r = subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() or None
+    except Exception:
+        return None
+
+
+def _error_tails(out_dir: Path, n: int = 2500) -> str:
+    return "\n".join(f"--- {f.name} ---\n{f.read_text()[-n:]}" for f in sorted(out_dir.glob("error_rank*.txt")))
+
+
 def _is_oom_exit(rc: int, out_dir: Path, log_text: str) -> bool:
     return rc in (OOM_EXIT, -9, 137) or (out_dir / "oom.json").exists() or is_oom(log_text[-6000:])
 
@@ -88,7 +136,7 @@ def train_lora(cfg: LoraTrainConfig, train_examples: list[dict], val_examples: l
         if not (out / name).exists():
             write_jsonl(out / name, rows)
     cfg_path = out / "config.json"
-    cfg_path.write_text(json.dumps({**asdict(cfg), "base": cfg.base_hf_id, "out_dir": str(out)}, indent=1))
+    cfg_path.write_text(json.dumps({**asdict(cfg), "base": cfg.base_hf_id, "out_dir": str(out), "code_commit": _commit()}, indent=1))
     if (out / "done.json").exists():
         print("[lora] done.json exists - nothing to train (delete the output folder to retrain)")
         return {**json.loads((out / "done.json").read_text()), "attempts": []}
@@ -98,9 +146,15 @@ def train_lora(cfg: LoraTrainConfig, train_examples: list[dict], val_examples: l
         raise TrainingError(f"no valid (strategy, micro-batch) for {n_gpus} GPU(s), effective batch {cfg.effective_batch}")
     env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "TOKENIZERS_PARALLELISM": "false", **(extra_env or {})}
     attempts = []
-    for strategy, mb in plan:
-        (out / "oom.json").unlink(missing_ok=True)
-        stamp = time.strftime("%Y%m%d-%H%M%S"); logf = out / "logs" / f"{stamp}_{strategy}_mb{mb}.log"
+    for n_attempt, (strategy, mb) in enumerate(plan):
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        for old in list(out.glob("oom*.json")) + list(out.glob("error_rank*.txt")):          # keep the evidence of earlier attempts
+            old.replace(out / "logs" / f"{stamp}_a{n_attempt}_prev_{old.name}")
+        _kill_stale_workers()
+        used = wait_gpus_free(cfg.require_free_gib)
+        logf = out / "logs" / f"{stamp}_{strategy}_mb{mb}.log"
+        if used is not None:
+            print(f"[lora] GPU memory in use before the attempt: {[round(u, 2) for u in used]} GiB")
         print(f"[lora] attempt: strategy={strategy} micro_batch={mb} -> {logf.name}")
         cmd = _cmd(strategy, mb, cfg_path, n_gpus)
         t0 = time.time(); lines = []
@@ -119,7 +173,8 @@ def train_lora(cfg: LoraTrainConfig, train_examples: list[dict], val_examples: l
         att["outcome"] = "oom" if _is_oom_exit(rc, out, text) else "error"
         attempts.append(att)
         if att["outcome"] == "error":
-            raise TrainingError(f"training failed (exit {rc}, {strategy}, micro-batch {mb}); not an out-of-memory signal. Log tail:\n" + text[-3000:])
+            raise TrainingError(f"training failed (exit {rc}, {strategy}, micro-batch {mb}); not an out-of-memory signal. Log tail:\n" + text[-3000:]
+                                + "\n" + _error_tails(out))
         print(f"[lora] out of memory ({strategy}, micro-batch {mb}) -> next attempt (progress is checkpointed and resumes)")
     raise TrainingError("out of memory in every attempt:\n" + json.dumps(attempts, indent=1))
 

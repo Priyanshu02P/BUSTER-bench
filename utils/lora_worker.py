@@ -18,6 +18,11 @@ Design
   use and avoids two processes reading the same shards at once.
 * A fwd/bwd PROBE on the longest examples runs before step 1, so an OOM shows up in the first minute, not after two hours.
 * Best adapter = lowest validation loss (the paper's rule: FOLD 4), evaluated at every epoch end.
+* SELECTIVE LOSS (cfg["chunked_loss"], default on): the LM head is applied only to positions that carry a label, in slices of
+  ``LOSS_SLICE`` positions under activation checkpointing, so the full-sequence logits (1 to 4 GiB for a 1.8k-token sequence on a
+  152k vocabulary) are never materialised. Same value as the Hugging Face mean loss (see ``selective_ce`` and test_lora_loss.py).
+* The probe also runs the validation pass on the longest validation examples, and the validation micro-batch equals the training one.
+* Every OOM leaves the FULL PyTorch message in the log and in ``oom_<strategy>_mb<k>_rank<r>.json`` (plus ``oom.json`` for the launcher).
 * Exit codes: 0 ok | 17 CUDA OOM (the launcher then retries with a smaller micro-batch / other strategy) | 3 persistent NaN loss.
 """
 import argparse
@@ -37,6 +42,70 @@ OOM_EXIT, NAN_EXIT = 17, 3
 
 def log(msg):
     print(f"[lora] {msg}", flush=True)
+
+
+def mem(tag, torch):
+    """One line per visible GPU: free / total GiB as the driver sees it (includes other processes) and this process's allocation."""
+    try:
+        parts = []
+        for i in range(torch.cuda.device_count()):
+            free, total = torch.cuda.mem_get_info(i)
+            parts.append(f"cuda:{i} free {free / 2**30:.1f}/{total / 2**30:.1f} GiB, torch-allocated {torch.cuda.memory_allocated(i) / 2**30:.1f} GiB")
+        log(f"mem[{tag}] " + " | ".join(parts))
+    except Exception as e:                                           # never let diagnostics break training
+        log(f"mem[{tag}] unavailable: {e!r}")
+
+
+LOSS_SLICE = 512
+
+
+def selective_ce(hidden, lm_head, labels, torch, slice_len=LOSS_SLICE):
+    """Mean next-token cross-entropy over positions whose NEXT label is not -100, without building full-sequence logits.
+    hidden: (B, T, H) final hidden states; labels: (B, T) with -100 on the prompt. Identical to HF's shift-and-mean loss."""
+    from torch.utils.checkpoint import checkpoint
+    h, y = hidden[:, :-1], labels[:, 1:]
+    keep = y != -100
+    n = int(keep.sum())
+    if n == 0:
+        return hidden.sum() * 0.0
+    h, y = h[keep], y[keep].to(h.device)                             # (n, H), (n,)
+    dev = lm_head.weight.device
+    h, y = h.to(dev), y.to(dev)
+
+    def piece(hs, ys):
+        return torch.nn.functional.cross_entropy(lm_head(hs).float(), ys, reduction="sum")
+
+    total = 0.0
+    for i in range(0, n, slice_len):
+        total = total + checkpoint(piece, h[i:i + slice_len], y[i:i + slice_len], use_reentrant=False)
+    return total / n
+
+
+def make_loss_module(peft_model, torch, chunked):
+    """Module whose forward returns the loss; DDP wraps THIS, so the gradient hooks cover everything. ``chunked=False`` = HF loss."""
+    class LossModule(torch.nn.Module):
+        def __init__(self, m):
+            super().__init__()
+            self.m = m
+
+        def forward(self, input_ids, attention_mask, labels):
+            if not chunked:
+                return self.m(input_ids=input_ids, attention_mask=attention_mask, labels=labels).loss
+            causal = self.m.base_model.model                          # Qwen2ForCausalLM inside the PEFT wrapper
+            hidden = causal.model(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+            return selective_ce(hidden, causal.lm_head, labels, torch)
+    return LossModule(peft_model)
+
+
+def versions():
+    out = {}
+    for name in ("torch", "transformers", "peft", "bitsandbytes", "accelerate"):
+        try:
+            import importlib.metadata as md
+            out[name] = md.version(name)
+        except Exception:
+            out[name] = None
+    return out
 
 
 def load_jsonl(p):
@@ -85,8 +154,16 @@ def main():
         run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
             LoraConfig, get_peft_model, prepare_model_for_kbit_training)
     except torch.cuda.OutOfMemoryError as e:
-        (out / "oom.json").write_text(json.dumps({"rank": rank, "strategy": a.strategy, "micro_batch": a.micro_batch, "error": str(e)[:500]}))
+        msg = str(e)
+        rec = json.dumps({"rank": rank, "strategy": a.strategy, "micro_batch": a.micro_batch, "error": msg})      # FULL message: it names the allocation size and who holds the rest
+        (out / "oom.json").write_text(rec)
+        (out / f"oom_{a.strategy}_mb{a.micro_batch}_rank{rank}.json").write_text(rec)
         log(f"CUDA OUT OF MEMORY (rank {rank}, strategy {a.strategy}, micro-batch {a.micro_batch}) -> exit {OOM_EXIT}")
+        log("torch message: " + msg.replace("\n", " ")[:1500])
+        try:
+            mem("at OOM", torch)
+        except Exception:
+            pass
         sys.exit(OOM_EXIT)
     except BaseException:
         (out / f"error_rank{rank}.txt").write_text(traceback.format_exc())
@@ -105,10 +182,16 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
 
     # ---- data (every rank tokenises the same thing: cheap, and deterministic) -------------------------
     tr_raw, va_raw = load_jsonl(out / "train.jsonl"), load_jsonl(out / "val.jsonl")[: cfg["max_val_chunks"]]
-    if cfg.get("max_steps"):                                         # smoke test
+    tr_all = [t for t in (tokenise(tok, e, cfg["max_len"]) for e in tr_raw) if t]
+    va_all = [t for t in (tokenise(tok, e, cfg["max_len"]) for e in va_raw) if t]
+    probe_tr, probe_va = tr_all, va_all                              # the probe always sees the WORST case of the full sets, even in a smoke test
+    tr, va = tr_all, va_all
+    if cfg.get("max_steps"):                                         # smoke test: few examples, but the probe above still uses the full sets
         tr_raw = tr_raw[: eff * cfg["max_steps"]]; va_raw = va_raw[:16]
-    tr = [t for t in (tokenise(tok, e, cfg["max_len"]) for e in tr_raw) if t]; va = [t for t in (tokenise(tok, e, cfg["max_len"]) for e in va_raw) if t]
+        tr = [t for t in (tokenise(tok, e, cfg["max_len"]) for e in tr_raw) if t]; va = [t for t in (tokenise(tok, e, cfg["max_len"]) for e in va_raw) if t]
     if is0:
+        log(f"targets={cfg.get('targets', 'all')} quant={cfg['quant']} chunked_loss={cfg.get('chunked_loss', True)} max_len={cfg['max_len']} | "
+            f"full set: train {len(tr_all)} val {len(va_all)}, longest train {max(len(x) for x, _ in tr_all)} longest val {max(len(x) for x, _ in va_all)}")
         log(f"strategy={a.strategy} world={world} micro_batch={mb} accum={accum} effective_batch={eff} | train {len(tr)}/{len(tr_raw)} "
             f"(dropped {len(tr_raw) - len(tr)} longer than {cfg['max_len']} tokens) | val {len(va)} | mean len {sum(len(x) for x, _ in tr) / len(tr):.0f} "
             f"max {max(len(x) for x, _ in tr)}")
@@ -120,6 +203,8 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
         raise SystemExit("fewer training examples than one effective batch")
 
     # ---- model: ranks load ONE AFTER THE OTHER --------------------------------------------------------
+    if is0:
+        mem("worker start", torch)
     model = None
     for r in range(world):
         if rank == r:
@@ -134,6 +219,7 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
                                     for i in range(torch.cuda.device_count())}
             t0 = time.time(); model = AutoModelForCausalLM.from_pretrained(cfg["base"], **kw)
             log(f"rank {rank}: base model loaded in {time.time() - t0:.0f}s")
+            mem(f"rank {rank} after load", torch)
         if ddp:
             dist.barrier()
     model.config.use_cache = False
@@ -142,8 +228,12 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True, gradient_checkpointing_kwargs=gc_kw)
     else:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs=gc_kw); model.enable_input_require_grads()
+    targets = cfg.get("targets", "all")
+    if targets not in ("attn", "all"):
+        raise SystemExit(f"cfg targets must be 'attn' or 'all', got {targets!r}")
+    target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"] + ([] if targets == "attn" else ["gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(model, LoraConfig(r=cfg["r"], lora_alpha=cfg["alpha"], lora_dropout=cfg["dropout"], task_type="CAUSAL_LM",
-                                             target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+                                             target_modules=target_modules))
     for p in model.parameters():
         if p.requires_grad:
             p.data = p.data.float()                                  # fp32 adapters: required by GradScaler, and more stable
@@ -151,7 +241,8 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
     if is0:
         log(f"trainable parameters: {sum(p.numel() for p in params) / 1e6:.1f} M")
     dev = torch.device(f"cuda:{local}") if (ddp or torch.cuda.device_count() == 1) else next(model.parameters()).device
-    wrapped = torch.nn.parallel.DistributedDataParallel(model, device_ids=[local], find_unused_parameters=False) if ddp else model
+    lossmod = make_loss_module(model, torch, chunked=cfg.get("chunked_loss", True))
+    wrapped = torch.nn.parallel.DistributedDataParallel(lossmod, device_ids=[local], find_unused_parameters=False) if ddp else lossmod
 
     opt = torch.optim.AdamW(params, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     warm = max(1, int(cfg["warmup_ratio"] * total))
@@ -175,25 +266,35 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
     def fwd_bwd(batch, scale, sync):
         ids, att, lab = (t.to(dev) for t in collate(batch, pad_id, torch))
         with (wrapped.no_sync() if (ddp and not sync) else contextlib.nullcontext()), torch.autocast("cuda", dtype=torch.float16):
-            loss = wrapped(input_ids=ids, attention_mask=att, labels=lab).loss
+            loss = wrapped(ids, att, lab)
         scaler.scale(loss * scale).backward()
         return float(loss.detach()), int(att.sum())
 
     # ---- probe: the longest examples, forward + backward, nothing is updated -----------------------------
-    longest = sorted(tr, key=lambda t: -len(t[0]))[:mb]
-    fwd_bwd(longest, 1.0, sync=False); opt.zero_grad(set_to_none=True)
-    if is0:
-        log(f"probe ok: {mb} x {len(longest[0][0])} tokens, peak {[round(torch.cuda.max_memory_allocated(i) / 2**30, 1) for i in range(torch.cuda.device_count())]} GiB per visible GPU")
-
-    def evaluate():
+    def evaluate(examples=None):
+        """Validation loss (mean per target token). Micro-batch = the training micro-batch, so it cannot need more memory than training."""
+        examples = va if examples is None else examples
         model.eval(); s = n = 0.0
         with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
-            for i in range(0, len(va), 2):
-                ids, att, lab = (t.to(dev) for t in collate(va[i:i + 2], pad_id, torch))
-                loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
+            for i in range(0, len(examples), mb):
+                ids, att, lab = (t.to(dev) for t in collate(examples[i:i + mb], pad_id, torch))
+                loss = lossmod(ids, att, lab)
                 k = int((lab[:, 1:] != -100).sum()); s += float(loss) * k; n += k
         model.train()
         return s / max(1, n)
+
+    mem("before probe", torch)
+    model.train()
+    longest = sorted(probe_tr, key=lambda t: -len(t[0]))[:mb]
+    fwd_bwd(longest, 1.0, sync=False); opt.zero_grad(set_to_none=True)
+    if is0:
+        log(f"probe train ok: {mb} x {len(longest[0][0])} tokens, peak {[round(torch.cuda.max_memory_allocated(i) / 2**30, 1) for i in range(torch.cuda.device_count())]} GiB per visible GPU")
+    longest_va = sorted(probe_va, key=lambda t: -len(t[0]))[:mb]
+    evaluate(longest_va)
+    if is0:
+        log(f"probe eval ok: {mb} x {len(longest_va[0][0])} tokens, peak {[round(torch.cuda.max_memory_allocated(i) / 2**30, 1) for i in range(torch.cuda.device_count())]} GiB per visible GPU")
+        log(f"probe ok (train + eval on the longest examples of the FULL sets)")
+        mem("after probe", torch)
 
     def save_state():
         if not is0:
@@ -238,7 +339,9 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
         model.save_pretrained(out / "last")
         (out / "done.json").write_text(json.dumps({"steps": step, "best_val_loss": best, "history": hist, "strategy": a.strategy, "world": world,
                                                   "micro_batch": mb, "train_seconds_this_session": time.time() - t_start,
-                                                  "base": cfg["base"], "quant": cfg["quant"], "n_train": len(tr)}, indent=1))
+                                                  "base": cfg["base"], "quant": cfg["quant"], "n_train": len(tr),
+                                                  "targets": targets, "chunked_loss": cfg.get("chunked_loss", True), "r": cfg["r"], "max_len": cfg["max_len"],
+                                                  "code_commit": cfg.get("code_commit"), "versions": versions()}, indent=1))
         log("done")
     if ddp:
         dist.barrier(); dist.destroy_process_group()

@@ -72,3 +72,22 @@ def test_estimate_and_merged_spec():
     assert "h" in L.estimate_training(4000, 1700, 900, 2)
     s = L.merged_spec("/tmp/merged", "lora-qwen2.5-3b")
     assert s.hf_id == "/tmp/merged" and s.max_new_tokens == 2048 and not s.quant4
+
+
+def test_oom_evidence_of_earlier_attempts_is_kept(tmp_path, monkeypatch):
+    r = _run(tmp_path, monkeypatch, [["ddp", 2, "oom"], ["ddp", 1, "oom"]])
+    kept = sorted(p.name for p in (tmp_path / "out" / "logs").glob("*_prev_oom.json"))
+    assert len(kept) == 2 and (r["strategy"], r["micro_batch"]) == ("model", 2)
+
+
+def test_occupied_gpu_is_refused_not_tried(monkeypatch):
+    monkeypatch.setattr(L, "_gpu_used_gib", lambda: [6.0, 0.2])
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    t = iter(range(0, 10000, 50)); monkeypatch.setattr(L.time, "time", lambda: next(t))
+    with pytest.raises(L.TrainingError, match="GPU memory in use before the attempt"):
+        L.wait_gpus_free(1.0, timeout_s=90)
+
+
+def test_free_gpus_pass(monkeypatch):
+    monkeypatch.setattr(L, "_gpu_used_gib", lambda: [0.3, 0.3])
+    assert L.wait_gpus_free(1.0) == [0.3, 0.3]
