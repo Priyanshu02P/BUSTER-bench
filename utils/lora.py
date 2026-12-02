@@ -113,23 +113,15 @@ def train_lora(cfg: LoraTrainConfig, train_examples: list[dict], val_examples: l
             rc = p.wait()
         text = "".join(lines)
         att = {"strategy": strategy, "micro_batch": mb, "exit_code": rc, "seconds": round(time.time() - t0, 1), "log": str(logf)}
-        oom_file = out / "oom.json"
-        if oom_file.exists():
-            try:
-                att["oom"] = json.loads(oom_file.read_text())
-            except Exception as exc:
-                att["oom"] = {"read_error": str(exc)}
-        att["log_tail"] = text[-6000:]
         if rc == 0 and (out / "done.json").exists():
             att["outcome"] = "ok"; attempts.append(att)
             return {**json.loads((out / "done.json").read_text()), "attempts": attempts}
         att["outcome"] = "oom" if _is_oom_exit(rc, out, text) else "error"
         attempts.append(att)
         if att["outcome"] == "error":
-            raise TrainingError(f"training failed (exit {rc}, {strategy}, micro-batch {mb}); not an out-of-memory signal. "
-                                f"Attempt diagnostics: {json.dumps(att, indent=1)}")
+            raise TrainingError(f"training failed (exit {rc}, {strategy}, micro-batch {mb}); not an out-of-memory signal. Log tail:\n" + text[-3000:])
         print(f"[lora] out of memory ({strategy}, micro-batch {mb}) -> next attempt (progress is checkpointed and resumes)")
-    raise TrainingError("out of memory in every attempt; full causes and log tails:\n" + json.dumps(attempts, indent=1))
+    raise TrainingError("out of memory in every attempt:\n" + json.dumps(attempts, indent=1))
 
 
 def merge_adapter(base_hf_id: str, adapter_dir: str | Path, out_dir: str | Path, device: str | None = None) -> Path:
