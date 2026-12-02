@@ -133,8 +133,6 @@ SWEEP_MAX_NEW_TOKENS = 256
 SWEEP_MAX_INPUT_TOKENS = 3072      # ~ instructions + 2 examples + the real chunk (a 5-shot prompt is ~5,000 tokens). Lower it if OOM persists.
 
 MODEL_SWEEP = [
-    ModelSpec("qwen2.5-1.5b", "Qwen/Qwen2.5-1.5B-Instruct", 1.5, False, parallel="data", batch_size=1,
-              max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # fp16, one replica per GPU
     ModelSpec("qwen2.5-3b",  "Qwen/Qwen2.5-3B-Instruct",  3.1,  False, parallel="data",  batch_size=1,
               max_new_tokens=SWEEP_MAX_NEW_TOKENS, max_input_tokens=SWEEP_MAX_INPUT_TOKENS),   # fp16, one replica per GPU
     ModelSpec("qwen2.5-7b",  "Qwen/Qwen2.5-7B-Instruct",  7.6,  True,  parallel="model", batch_size=1,
