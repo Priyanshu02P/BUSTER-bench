@@ -85,12 +85,27 @@ def main():
         run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
             LoraConfig, get_peft_model, prepare_model_for_kbit_training)
     except torch.cuda.OutOfMemoryError as e:
-        (out / "oom.json").write_text(json.dumps({"rank": rank, "strategy": a.strategy, "micro_batch": a.micro_batch, "error": str(e)[:500]}))
-        log(f"CUDA OUT OF MEMORY (rank {rank}, strategy {a.strategy}, micro-batch {a.micro_batch}) -> exit {OOM_EXIT}")
+        _write_oom(out, rank, a, e)
         sys.exit(OOM_EXIT)
+    except RuntimeError as e:
+        # Some Transformers/PyTorch paths surface CUDA OOM as RuntimeError rather
+        # than torch.cuda.OutOfMemoryError. Preserve the allocation message and traceback.
+        if "cuda" in str(e).lower() and "out of memory" in str(e).lower():
+            _write_oom(out, rank, a, e)
+            sys.exit(OOM_EXIT)
+        (out / f"error_rank{rank}.txt").write_text(traceback.format_exc())
+        raise
     except BaseException:
         (out / f"error_rank{rank}.txt").write_text(traceback.format_exc())
         raise
+
+
+def _write_oom(out, rank, args, error):
+    record = {"rank": rank, "strategy": args.strategy, "micro_batch": args.micro_batch,
+              "error_type": type(error).__name__, "error": str(error)[:4000],
+              "traceback": traceback.format_exc()[-12000:]}
+    (out / "oom.json").write_text(json.dumps(record, indent=1))
+    log(f"CUDA OUT OF MEMORY (rank {rank}, strategy {args.strategy}, micro-batch {args.micro_batch}): {str(error)[:1000]} -> exit {OOM_EXIT}")
 
 
 def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
@@ -112,8 +127,13 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
         log(f"strategy={a.strategy} world={world} micro_batch={mb} accum={accum} effective_batch={eff} | train {len(tr)}/{len(tr_raw)} "
             f"(dropped {len(tr_raw) - len(tr)} longer than {cfg['max_len']} tokens) | val {len(va)} | mean len {sum(len(x) for x, _ in tr) / len(tr):.0f} "
             f"max {max(len(x) for x, _ in tr)}")
-    if is0 and len(tr) < 0.98 * len(tr_raw):
-        log(f"WARNING: {len(tr_raw) - len(tr)} of {len(tr_raw)} examples dropped (too long, or the chat template is not prefix-stable): check max_len")
+    dropped = len(tr_raw) - len(tr)
+    drop_share = dropped / max(1, len(tr_raw))
+    if drop_share > 0.02:
+        raise SystemExit(
+            f"G1 FAILED: dropped {dropped}/{len(tr_raw)} training chunks ({drop_share:.2%}) "
+            f"at max_len={cfg['max_len']}; limit is 2%. No model was loaded and training was not started."
+        )
     spe = len(tr) // eff                                             # optimizer steps per epoch (last partial batch dropped)
     total = spe * cfg["epochs"] if not cfg.get("max_steps") else min(cfg["max_steps"], spe * cfg["epochs"])
     if spe < 1:
@@ -179,11 +199,20 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
         scaler.scale(loss * scale).backward()
         return float(loss.detach()), int(att.sum())
 
-    # ---- probe: the longest examples, forward + backward, nothing is updated -----------------------------
+    # ---- probe: match the real training configuration (train mode + checkpointing) ---------------------
+    model.train()
+    assert model.training, "probe must run with model.training=True"
+    if not getattr(model, "is_gradient_checkpointing", False):
+        raise RuntimeError("gradient checkpointing is not enabled; refusing to run a misleading memory probe")
+    for gpu in range(torch.cuda.device_count()):
+        torch.cuda.reset_peak_memory_stats(gpu)
     longest = sorted(tr, key=lambda t: -len(t[0]))[:mb]
     fwd_bwd(longest, 1.0, sync=False); opt.zero_grad(set_to_none=True)
+    torch.cuda.synchronize()
+    probe_peak = [round(torch.cuda.max_memory_allocated(i) / 2**30, 2) for i in range(torch.cuda.device_count())]
     if is0:
-        log(f"probe ok: {mb} x {len(longest[0][0])} tokens, peak {[round(torch.cuda.max_memory_allocated(i) / 2**30, 1) for i in range(torch.cuda.device_count())]} GiB per visible GPU")
+        log(f"probe ok: training={model.training} gradient_checkpointing={model.is_gradient_checkpointing} "
+            f"batch={mb} tokens={max(len(x[0]) for x in longest)} peak={probe_peak} GiB per visible GPU")
 
     def evaluate():
         model.eval(); s = n = 0.0
@@ -238,7 +267,10 @@ def run(a, cfg, out, rank, world, local, ddp, is0, torch, dist, AutoModelForCaus
         model.save_pretrained(out / "last")
         (out / "done.json").write_text(json.dumps({"steps": step, "best_val_loss": best, "history": hist, "strategy": a.strategy, "world": world,
                                                   "micro_batch": mb, "train_seconds_this_session": time.time() - t_start,
-                                                  "base": cfg["base"], "quant": cfg["quant"], "n_train": len(tr)}, indent=1))
+                                                  "base": cfg["base"], "quant": cfg["quant"], "n_train": len(tr),
+                                                  "dropped_train": dropped, "drop_share": drop_share,
+                                                  "probe": {"training": True, "gradient_checkpointing": True,
+                                                            "peak_gib_per_visible_gpu": probe_peak}}, indent=1))
         log("done")
     if ddp:
         dist.barrier(); dist.destroy_process_group()
