@@ -1,10 +1,10 @@
 """
 LoRA training launcher for hypothesis 1.2 (the worker is ``lora_worker.py``).
 
-    cfg = LoraTrainConfig()                                   # Qwen2.5-3B-Instruct, fp16 base, r=16, 2 epochs, effective batch 16
+    cfg = LoraTrainConfig()                                   # Qwen2.5-1.5B-Instruct, fp16 base, r=16, 2 epochs, effective batch 16
     info = train_lora(cfg, train_examples, val_examples, out_dir)         # strategy chain: DDP, then model-parallel
     merged = merge_adapter(cfg.base_hf_id, out_dir / "best", merged_dir)  # fp16 weights with the adapter folded in
-    spec = merged_spec(merged, key="lora-qwen2.5-3b")                     # serve it with the same backends as every other model
+    spec = merged_spec(merged, key="lora-qwen2.5-1.5b")                     # serve it with the same backends as every other model
 
 FALLBACK (what you asked for: data parallel first, model parallel if CUDA OOM)
     1. DDP over both GPUs (ranks load serially), micro-batch 2
@@ -16,7 +16,7 @@ FALLBACK (what you asked for: data parallel first, model parallel if CUDA OOM)
   Model-parallel is not faster (one GPU computes at a time): it is the capacity fallback.
 
 QLoRA (``quant="nf4"``) trains on a 4-bit base; merging its adapter into the 16-bit base is NOT the model that was trained (small
-mismatch). For the 3B the default ``quant="none"`` (fp16 base, 6.2 GB per GPU) avoids that and is faster.
+mismatch). For the 1.5B the default ``quant="none"`` (fp16 base, about 3.1 GB per GPU) avoids that and is faster.
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ OOM_EXIT = 17
 
 @dataclass(frozen=True)
 class LoraTrainConfig:
-    base_hf_id: str = "Qwen/Qwen2.5-3B-Instruct"
+    base_hf_id: str = "Qwen/Qwen2.5-1.5B-Instruct"
     quant: str = "none"                  # "none" = fp16 base | "nf4" = QLoRA
     r: int = 16                          # (suggested) untuned
     alpha: int = 32

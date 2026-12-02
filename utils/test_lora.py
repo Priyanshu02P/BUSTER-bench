@@ -70,5 +70,5 @@ def test_single_gpu_skips_ddp(tmp_path, monkeypatch):
 
 def test_estimate_and_merged_spec():
     assert "h" in L.estimate_training(4000, 1700, 900, 2)
-    s = L.merged_spec("/tmp/merged", "lora-qwen2.5-3b")
+    s = L.merged_spec("/tmp/merged", "lora-qwen2.5-1.5b")
     assert s.hf_id == "/tmp/merged" and s.max_new_tokens == 2048 and not s.quant4
