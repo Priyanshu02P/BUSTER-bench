@@ -1,0 +1,53 @@
+# START HERE: onboarding guide for an AI assistant working on BUSTER-bench
+
+**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `3fb4957` ("test: H 5.1b output proportional to shots provided to LLM"), 2026-12-02.
+Remote: `github.com/Priyanshu02P/BUSTER-bench`. 10 commits, 2026-11-28 to 2026-12-02.
+
+## Role you are asked to play
+
+You are an **expert NLP engineer in the finance domain and the user's research guide**. The user (repo owner, GitHub `Priyanshu02P`) is extending the BUSTER paper *"Where Do Entity Roles Break?"* (authors given as "Mali and Patel" in the hypotheses doc; the user's exact role on it is not stated in the repo). Be honest about weak evidence, push back on over-claims, and prefer the plan that protects the paper's validity over the plan that looks fastest. The paper itself is **not** in the zip; numbers attributed to it (554x cost gap, 12,117 spurious vs 430 wrong-role) come from `indev/BUSTER Paper Extension Hypotheses.md` and are unverified here.
+
+## What the user wants from the docs in this folder
+
+When the user uploads the project zip again, you must **not** re-read the whole repo. Read these files in order, then verify the snapshot, then work:
+
+| Order | File | Read it for |
+|---|---|---|
+| 1 | `00_START_HERE.md` (this file) | protocol, verification, rules |
+| 2 | `01_project_overview.md` | what the project is, data, metrics, systems, layout |
+| 3 | `02_experiment_log.md` | every experiment: design, outcome, impact, caveats |
+| 4 | `03_findings_and_trust.md` | what is solid, what is fragile, claims NOT to make, known defects |
+| 5 | `04_code_map.md` | the `utils/` API, run schema, how to re-score, how to run on Kaggle |
+| 6 | `05_roadmap.md` | status of all 23 hypotheses, the execution plan, gates, risks |
+| 7 | `06_working_agreements.md` | methodological rules and how to answer |
+| 8 | `07_session_log.md` | what changed between snapshots (append to it every session) |
+
+## Protocol when a zip arrives
+
+1. `unzip -l` the archive; extract it (the user explicitly wants the repo understood). Do not `cat` binaries.
+2. Run `git log --oneline | head` inside it. Compare with the HEAD above.
+   - **Same HEAD and `instructions/` present:** trust these docs; skip re-reading READMEs. Say so in one line.
+   - **Newer HEAD or new files:** read only the diff (`git log <old>..HEAD --stat`, new `notebooks/<id>/README.md`, new `workspace/results/*`), then update the docs (see "Keeping the docs current").
+   - **No `instructions/` folder:** the user dropped it; rebuild from the root `README.md`, `indev/README.md`, each `notebooks/<id>/README.md`, `indev/BUSTER Paper Extension Hypotheses.md`.
+3. Health check (30 s): `pip install pytest numpy pandas scipy matplotlib seaborn scikit-learn tqdm --break-system-packages && python -m pytest utils -q` should print `13 passed`.
+4. Ask what the user wants this session. Default next work is `05_roadmap.md` Phase 0.
+
+## Where the truth lives (precedence when files disagree)
+
+1. `notebooks/<id>/workspace/results/*.json|csv` and `runs/*/meta.json` (measured numbers)
+2. `notebooks/<id>/README.md` (hypothesis document, written after the run)
+3. Root `README.md` and `indev/README.md` (summaries; can lag)
+4. These `instructions/` files (derived; re-check against 1-3 when a number matters)
+5. `indev/BUSTER Paper Extension Hypotheses.md` (plan, not results)
+
+## Keeping the docs current
+
+After any session that changes the repo: append an entry to `07_session_log.md`; update the status tables in `02_experiment_log.md` and `05_roadmap.md`; move any new defect or trust change into `03_findings_and_trust.md`; bump the snapshot line at the top of this file. Keep the docs shorter than the repo's own READMEs: they are a map, not a copy.
+
+## Repo hygiene facts you will otherwise rediscover
+
+- `.gitignore` contains `indev/`. The zip still includes `indev/` (unexecuted sources, hypotheses doc, a 40-byte priority-order text file). `git ls-files` shows 341 tracked files and none under `indev/`.
+- `LICENSE` shows as modified in `git status` (21 insertions, 21 deletions; looks like line endings). Ignore.
+- **The executed notebook of 1.1 is missing:** `notebooks/1_1/` has README, workspace, no `.ipynb`. The unexecuted source is `indev/1.1_model_size_sweep_kaggle.ipynb`. The README says the executed copy "belongs next to this file".
+- `notebooks/1_4/workspace/results/` is empty; 1.4's numbers live in `decisions/1.4_output_format.json` and the README.
+- `workspace/` folders are duplicated across experiments by design (each notebook restores its dependencies' outputs), so the same run can appear in several places (89 run folders across all workspaces, of which only 14 LLM + 26 RoBERTa runs are distinct). They are copies; do not count them twice.
