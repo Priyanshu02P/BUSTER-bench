@@ -32,6 +32,10 @@
 - Correction: of the 18 cross-family 4.1 reversals, 16 are Format A and 2 Format B (GLiNER); earlier wording said all 18 were Format A (fixed in README, `02`, `03`).
 - Next: section A of `10_todo.md`.
 
+## 2026-12-03 (later): plain-language guides in `docs/`
+- Added `docs/01_research_summary.md`, `02_methods_and_results.md`, `03_technologies.md`, `04_reviewer_questions.md` (58 questions with reviewer-facing answers and a quick index).Linked from the root README. Numbers taken from committed results; the compute total in 04 (E3) is an estimate.
+- Next: section A of `10_todo.md`.
+
 <!-- Template for new entries:
 ## YYYY-MM-DD: <title>
 - Snapshot HEAD: <hash>

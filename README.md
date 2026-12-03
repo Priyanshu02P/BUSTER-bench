@@ -2,6 +2,8 @@
 
 Experiments on **entity-role extraction from M&A press releases** (the BUSTER benchmark): when does a fine-tuned encoder beat a prompted LLM, and what limits each of them? Everything is pre-registered, scored by one frozen evaluator, and reproducible from the saved prediction files.
 
+**New to the project?** Start with the plain-language guides in [`docs/`](docs/): [research summary](docs/01_research_summary.md), [methods and results](docs/02_methods_and_results.md), [technologies](docs/03_technologies.md), [reviewer questions and answers](docs/04_reviewer_questions.md) (plus private [review prep notes](docs/05_review_prep_notes.md)).
+
 ## Task, data, metrics
 
 - **Task.** Find every mention in an English business-transaction document (SEC EDGAR press releases) and give it one of six roles: buying company, selling company, acquired company, legal advisor, other (generic) advisor, annual revenue.
