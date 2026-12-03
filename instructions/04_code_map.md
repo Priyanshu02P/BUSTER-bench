@@ -89,7 +89,7 @@ print(S.paired_diff(a, b, idx).fmt())
 
 ## vLLM status and gaps (matters for roadmap Phase 0 / 1.3)
 
-`VLLMBackend` exists: `enable_prefix_caching=True`, `max_model_len=32768`, `dtype="half"`, greedy, `quantization="bitsandbytes"` when `spec.quant4`, tensor parallel = GPU count for `parallel="model"`. It has **never produced a reported result**. Gaps: no AWQ/GPTQ path in `ModelSpec` (roadmap wants official AWQ-int4); no batching/timing instrumentation for 1.3 cost numbers; `max_model_len=32768` is too large for 2 x T4 KV cache with a 32B model; no LoRA adapter loading in `VLLMBackend` (serve a merged model by path instead, `lora.merge_adapter` + `merged_spec`). Inline tagging now exists (`tagged.py`, Format C); a token-classification head for a LoRA arm does **not** exist. **vLLM still has no reported result: both vLLM arms failed in 1.3** (`notebooks/1_3/workspace/results/1.3_summary.json`: "data-parallel worker 0 failed", message empty).
+`VLLMBackend` exists: `enable_prefix_caching=True`, `max_model_len=32768`, `dtype="half"`, greedy, `quantization="bitsandbytes"` when `spec.quant4`, tensor parallel = GPU count for `parallel="model"`. It has **never produced a reported result**. Gaps: no AWQ/GPTQ path in `ModelSpec` (roadmap wants official AWQ-int4); no batching/timing instrumentation for 1.3 cost numbers; `max_model_len=32768` is too large for 2 x T4 KV cache with a 32B model; no LoRA adapter loading in `VLLMBackend` (serve a merged model by path instead, `lora.merge_adapter` + `merged_spec`). Inline tagging now exists (`tagged.py`, Format C); a token-classification head for a LoRA arm does **not** exist. **vLLM still has no reported result: both vLLM arms failed in 1.3** (`notebooks/1_3/workspace/results/1.3_summary.json`: "data-parallel worker 0 failed", message empty in the summary; **the cause is in the serving log**: `AssertionError: daemonic processes are not allowed to have children`, see "Facts dug for 4.1 / 4.2" below).
 
 ## Kaggle workflow gotchas
 
@@ -101,6 +101,54 @@ print(S.paired_diff(a, b, idx).fmt())
 - One model per session is safest; raw outputs are cached every few documents (`BLOCK_DOCS`), finished levels skipped.
 - Dry-run default: `BUSTER_DRY_RUN` unset means ON. Set `BUSTER_DRY_RUN=0` for real runs.
 
+## Facts dug for 4.1 / 4.2 (2026-12-03)
+
+Read from `utils/evaluator.py` and `utils/stats.py` (full files; nothing else in `utils/`) and from data files. Spec: `09_spec_4.1_4.2_rank_stability_deal_metric.md`. These were missing from the tables above.
+
+### Evaluator, as it behaves
+
+| Fact | Detail |
+|---|---|
+| `default_normalise(text)` | `casefold`; every character that is not a word character, whitespace, `$`, `%`, `.` or `,` becomes a space; `.` and `,` not followed by a digit become spaces; whitespace collapsed and stripped. **No legal-suffix stripping, no alias merging.** "AT&T" becomes "at t" on both sides, so it is consistent but lossy |
+| `per_doc_counts(preds, gold_docs, protocol="exact", typed=True, normalise=default_normalise)` | `preds` is a **mapping `doc_id -> sequence of Mention`**; a missing document is treated as no predictions. Returns int64 `(n_docs, n_labels, 3)` = (tp, fp, fn), document order = `gold_docs`. Typed: labels = `config.ROLES` (6 cells per document); untyped: one cell `ENTITY`. **`normalise` is a parameter**, so the paper's rule can be injected without editing the frozen file |
+| Protocol semantics (`_cell_counts`) | `exact`: spans as a multiset per cell. `relaxed`: greedy one-to-one at IoU >= 0.5 per cell. `unique`: **sets** of normalised strings per cell, offsets and duplicates ignored; a string with two gold roles appears in both typed cells; untyped `unique` is one set per document |
+| `Score` | dataclass (`protocol, typed, counts, labels`) with `micro`, `micro_f1`, `per_label`, `role_macro` (typed only, roles with support), `doc_macro`, `summary()` |
+| `score_all(preds, gold_docs)` | one DataFrame of all six protocol x typed combinations |
+| Consequence `[D]` | Under `unique`, Format A's string propagation is free (copies of a string collapse to one element). The 0.483 Format A ceiling is an `exact`-protocol artefact; its `unique` analogue is unmeasured (spec 09 G1) |
+
+### Stats, as it behaves
+
+| Fact | Detail |
+|---|---|
+| `bootstrap_indices(n_docs, B=N_BOOTSTRAP, seed=BOOTSTRAP_SEED)` | `(B, n_docs)` ints from `default_rng(seed).integers`; `B` is a parameter. The first 1,000 rows of a larger matrix should equal the 1,000-row matrix `[D]`, assert it |
+| `replicate_metric(counts_per_seed, idx, stat="micro_f1", block=100)` | `stat` is a name in `STATS` (`micro_f1`, `role_macro`) **or any callable** mapping `sums (B, labels, 3)` to `(B,)`. A list of arrays is averaged over seeds inside each replicate. Works on any `(docs, labels, 3)` array, so a deal-level counts array reuses it unchanged |
+| `ci`, `paired_diff(a, b, idx, stat, alpha)` | `paired_diff` returns `PairedDiff(point, mean, lo, hi, p_a_better)` with `.excludes_zero` and `.fmt()`. **No check that `a` and `b` cover the same documents** |
+| `noninferiority(diff, margin)` | exists (returns `"non-inferior"`, `"inferior"` or `"undecided"`); not listed in the module table above. Margin in metric units (0.03 = 3 points) |
+| `label_f1_stat(label_idx)` | per-role F1 statistic factory |
+
+### Run folders, as they are
+
+| Fact | Detail |
+|---|---|
+| Distinct runs | 15 LLM run names (the docs' 14 predates 1.3's `..._nocap_hf_batched`) and 26 distinct RoBERTa runs plus precision arms; run ids repeat across workspaces with identical contents (copies). The `1_3` copies carry CRLF line endings only |
+| Coverage | RoBERTa runs: `doc_ids_covered` = 754 and contains the 100 sample ids. LLM runs: 100 ids in `doc_ids_covered`, but `predictions.csv` lists only 96-98 documents (no rows for documents with no predictions) |
+| Empty prediction files | `roberta_n25_s{13,21,42}` **and `roberta_n50_s21`** (64 bytes; header only). Real results (nothing learned) |
+| Label vocabulary | `label` holds the six `ROLES` strings in every run checked (`source_stage`: `encoder`, `llm_A`, `llm_B`) |
+| Sample ids | identical set in `1_1`, `1_1a`, `1_3`, `5_1b`; the `1_3` file has CRLF, so parse with `.split()` or `.strip()` |
+
+### Serving evidence
+
+| Fact | Detail |
+|---|---|
+| Serial loading, inference | The traceback in the committed 1.3 serving log shows `llm.py` line 342, `self.replica_info.append(self._recv(g)[1])  # replica g is fully loaded before g+1 starts`: the data-parallel constructor on Kaggle waited for each replica in turn |
+| Placement seen in `meta.json -> serving` | 3B fp16: `data_parallel:2x`, peak 5.75 GiB per GPU, batch 1. 7B NF4: `model_parallel:balanced`, peaks 5.07 / 5.56 GiB. 14B NF4: `model_parallel:balanced`, peaks 8.31 / 9.21 GiB. `oom_backoffs` = 0 in every run inspected, so the OOM-triggered fallback has no evidence of ever firing |
+| vLLM | `VLLMDataParallelBackend` -> `llm._dp_worker` -> `vllm_replica` -> `LLM(...)` -> engine start -> `multiprocessing.Process.start()` raises `AssertionError: daemonic processes are not allowed to have children`. Both arms, identical log. Applies to any vLLM launch from inside a data-parallel worker |
+
+### Still unverified (read only if needed)
+
+Signatures of `runs.load_run`, `runs.evaluate_run`, `data.sample_docs`, `runs.run_covers`; whether `sample_docs` strips CR; how `serving.ResilientBackend` classifies a worker failure whose message is empty. The re-scoring recipe below uses `ev.per_doc_counts` and `S.paired_diff` whose argument names are now **verified**; `R.load_run(...)[0]` is not.
+
 ## Where new code should go
 
 Do not edit `evaluator.py`. New metrics (4.2 deal-level tuple metric) -> new module, e.g. `utils/deal_metric.py` with tests; new backends/spec fields -> `llm.py`/`config.py` (backward compatible, as 1.1a did: a `ModelSpec` without `precision` keeps the 1.1 path); new experiments -> `notebooks/<id>/` with prereg committed first.
+Planned for 4.1 / 4.2 (not written): `utils/deal_metric.py` and `utils/rank_stability.py` with tests, and `notebooks/4_1_4_2/`, see `09_spec_4.1_4.2_rank_stability_deal_metric.md` section 13 (K1-K9). `utils/stats.py` and `utils/evaluator.py` need no change.
