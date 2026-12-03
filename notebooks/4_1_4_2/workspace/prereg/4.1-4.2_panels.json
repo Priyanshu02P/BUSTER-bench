@@ -1,0 +1,531 @@
+{
+ "_comment": "Frozen panel definitions for 4.1/4.2 (spec instructions/09, section 3). Change only before the prereg is committed. 'S:*' = every system of panel S. reference = committed typed exact micro-F1 that gate G0 regresses against (tol 1e-9 unless stated).",
+ "version": "1.0.0",
+ "panels": {
+  "S": {
+   "docs": "sample",
+   "purpose": "primary: 11 systems, typed exact F1 0.10-0.50 on the 100-doc sample",
+   "systems": [
+    {
+     "name": "Q3B-fp16-0shot",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots0_nocap"
+     ],
+     "source": "5_1b",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/5_1b/workspace/results/5.1b_llm_shots.csv",
+      "where": {
+       "shots": 0
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "Q3B-fp16-1shot",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots1_nocap"
+     ],
+     "source": "5_1b",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/5_1b/workspace/results/5.1b_llm_shots.csv",
+      "where": {
+       "shots": 1
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "Q3B-fp16-3shot",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots3_nocap"
+     ],
+     "source": "5_1b",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/5_1b/workspace/results/5.1b_llm_shots.csv",
+      "where": {
+       "shots": 3
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "Q3B-fp16-5shot",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots5_nocap"
+     ],
+     "source": "5_1b",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/5_1b/workspace/results/5.1b_llm_shots.csv",
+      "where": {
+       "shots": 5
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "Q3B-fp16-capped",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots5"
+     ],
+     "source": "1_1",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_sample_metrics.csv",
+      "where": {
+       "model": "qwen2.5-3b"
+      },
+      "col": "typed F1"
+     },
+     "note": "confounded 1.1 run, about 2 effective shots"
+    },
+    {
+     "name": "Q7B-nf4-capped",
+     "runs": [
+      "llm_qwen2.5-7b_fmtA_shots5"
+     ],
+     "source": "1_1",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_sample_metrics.csv",
+      "where": {
+       "model": "qwen2.5-7b"
+      },
+      "col": "typed F1"
+     },
+     "note": "confounded 1.1 run (NF4, capped prompt)"
+    },
+    {
+     "name": "Q14B-nf4-capped",
+     "runs": [
+      "llm_qwen2.5-14b_fmtA_shots5"
+     ],
+     "source": "1_1",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_sample_metrics.csv",
+      "where": {
+       "model": "qwen2.5-14b"
+      },
+      "col": "typed F1"
+     },
+     "note": "confounded 1.1 run (NF4, capped prompt)"
+    },
+    {
+     "name": "Q3B-fmtB-gliner",
+     "runs": [
+      "llm_qwen2.5-3b_fmtB_shots5_t14stage1"
+     ],
+     "source": "1_4",
+     "family": "llm",
+     "reference": {
+      "value": 0.18,
+      "tol": 0.0005,
+      "source": "instructions/02_experiment_log.md (1.4, 3 decimals)"
+     }
+    },
+    {
+     "name": "RoBERTa-n50",
+     "runs": [
+      "roberta_n50_s13",
+      "roberta_n50_s21",
+      "roberta_n50_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_roberta_curve_on_sample.csv",
+      "where": {
+       "RoBERTa train docs": 50
+      },
+      "col": "typed F1"
+     },
+     "note": "roberta_n50_s21 is an empty prediction file (real result: nothing learned)"
+    },
+    {
+     "name": "RoBERTa-n100",
+     "runs": [
+      "roberta_n100_s13",
+      "roberta_n100_s21",
+      "roberta_n100_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_roberta_curve_on_sample.csv",
+      "where": {
+       "RoBERTa train docs": 100
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "RoBERTa-n250",
+     "runs": [
+      "roberta_n250_s13",
+      "roberta_n250_s21",
+      "roberta_n250_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_roberta_curve_on_sample.csv",
+      "where": {
+       "RoBERTa train docs": 250
+      },
+      "col": "typed F1"
+     }
+    }
+   ]
+  },
+  "F": {
+   "docs": "sample",
+   "purpose": "control: all non-degenerate systems (S + strong RoBERTa); shows what mixed quality does to tau",
+   "systems": [
+    "S:*",
+    {
+     "name": "RoBERTa-n500",
+     "runs": [
+      "roberta_n500_s13",
+      "roberta_n500_s21",
+      "roberta_n500_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_roberta_curve_on_sample.csv",
+      "where": {
+       "RoBERTa train docs": 500
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "RoBERTa-n1000",
+     "runs": [
+      "roberta_n1000_s13",
+      "roberta_n1000_s21",
+      "roberta_n1000_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_roberta_curve_on_sample.csv",
+      "where": {
+       "RoBERTa train docs": 1000
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "RoBERTa-n2270",
+     "runs": [
+      "roberta_n2270_s13",
+      "roberta_n2270_s21",
+      "roberta_n2270_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1/workspace/results/1.1_roberta_curve_on_sample.csv",
+      "where": {
+       "RoBERTa train docs": 2270
+      },
+      "col": "typed F1"
+     }
+    }
+   ]
+  },
+  "R": {
+   "docs": "fold",
+   "purpose": "control: within-family, RoBERTa n x seed on all 754 FOLD_5 documents (H4.1b)",
+   "systems": [
+    {
+     "name": "RoBERTa-n250-s13",
+     "runs": [
+      "roberta_n250_s13"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 250,
+       "seed": 13
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n250-s21",
+     "runs": [
+      "roberta_n250_s21"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 250,
+       "seed": 21
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n250-s42",
+     "runs": [
+      "roberta_n250_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 250,
+       "seed": 42
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n500-s13",
+     "runs": [
+      "roberta_n500_s13"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 500,
+       "seed": 13
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n500-s21",
+     "runs": [
+      "roberta_n500_s21"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 500,
+       "seed": 21
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n500-s42",
+     "runs": [
+      "roberta_n500_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 500,
+       "seed": 42
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n1000-s13",
+     "runs": [
+      "roberta_n1000_s13"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 1000,
+       "seed": 13
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n1000-s21",
+     "runs": [
+      "roberta_n1000_s21"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 1000,
+       "seed": 21
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n1000-s42",
+     "runs": [
+      "roberta_n1000_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 1000,
+       "seed": 42
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n2270-s13",
+     "runs": [
+      "roberta_n2270_s13"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 2270,
+       "seed": 13
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n2270-s21",
+     "runs": [
+      "roberta_n2270_s21"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 2270,
+       "seed": 21
+      },
+      "col": "typed_micro_f1"
+     }
+    },
+    {
+     "name": "RoBERTa-n2270-s42",
+     "runs": [
+      "roberta_n2270_s42"
+     ],
+     "source": "5_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/5_1a/workspace/results/5.1a_encoder_runs.csv",
+      "where": {
+       "size": 2270,
+       "seed": 42
+      },
+      "col": "typed_micro_f1"
+     }
+    }
+   ]
+  },
+  "N_llm": {
+   "docs": "sample",
+   "purpose": "negative control: one LLM configuration served three ways",
+   "systems": [
+    {
+     "name": "N-5shot-nocap",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots5_nocap"
+     ],
+     "source": "5_1b",
+     "family": "llm",
+     "reference": {
+      "file": "notebooks/5_1b/workspace/results/5.1b_llm_shots.csv",
+      "where": {
+       "shots": 5
+      },
+      "col": "typed F1"
+     }
+    },
+    {
+     "name": "N-5shot-hf-batched",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots5_nocap_hf_batched"
+     ],
+     "source": "1_3",
+     "family": "llm",
+     "note": "same configuration, HF batched serving"
+    },
+    {
+     "name": "N-5shot-t14",
+     "runs": [
+      "llm_qwen2.5-3b_fmtA_shots5_t14"
+     ],
+     "source": "5_1b",
+     "family": "llm",
+     "note": "same configuration, bf16 batch 4 (1.4)"
+    }
+   ]
+  },
+  "N_enc": {
+   "docs": "fold",
+   "purpose": "negative control: one RoBERTa run at three serving precisions",
+   "systems": [
+    {
+     "name": "N-RoBERTa-n2270-s13-fp32",
+     "runs": [
+      "roberta_n2270_s13_p-fp32"
+     ],
+     "source": "1_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1a/workspace/results/1.1a_roberta_precision_arms_fullfold.csv",
+      "where": {
+       "arm": "fp32"
+      },
+      "col": "f1"
+     }
+    },
+    {
+     "name": "N-RoBERTa-n2270-s13-fp16",
+     "runs": [
+      "roberta_n2270_s13_p-fp16"
+     ],
+     "source": "1_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1a/workspace/results/1.1a_roberta_precision_arms_fullfold.csv",
+      "where": {
+       "arm": "fp16"
+      },
+      "col": "f1"
+     }
+    },
+    {
+     "name": "N-RoBERTa-n2270-s13-fp16-bs3",
+     "runs": [
+      "roberta_n2270_s13_p-fp16-bs3"
+     ],
+     "source": "1_1a",
+     "family": "encoder",
+     "reference": {
+      "file": "notebooks/1_1a/workspace/results/1.1a_roberta_precision_arms_fullfold.csv",
+      "where": {
+       "arm": "fp16-bs3"
+      },
+      "col": "f1"
+     }
+    }
+   ]
+  }
+ }
+}

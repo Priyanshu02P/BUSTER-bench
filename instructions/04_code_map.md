@@ -151,4 +151,14 @@ Signatures of `runs.load_run`, `runs.evaluate_run`, `data.sample_docs`, `runs.ru
 ## Where new code should go
 
 Do not edit `evaluator.py`. New metrics (4.2 deal-level tuple metric) -> new module, e.g. `utils/deal_metric.py` with tests; new backends/spec fields -> `llm.py`/`config.py` (backward compatible, as 1.1a did: a `ModelSpec` without `precision` keeps the 1.1 path); new experiments -> `notebooks/<id>/` with prereg committed first.
-Planned for 4.1 / 4.2 (not written): `utils/deal_metric.py` and `utils/rank_stability.py` with tests, and `notebooks/4_1_4_2/`, see `09_spec_4.1_4.2_rank_stability_deal_metric.md` section 13 (K1-K9). `utils/stats.py` and `utils/evaluator.py` need no change.
+4.1 / 4.2 (written 2026-12-03, CPU-tested, not run on real data): see "Added for 4.1 / 4.2" below. `utils/stats.py` and `utils/evaluator.py` were not changed.
+
+## Added for 4.1 / 4.2 (2026-12-03)
+
+| Module | Purpose | Key facts |
+|---|---|---|
+| `deal_metric.py` (v1.0.0) | Deal object per document and the D1/D2/D3 metrics | `SLOTS` = BUYING, ACQUIRED, SELLING; `deal_key` (default_normalise + leading "the" + trailing `LEGAL_SUFFIXES`; never empties a key); `STOPLIST` of generic references; `cluster_keys(alias=True)` token-prefix union-find; `match_clusters` one-to-one (shared key, then prefix); `deal_counts_slots` -> `(docs, 3, 3)` (use `stats.micro_f1_stat`); `deal_counts_strict(slots)` -> `(docs, 1, 3)` = (match, mismatch, 0) with `strict_acc_stat`; `docs_with_all_slots`; `alias_report` (gate G1); `deal_table` (rating sheet); `selftest` |
+| `rank_stability.py` (v1.0.0) | Panels, scoring, contrasts, BH-FDR, tiers, tau, verdicts | `load_panels` (JSON; `"S:*"` imports another panel's systems); `preflight` raises one error listing every missing file; `copy_runs` (predictions + meta only, never overwrites); `score_system` -> `ScoredSystem` with the document-id tuple; `load_run_checked` (coverage vs `doc_ids_covered`); `make_metrics(alias)` registry of 10 metrics (`exact/relaxed/unique` x typed/untyped, `unique_typed_strictnorm`, `D1`, `D2`, `D3`); `ReplicateCache`; `contrast_table` asserts aligned documents; `bootstrap_p` (floored at 1/B); `bh_fdr`; `add_tiers`; `reversal_verdict`; vectorised `kendall_tau_b` (equals scipy's tau-b); `disagreement_cases` (G5); `context_table`; `regression_check` / `reference_value` (G0); `index_prefix_ok` |
+| `test_deal_metric.py`, `test_rank_stability.py` | 17 tests (G2), synthetic data and a fake repo in `tmp_path` | null check (system vs itself gives contrast 0, p = 1), misalignment refused, BH and tau checked by hand / against scipy |
+
+Notebooks: `notebooks/4_1_4_2/4.1_rank_stability.ipynb` and `4.2_deal_metric.ipynb` (CPU, Accelerator = None). Inputs: run folders in `notebooks/{1_1,1_3,1_4,1_1a,5_1a,5_1b}/workspace/runs`, panels and prereg in `notebooks/4_1_4_2/workspace/prereg/`. Outputs: `workspace/results/4.1_*`, `4.2_*`, `workspace/figures/`, `workspace/artifacts/4.2_g1_merge_spotcheck.csv`, `4.2c_*`.

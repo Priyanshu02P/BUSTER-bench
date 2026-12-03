@@ -1,6 +1,6 @@
 # START HERE: onboarding guide for an AI assistant working on BUSTER-bench
 
-**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `3fb4957` ("test: H 5.1b output proportional to shots provided to LLM"), 2026-12-02.
+**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `45b0c17` plus the 4.1/4.2 implementation of 2026-12-03 (`utils/deal_metric.py`, `utils/rank_stability.py`, `notebooks/4_1_4_2/`). The body of this guide was written at `3fb4957` (2026-12-02); `07_session_log.md` lists what changed since.
 Remote: `github.com/Priyanshu02P/BUSTER-bench`. 10 commits, 2026-11-28 to 2026-12-02.
 
 ## Role you are asked to play
@@ -29,7 +29,7 @@ When the user uploads the project zip again, you must **not** re-read the whole 
    - **Same HEAD and `instructions/` present:** trust these docs; skip re-reading READMEs. Say so in one line.
    - **Newer HEAD or new files:** read only the diff (`git log <old>..HEAD --stat`, new `notebooks/<id>/README.md`, new `workspace/results/*`), then update the docs (see "Keeping the docs current").
    - **No `instructions/` folder:** the user dropped it; rebuild from the root `README.md`, `indev/README.md`, each `notebooks/<id>/README.md`, `indev/BUSTER Paper Extension Hypotheses.md`.
-3. Health check (30 s): `pip install pytest numpy pandas scipy matplotlib seaborn scikit-learn tqdm --break-system-packages && python -m pytest utils -q` should print `13 passed`.
+3. Health check (30 s): `pip install pytest numpy pandas scipy matplotlib seaborn scikit-learn tqdm --break-system-packages && python -m pytest utils -q` printed `13 passed` at `3fb4957`; on 2026-12-03 (Windows, CPU) it prints `66 passed, 1 skipped, 1 failed`. The failure is `test_lora.py::test_host_oom_kill_counts_as_oom`, and it fails on the untouched HEAD too.
 4. Ask what the user wants this session. Default next work is `05_roadmap.md` Phase 0.
 
 ## Where the truth lives (precedence when files disagree)

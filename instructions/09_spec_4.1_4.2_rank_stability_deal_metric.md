@@ -1,8 +1,33 @@
 # 09 · Spec: hypotheses 4.1 (rank stability across scoring protocols) and 4.2 (deal-level tuple metric)
 
-**Status:** DRAFT design, not yet pre-registered. Becomes `notebooks/4_1_4_2/workspace/prereg/4.1-4.2.md` once gates G0-G2 pass and the open decisions in section 10 are closed. Written 2026-12-03 against repo HEAD `00c324b` ("feat: add H 1.2 impl"). `00_START_HERE.md` still says `3fb4957`; trust files 03, 04 and 09 over its snapshot line.
+**Status:** IMPLEMENTED, NOT RUN on real data (2026-12-03, on top of HEAD `45b0c17`). Code, panel file, draft prereg and both notebooks exist (section 0a). The draft prereg `notebooks/4_1_4_2/workspace/prereg/4.1-4.2.md` fills the open decisions of section 10 with the recommended defaults; commit it (after any change) before looking at Panel S, F or R numbers. Design first written 2026-12-03 against HEAD `00c324b`.
 **Tags:** `[M]` measured (a committed file or log says so) · `[D]` derived (my arithmetic or reading, not run) · `[P]` proposed.
-**Nothing here was run.** There is no dataset in the zip and no GPU here. Every number tagged `[M]` was read from a committed results file; every F1 for 4.1/4.2 itself is still to be computed on Kaggle.
+**No 4.1/4.2 result exists yet.** Every number tagged `[M]` was read from a committed results file; every F1 for 4.1/4.2 itself is still to be computed on Kaggle (CPU session). The notebooks were executed end to end locally only on a **fake** FOLD_5 (gold built around real run offsets) to test the plumbing; those numbers are meaningless and were not kept.
+
+## 0a. Implementation status (2026-12-03)
+
+| Item | Where | State |
+|---|---|---|
+| K1 deal metric | `utils/deal_metric.py` (v1.0.0) + `utils/test_deal_metric.py` (9 tests) | done, CPU-tested |
+| K2 rank stability | `utils/rank_stability.py` (v1.0.0) + `utils/test_rank_stability.py` (8 tests) | done, CPU-tested |
+| Panels (section 3) | `notebooks/4_1_4_2/workspace/prereg/4.1-4.2_panels.json`: S (11), F (14), R (12), N_llm (3), N_enc (3); each system carries the committed typed exact F1 that G0 regresses against | frozen draft |
+| Prereg (G4) | `notebooks/4_1_4_2/workspace/prereg/4.1-4.2.md` | DRAFT, defaults for decisions 1-5 |
+| K4 notebooks | `notebooks/4_1_4_2/4.1_rank_stability.ipynb`, `notebooks/4_1_4_2/4.2_deal_metric.ipynb` | built; executed on fake data only |
+| K5 G0 regression | in both notebooks; also the Format A oracle exact ceiling (0.482904) in 4.2 | done |
+| K7 docs | `00`, `03`, `04`, `05`, `07` updated | done |
+| K9 CR-insensitive ids | `data.sample_docs` already strips every line (read 2026-12-03) | no change needed |
+| K8 vLLM daemonic workers | outside 4.1/4.2 | **not done** |
+
+**How the notebooks behave.** Both run top to bottom with no on/off switches (no "allow unregistered" or "run full" flags). Before anything slow, a **preflight** cell checks that every file is present and raises one error listing all missing files. That covers every run folder's `predictions.csv` and `meta.json`, the reference tables, `sample_ids.txt` and the prereg. Gates that fail on their own evidence stop the notebook: G0 regression in Panel S/F, the selftests, G2 unit tests, the G3 null check, and the oracle ceiling. A failed negative control does not stop the run; it turns the verdicts into "NO VERDICT". The prereg is only reported (committed or not, draft or not, md5 in the summary), never enforced. Run folders are copied (predictions + meta only) from their canonical workspace into the notebook's workspace, never overwriting. G1's spot check and H4.2c's answers are files you fill and commit: `workspace/artifacts/4.2_g1_merge_spotcheck.csv` (column `false_merge`) and `4.2c_answers.csv` (column `answer`). The notebook picks them up from the repo on the next run. Until then G1 is recorded as "pending" (alias merge kept) and H4.2c as "NOT RUN".
+
+**Deviations from the text below, decided while implementing:**
+- The contrast table's per-pair delta CIs use the full B = 20,000 matrix; per-system CIs use its first 1,000 rows (asserted equal to the project matrix).
+- G0 is fatal only for Panels S and F (the spec's two named regressions are in them); mismatches in R / N references are printed, not fatal.
+- Panel N is split into `N_llm` (sample) and `N_enc` (full fold), each with its own BH correction; "clean" = no tier-(ii) reversal in either.
+- The alias merge is transitive (union-find). Gold and predicted clusters match one-to-one, first on a shared key, then on prefix-related keys, so `alias=False` still matches "acme" to "acme technologies" across gold and prediction.
+- D2/D3 "match" = every slot has no false positive and no false negative under that cluster matching (empty equals empty).
+- G5 disagreement uses per-document micro-F1 (seed mean for RoBERTa; documents with no gold and no prediction are ties).
+- The robustness normalisation for `unique` is `deal_metric.deal_key` (default normalise + leading "the" + legal suffixes); metric name `unique_typed_strictnorm`.
 
 ## 0. Answer first
 
@@ -177,6 +202,8 @@ Before any GPU step: restart the kernel, `nvidia-smi` must show under 1 GiB used
 
 ## 10. Open decisions for you
 
+The draft prereg takes the recommended default for each (D1 primary; B = 20,000; Panel S frozen; run H4.2c if G5 passes; no full-fold LLM scoring). Edit the prereg before committing it if you decide otherwise; the notebooks read B, q and the tolerance from their config cell and the panels from the JSON.
+
 1. **Primary 4.2 rank metric: D1 (partial credit) or D2 (strict, the hypothesis wording)?** I recommend D1 primary with D2 reported, for power. Pick before the prereg.
 2. **`B = 20,000` for contrasts** while per-system CIs keep 1,000: accept this documented deviation?
 3. **Panel S frozen as in 3.1, additions later as Panel S+?** Any change to the inclusion rule must be made before the prereg.
@@ -210,18 +237,18 @@ Rule you set: do not read source unless a doc lacks a fact; say which. I read **
 | vLLM failure cause, from the committed log | reverses "empty message" in the docs; matters for the GPU policy | `1_3/.../serving_logs/` |
 | `oom_backoffs` is 0 in every run: the DP-to-MP fallback has not been exercised | you asked me to check the OOM / serial-loading policy | run `meta.json` |
 
-**Still unverified because I did not need it:** the signatures of `runs.load_run`, `runs.evaluate_run`, `data.sample_docs`, and how `serving.ResilientBackend` classifies a worker failure with an empty message. Read them only when K2's code is written or a GPU step is run.
+**Verified while writing K2 (2026-12-03):** `runs.load_run(ws, run_id) -> (preds dict, meta)` reads `predictions.csv` with pandas (CRLF-safe); `runs.evaluate_run` refuses documents outside `doc_ids_covered`; `data.sample_docs(docs, id_file=...)` strips every line, so CRLF id files read correctly (K9 needs no change). **Still unverified:** how `serving.ResilientBackend` classifies a worker failure with an empty message (not needed for 4.1/4.2).
 
-## 13. Code changes I recommend (NOT made; no source file was modified)
+## 13. Code changes (status as of 2026-12-03; see 0a)
 
 | Id | File | Change | Why |
 |---|---|---|---|
-| **K1** | new `utils/deal_metric.py` + `utils/test_deal_metric.py` | `deal_key`, `build_deal(mentions)`, `deal_counts_slots(preds, docs)` -> `(docs, 3, 3)`, `deal_counts_strict(preds, docs, slots)` -> `(docs, 1, 3)`, `strict_acc_stat(sums)`. Slot columns by label name, never by index. Documents missing from `preds` count as empty. Own selftest: gold vs gold = 1.0 | 4.2. The evaluator is frozen, so this must be a new module (`04_code_map.md`, "Where new code should go") |
-| **K2** | new `utils/rank_stability.py` + `utils/test_rank_stability.py` | `score_run(preds, docs)` returning the nine count arrays with an `assert` on document-id equality across systems; `contrast_table(counts, metric_x, metric_y, idx)`; `bh_fdr`; `kendall_table`; panel definitions read from a small JSON listing run ids | 4.1. Removes the silent-misalignment risk of `stats.paired_diff` |
-| **K3** | `utils/stats.py` | **No change.** `replicate_metric` and `paired_diff` already take the custom stat and `B` | Listed so nobody edits it |
-| **K4** | new `notebooks/4_1_4_2/` | CPU notebook; prereg at `workspace/prereg/4.1-4.2.md` committed first; the restore cell copies each Panel run from **one canonical workspace** (3.1 table) and reads text files with CR-insensitive parsing | Run folders repeat across workspaces; `1_3` is CRLF |
-| **K5** | new notebook cell or small function | The G0 regression (0.2157 and 0.6801) and the index-prefix assert | Catches a wrong dataset or ordering before any verdict |
-| **K6** | `evaluator.py` | **Do not edit.** Pass `normalise=` to `per_doc_counts` | Freeze (`06_working_agreements.md` rule 4) |
-| **K7** | `instructions/00_START_HERE.md`, `05_roadmap.md`, `07_session_log.md` | Bump the snapshot to `00c324b`; mark 4.1 and 4.2 "specified, not run"; add a session entry for 2026-12-03 | Docs are one commit behind and one snapshot behind |
-| **K8** | `utils/llm.py` / `utils/serving.py` (outside 4.1/4.2) | Make the data-parallel workers non-daemonic, or run vLLM replicas as separate processes with one visible GPU each; `VLLM_ENABLE_V1_MULTIPROCESSING=0` may avoid the child process `[D, from my memory of vLLM, unverified]`. Print the full traceback in the exception text (the committed `RuntimeError` kept only the header) | Unblocks any vLLM cost claim in 1.3; not needed for 4.1/4.2 |
-| **K9** | `utils/data.py` or notebook | Read the sample-id file CR-insensitively if it does not already (unverified: I did not read `sample_docs`) | `1_3/.../sample_ids.txt` has CRLF |
+| **K1** (done) | new `utils/deal_metric.py` + `utils/test_deal_metric.py` | `deal_key`, `build_deal(mentions)`, `deal_counts_slots(preds, docs)` -> `(docs, 3, 3)`, `deal_counts_strict(preds, docs, slots)` -> `(docs, 1, 3)`, `strict_acc_stat(sums)`. Slot columns by label name, never by index. Documents missing from `preds` count as empty. Own selftest: gold vs gold = 1.0 | 4.2. The evaluator is frozen, so this must be a new module (`04_code_map.md`, "Where new code should go") |
+| **K2** (done) | new `utils/rank_stability.py` + `utils/test_rank_stability.py` | `score_run(preds, docs)` returning the nine count arrays with an `assert` on document-id equality across systems; `contrast_table(counts, metric_x, metric_y, idx)`; `bh_fdr`; `kendall_table`; panel definitions read from a small JSON listing run ids | 4.1. Removes the silent-misalignment risk of `stats.paired_diff` |
+| **K3** (kept) | `utils/stats.py` | **No change.** `replicate_metric` and `paired_diff` already take the custom stat and `B` | Listed so nobody edits it |
+| **K4** (done: two notebooks, 4.1 and 4.2) | new `notebooks/4_1_4_2/` | CPU notebook; prereg at `workspace/prereg/4.1-4.2.md` committed first; the restore cell copies each Panel run from **one canonical workspace** (3.1 table) and reads text files with CR-insensitive parsing | Run folders repeat across workspaces; `1_3` is CRLF |
+| **K5** (done) | new notebook cell or small function | The G0 regression (0.2157 and 0.6801) and the index-prefix assert | Catches a wrong dataset or ordering before any verdict |
+| **K6** (kept) | `evaluator.py` | **Do not edit.** Pass `normalise=` to `per_doc_counts` | Freeze (`06_working_agreements.md` rule 4) |
+| **K7** (done) | `instructions/00_START_HERE.md`, `05_roadmap.md`, `07_session_log.md` | Bump the snapshot to `00c324b`; mark 4.1 and 4.2 "specified, not run"; add a session entry for 2026-12-03 | Docs are one commit behind and one snapshot behind |
+| **K8** (open) | `utils/llm.py` / `utils/serving.py` (outside 4.1/4.2) | Make the data-parallel workers non-daemonic, or run vLLM replicas as separate processes with one visible GPU each; `VLLM_ENABLE_V1_MULTIPROCESSING=0` may avoid the child process `[D, from my memory of vLLM, unverified]`. Print the full traceback in the exception text (the committed `RuntimeError` kept only the header) | Unblocks any vLLM cost claim in 1.3; not needed for 4.1/4.2 |
+| **K9** (not needed) | `utils/data.py` or notebook | `sample_docs` already strips each line (verified) | `1_3/.../sample_ids.txt` has CRLF |

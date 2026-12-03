@@ -21,8 +21,8 @@ Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 
 | 3.3 | Two-pass LLM (deal tuple, then tag) | not started | highest novelty, highest risk |
 | 3.4 | Does full context help only at larger sizes | not started | |
 | 3.5 | Long-context encoder / windows | not started | 87% of docs exceed 512 tokens |
-| 4.1 | Rank stability across protocols (>= 8 systems) | not started | free once systems exist |
-| 4.2 | Deal-level tuple metric | not started | CPU only; implement first |
+| 4.1 | Rank stability across protocols (>= 8 systems) | **implemented, not run** | `notebooks/4_1_4_2/4.1_rank_stability.ipynb`; Panel S = 11 existing systems; CPU only (spec 09) |
+| 4.2 | Deal-level tuple metric | **implemented, not run** | `utils/deal_metric.py`, `notebooks/4_1_4_2/4.2_deal_metric.ipynb`; G1 spot check and H4.2c rating are manual files |
 | 4.3 | Disagreement flags annotation errors | not started | manual |
 | 4.4 | 5-seed RoBERTa variance | partial (3 seeds exist in 5.1a) | |
 | 5.1 | RoBERTa@100 beats 5-shot; LLM flat by 10 shots | **undecided** | 5.1a done; 5.1b needs 10/20 shots |
@@ -38,7 +38,7 @@ Suggested paper bundles (from the hypotheses doc): **Paper 1** = 1.1 + 1.2 + 1.3
 ### Phase 0: foundation (about 1 week, mostly CPU)
 1. **Finish 5.1b.** Print the full 10-shot traceback (rerun one chunk); make saturation return "undecided" (`supported: null`) when the grid is incomplete or no step < 1 pt; run 10 and 20 shots. Restore the four finished `*_nocap` runs by copying them, then `SHOTS=(10,20)`.
 2. **Make vLLM with prefix caching the default engine.** Measured on HF: 20.8 s/doc at 5 shots, so one full-fold (754 docs) 5-shot configuration is about **4.4 h**; 0-shot is 4.4 s/doc. Extend `VLLMBackend`/`ModelSpec` for AWQ-int4 and sane `max_model_len`; instrument timing and tokens for 1.3. Verify vLLM kernels on T4 (compute 7.5; no bf16, no FA2).
-3. **Implement the 4.2 deal-level metric** as a new module (not in the frozen evaluator). Deal tuple per document = sets of normalised BUYING, ACQUIRED, SELLING strings; exact and partial-credit variants; apply retroactively to every saved run (CPU only).
+3. **(Code done 2026-12-03; run pending)** **Implement the 4.2 deal-level metric** as a new module (not in the frozen evaluator). Deal tuple per document = sets of normalised BUYING, ACQUIRED, SELLING strings; exact and partial-credit variants; apply retroactively to every saved run (CPU only).
 4. **Create a FOLD_4 dev sample (100 docs)** for all tuning (GLiNER threshold, retrieval k, prompts). The FOLD_5 100-doc sample is for reporting only.
 
 ### Phase 1: fair LLM-vs-encoder study (1.3, 1.1, 1.2)
