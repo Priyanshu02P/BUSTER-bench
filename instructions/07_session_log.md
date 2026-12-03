@@ -16,6 +16,16 @@
 - Not done: K8 (vLLM daemonic workers), outside 4.1/4.2. Pre-existing failure `test_lora.py::test_host_oom_kill_counts_as_oom` (fails on the untouched HEAD too, Windows).
 - Next: review and commit the prereg (G4), push, then run 4.1 and 4.2 on a Kaggle CPU session. Then fill `4.2_g1_merge_spotcheck.csv` and, if G5 passes, the H4.2c answers.
 
+## 2026-12-03 (later): 4.1 / 4.2 run on real data; docs updated
+- Snapshot HEAD: `20f68ee`.
+- Commits since the last entry: `eeed479` (4.1/4.2 implementation and prereg, committed before the run), `f7474e3` (notebooks executed, moved from `notebooks/4_1_4_2/` to `notebooks/4_1/` and `notebooks/4_2/`, 4.2 workspace), `20f68ee` (4.1 workspace).
+- Results: `notebooks/4_1/workspace/results/4.1_summary.json`, `notebooks/4_2/workspace/results/4.2_summary.json`. Gates G0 and G3 passed in both; G5 passed (917 cases).
+- Verdict changes: H4.1a SUPPORTED (20 tier-(ii) reversals of 165, 19 involve `unique`, 18 cross-family). H4.2a SUPPORTED vs exact (9) and vs unique (2). H4.2c NOT RUN. G1 alias spot check pending. New findings F17-F19 in `03_findings_and_trust.md`.
+- New defects: both 4.x notebooks still hard-coded `notebooks/4_1_4_2/workspace/`; 4.2 notebook named `.ipynb.ipynb`; prereg status line still says DRAFT.
+- Fixed afterwards in the same session: the six old paths in each notebook now point at `notebooks/4_1/` or `notebooks/4_2/` (source cells only, outputs untouched); `4.2_deal_metric.ipynb.ipynb` renamed to `4.2_deal_metric.ipynb`. Checked: every repo path the notebooks name exists, and `rank_stability.preflight` finds all 69 files for both prereg copies. Not re-run end to end (needs the HF dataset). Prereg DRAFT label left as is.
+- Docs updated: root `README.md` (1.3, 4.1, 4.2 rows and findings 10-11), `00`, `02` (new 1.3, 4.1, 4.2 sections), `03`, `04`, `05`, `09` (status). No code or notebook changed.
+- Next: fill `4.2_g1_merge_spotcheck.csv` and `4.2c_answers.csv` and re-run 4.2; then back to `05_roadmap.md` Phase 0 item 1 (5.1b) or K8 (vLLM).
+
 <!-- Template for new entries:
 ## YYYY-MM-DD: <title>
 - Snapshot HEAD: <hash>

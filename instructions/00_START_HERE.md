@@ -1,7 +1,7 @@
 # START HERE: onboarding guide for an AI assistant working on BUSTER-bench
 
-**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `45b0c17` plus the 4.1/4.2 implementation of 2026-12-03 (`utils/deal_metric.py`, `utils/rank_stability.py`, `notebooks/4_1_4_2/`). The body of this guide was written at `3fb4957` (2026-12-02); `07_session_log.md` lists what changed since.
-Remote: `github.com/Priyanshu02P/BUSTER-bench`. 10 commits, 2026-11-28 to 2026-12-02.
+**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `20f68ee` (2026-12-03): 4.1/4.2 implemented (`eeed479`), run on real data, and their notebooks and workspaces moved to `notebooks/4_1/` and `notebooks/4_2/` (`f7474e3`, `20f68ee`). The body of this guide was written at `3fb4957` (2026-12-02); `07_session_log.md` lists what changed since.
+Remote: `github.com/Priyanshu02P/BUSTER-bench`.
 
 ## Role you are asked to play
 
@@ -46,8 +46,10 @@ After any session that changes the repo: append an entry to `07_session_log.md`;
 
 ## Repo hygiene facts you will otherwise rediscover
 
-- `.gitignore` contains `indev/`. The zip still includes `indev/` (unexecuted sources, hypotheses doc, a 40-byte priority-order text file). `git ls-files` shows 341 tracked files and none under `indev/`.
+- `.gitignore` contains `indev/`. The zip still includes `indev/` (unexecuted sources, hypotheses doc, a 40-byte priority-order text file). `git ls-files` shows 552 tracked files at `20f68ee` and none under `indev/`.
 - `LICENSE` shows as modified in `git status` (21 insertions, 21 deletions; looks like line endings). Ignore.
 - **The executed notebook of 1.1 is missing:** `notebooks/1_1/` has README, workspace, no `.ipynb`. The unexecuted source is `indev/1.1_model_size_sweep_kaggle.ipynb`. The README says the executed copy "belongs next to this file".
 - `notebooks/1_4/workspace/results/` is empty; 1.4's numbers live in `decisions/1.4_output_format.json` and the README.
+- 4.1 and 4.2 live in `notebooks/4_1/` (`4-1-rank-stability-across-scoring-protocol.ipynb`) and `notebooks/4_2/` (`4.2_deal_metric.ipynb`). Each reads the prereg and panels from its own `workspace/prereg/` (two identical copies); 4.2 picks up filled G1 / H4.2c files from `notebooks/4_2/workspace/artifacts/`. Paths were fixed after the move (session log, 2026-12-03). Neither has a README; the numbers are in `workspace/results/4.1_summary.json` and `4.2_summary.json`.
+- `notebooks/1_2/` holds two **unexecuted** LoRA notebooks (`1.2_lora_g0_smoke.ipynb`, `1.2_lora_vs_roberta.ipynb`; no outputs, no workspace).
 - `workspace/` folders are duplicated across experiments by design (each notebook restores its dependencies' outputs), so the same run can appear in several places (89 run folders across all workspaces, of which only 14 LLM + 26 RoBERTa runs are distinct). They are copies; do not count them twice.

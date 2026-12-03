@@ -1,6 +1,6 @@
 # 04 · Code map: `utils/` (imported as `buster_lib.utils`)
 
-13 tests, all pass (`pytest utils`): `test_drift.py` (3), `test_evaluator.py` (4), `test_llm.py` (6). GPU, GLiNER, vLLM and bitsandbytes paths are **untestable without a GPU** and have no unit tests.
+68 tests (`pytest utils`, 2026-12-03 on Windows CPU: 66 passed, 1 skipped, 1 known failure `test_lora.py::test_host_oom_kill_counts_as_oom`). The original 13 were `test_drift.py` (3), `test_evaluator.py` (4), `test_llm.py` (6); 4.1/4.2 added 17. GPU, GLiNER, vLLM and bitsandbytes paths are **untestable without a GPU** and have no unit tests.
 
 > **Snapshot gap (found 2026-12-02, 1.2 design session).** This file was written at HEAD `3fb4957`. The repo at HEAD `a5e7890` ("Revert 'fix: OOM peft patches'") also has `lora.py`, `lora_worker.py`, `tagged.py`, `serving.py`, `cost.py` and the tests `test_lora.py`, `test_tagged.py`, `test_serving.py`, `test_cost.py`, plus `notebooks/1_3/`. They are documented in the "Added since the first snapshot" section below. **Those tests were not run in this session** (no GPU, packages not installed), so the "13 passed" count is stale. `notebooks/1_2/` does not exist in the repo: the OOM logs come from a Kaggle notebook that is not committed.
 
@@ -151,7 +151,7 @@ Signatures of `runs.load_run`, `runs.evaluate_run`, `data.sample_docs`, `runs.ru
 ## Where new code should go
 
 Do not edit `evaluator.py`. New metrics (4.2 deal-level tuple metric) -> new module, e.g. `utils/deal_metric.py` with tests; new backends/spec fields -> `llm.py`/`config.py` (backward compatible, as 1.1a did: a `ModelSpec` without `precision` keeps the 1.1 path); new experiments -> `notebooks/<id>/` with prereg committed first.
-4.1 / 4.2 (written 2026-12-03, CPU-tested, not run on real data): see "Added for 4.1 / 4.2" below. `utils/stats.py` and `utils/evaluator.py` were not changed.
+4.1 / 4.2 (written 2026-12-03, run on real data the same day at commit `eeed479`): see "Added for 4.1 / 4.2" below. `utils/stats.py` and `utils/evaluator.py` were not changed.
 
 ## Added for 4.1 / 4.2 (2026-12-03)
 
@@ -161,4 +161,8 @@ Do not edit `evaluator.py`. New metrics (4.2 deal-level tuple metric) -> new mod
 | `rank_stability.py` (v1.0.0) | Panels, scoring, contrasts, BH-FDR, tiers, tau, verdicts | `load_panels` (JSON; `"S:*"` imports another panel's systems); `preflight` raises one error listing every missing file; `copy_runs` (predictions + meta only, never overwrites); `score_system` -> `ScoredSystem` with the document-id tuple; `load_run_checked` (coverage vs `doc_ids_covered`); `make_metrics(alias)` registry of 10 metrics (`exact/relaxed/unique` x typed/untyped, `unique_typed_strictnorm`, `D1`, `D2`, `D3`); `ReplicateCache`; `contrast_table` asserts aligned documents; `bootstrap_p` (floored at 1/B); `bh_fdr`; `add_tiers`; `reversal_verdict`; vectorised `kendall_tau_b` (equals scipy's tau-b); `disagreement_cases` (G5); `context_table`; `regression_check` / `reference_value` (G0); `index_prefix_ok` |
 | `test_deal_metric.py`, `test_rank_stability.py` | 17 tests (G2), synthetic data and a fake repo in `tmp_path` | null check (system vs itself gives contrast 0, p = 1), misalignment refused, BH and tau checked by hand / against scipy |
 
-Notebooks: `notebooks/4_1_4_2/4.1_rank_stability.ipynb` and `4.2_deal_metric.ipynb` (CPU, Accelerator = None). Inputs: run folders in `notebooks/{1_1,1_3,1_4,1_1a,5_1a,5_1b}/workspace/runs`, panels and prereg in `notebooks/4_1_4_2/workspace/prereg/`. Outputs: `workspace/results/4.1_*`, `4.2_*`, `workspace/figures/`, `workspace/artifacts/4.2_g1_merge_spotcheck.csv`, `4.2c_*`.
+Notebooks (executed, CPU, Accelerator = None; 99 s and 67 s):
+- `notebooks/4_1/4-1-rank-stability-across-scoring-protocol.ipynb` -> `notebooks/4_1/workspace/results/4.1_*` (`4.1_summary.json`, `4.1_panelS_systems.csv`, contrast tables per panel and family, `4.1_kendall.csv`, `4.1b_pair_types.csv`, negative controls), `figures/4.1_rank_bump.svg`, `4.1_top_contrasts.svg`.
+- `notebooks/4_2/4.2_deal_metric.ipynb` -> `notebooks/4_2/workspace/results/4.2_*` (`4.2_summary.json`, `4.2_panelS_systems.csv`, `4.2_panelS_familyD_contrasts.csv`, `4.2_kendall.csv`, `4.2_g5_disagreements.csv`), `figures/4.2_d1_vs_exact.svg`, manual files `artifacts/4.2_g1_merge_spotcheck.csv` and `4.2c_rating_sheet.html` / `4.2c_key.csv` / `4.2c_answers.csv`.
+- Inputs: run folders in `notebooks/{1_1,1_3,1_4,1_1a,5_1a,5_1b}/workspace/runs` (copied into each notebook's `workspace/runs`), panels and prereg in each folder's `workspace/prereg/` (two identical copies).
+- Paths: 4.1 reads `notebooks/4_1/workspace/prereg/`, 4.2 reads `notebooks/4_2/workspace/prereg/` and restores filled manual files from `notebooks/4_2/workspace/artifacts/` (fixed 2026-12-03; the committed cell outputs predate the fix and still print `notebooks/4_1_4_2/`).

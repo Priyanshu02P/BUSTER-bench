@@ -7,8 +7,8 @@ Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 
 | ID | Topic | Status | Note |
 |---|---|---|---|
 | 1.1 | LLM size sweep | **run, confounded** | redo needed (uniform quantisation, real 5 shots) |
-| 1.2 | LoRA-tuned LLM vs RoBERTa | not started | must account for the 0.483 Format A ceiling |
-| 1.3 | Cost under vLLM + prefix caching | not started | feeds everything; HF numbers are the "naive" row |
+| 1.2 | LoRA-tuned LLM vs RoBERTa | code written, not run | must account for the 0.483 Format A ceiling; `notebooks/1_2/` holds two unexecuted notebooks; spec `08_spec_1.2_lora.md` |
+| 1.3 | Cost under vLLM + prefix caching | **run, partial: not supported (HF only)** | HF batching shrinks the ratio 1.8x (1,672x -> 928x); both vLLM arms failed (daemonic workers, F16); one repeat |
 | 1.4 | Output format / propagation | **done, hypothesis refuted** (mention-level -3.5 pts); ceiling 0.483 | |
 | 2.1 | Detect-then-type (GLiNER -> LLM role classifier with NONE) | not started | stage 1 code exists, untuned |
 | 2.2 | Per-class thresholds + short GLiNER fine-tune | not started | |
@@ -21,8 +21,8 @@ Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 
 | 3.3 | Two-pass LLM (deal tuple, then tag) | not started | highest novelty, highest risk |
 | 3.4 | Does full context help only at larger sizes | not started | |
 | 3.5 | Long-context encoder / windows | not started | 87% of docs exceed 512 tokens |
-| 4.1 | Rank stability across protocols (>= 8 systems) | **implemented, not run** | `notebooks/4_1_4_2/4.1_rank_stability.ipynb`; Panel S = 11 existing systems; CPU only (spec 09) |
-| 4.2 | Deal-level tuple metric | **implemented, not run** | `utils/deal_metric.py`, `notebooks/4_1_4_2/4.2_deal_metric.ipynb`; G1 spot check and H4.2c rating are manual files |
+| 4.1 | Rank stability across protocols (>= 8 systems) | **done, supported** | `notebooks/4_1`; 20/165 BH-significant reversals in Panel S, 19 involve `unique`; tau-b exact-unique 0.64; controls clean |
+| 4.2 | Deal-level tuple metric | **done, partial: H4.2a supported** | `notebooks/4_2`; D1 tracks `unique` (tau-b 0.89); G1 spot check and H4.2c rating still to fill, then re-run |
 | 4.3 | Disagreement flags annotation errors | not started | manual |
 | 4.4 | 5-seed RoBERTa variance | partial (3 seeds exist in 5.1a) | |
 | 5.1 | RoBERTa@100 beats 5-shot; LLM flat by 10 shots | **undecided** | 5.1a done; 5.1b needs 10/20 shots |
@@ -38,7 +38,7 @@ Suggested paper bundles (from the hypotheses doc): **Paper 1** = 1.1 + 1.2 + 1.3
 ### Phase 0: foundation (about 1 week, mostly CPU)
 1. **Finish 5.1b.** Print the full 10-shot traceback (rerun one chunk); make saturation return "undecided" (`supported: null`) when the grid is incomplete or no step < 1 pt; run 10 and 20 shots. Restore the four finished `*_nocap` runs by copying them, then `SHOTS=(10,20)`.
 2. **Make vLLM with prefix caching the default engine.** Measured on HF: 20.8 s/doc at 5 shots, so one full-fold (754 docs) 5-shot configuration is about **4.4 h**; 0-shot is 4.4 s/doc. Extend `VLLMBackend`/`ModelSpec` for AWQ-int4 and sane `max_model_len`; instrument timing and tokens for 1.3. Verify vLLM kernels on T4 (compute 7.5; no bf16, no FA2).
-3. **(Code done 2026-12-03; run pending)** **Implement the 4.2 deal-level metric** as a new module (not in the frozen evaluator). Deal tuple per document = sets of normalised BUYING, ACQUIRED, SELLING strings; exact and partial-credit variants; apply retroactively to every saved run (CPU only).
+3. **(Done 2026-12-03, except the G1 spot check and H4.2c rating)** **Implement the 4.2 deal-level metric** as a new module (not in the frozen evaluator). Deal tuple per document = sets of normalised BUYING, ACQUIRED, SELLING strings; exact and partial-credit variants; apply retroactively to every saved run (CPU only).
 4. **Create a FOLD_4 dev sample (100 docs)** for all tuning (GLiNER threshold, retrieval k, prompts). The FOLD_5 100-doc sample is for reporting only.
 
 ### Phase 1: fair LLM-vs-encoder study (1.3, 1.1, 1.2)
@@ -53,7 +53,7 @@ Suggested paper bundles (from the hypotheses doc): **Paper 1** = 1.1 + 1.2 + 1.3
 
 ### Phase 3: scale and statistics (4.1, writing)
 - Re-score finalists on the **full 754-doc FOLD_5** (hours with vLLM, not days).
-- **4.1:** with >= 8 systems (RoBERTa, 3-4 LLM sizes, LoRA arms, detect-then-type, context variants): bootstrap rank stability and Kendall's tau across protocols.
+- **4.1:** first pass done on 11 existing systems (2026-12-03). Re-run as Panel S+ once new systems exist (1.1 redo, LoRA arms, detect-then-type, context variants), ideally on the full fold, and with full-data RoBERTa inside the tested panel.
 
 ## Gates (decide before continuing)
 

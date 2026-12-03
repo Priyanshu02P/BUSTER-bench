@@ -4,17 +4,17 @@
 
 | | Count |
 |---|---|
-| Experiment notebooks executed | **5**: 1.4, 5.1a, 1.1, 1.1a, 5.1b |
-| Fully complete | 3 (1.4, 5.1a, 1.1) |
-| Partial | 2 (1.1a: RoBERTa int8 arm failed; 5.1b: 10- and 20-shot levels did not run) |
-| Pre-registered hypotheses with a verdict | 1.4 (H1 supported, H2 **refuted**, H3 descriptive), 5.1a (H5.1a-1 supported), 1.1 (supported under the written rule, weakly), 1.1a (**not supported / mixed**), 5.1 (**undecided**) |
-| LLM runs (distinct, 100-doc sample) | 14: 3 (1.4: A, B-oracle, B-stage1) + 3 (1.1: 3B/7B/14B) + 4 (1.1a: 3B fp16 re-run, int8, NF4, FP4) + 4 (5.1b: 0/1/3/5-shot nocap) |
+| Experiment notebooks executed | **8**: 1.4, 5.1a, 1.1, 1.1a, 5.1b, 1.3, 4.1, 4.2 |
+| Fully complete | 4 (1.4, 5.1a, 1.1, 4.1) |
+| Partial | 4 (1.1a: RoBERTa int8 arm failed; 5.1b: 10- and 20-shot levels did not run; 1.3: both vLLM arms failed; 4.2: G1 spot check and H4.2c human rating not filled) |
+| Pre-registered hypotheses with a verdict | 1.4 (H1 supported, H2 **refuted**, H3 descriptive), 5.1a (H5.1a-1 supported), 1.1 (supported under the written rule, weakly), 1.1a (**not supported / mixed**), 5.1 (**undecided**), 1.3 (**not supported**, HF only), H4.1a (**supported**), H4.2a (**supported**, both lines; alias merge not yet spot-checked), H4.2c (not run) |
+| LLM runs (distinct, 100-doc sample) | 15: 3 (1.4: A, B-oracle, B-stage1) + 3 (1.1: 3B/7B/14B) + 4 (1.1a: 3B fp16 re-run, int8, NF4, FP4) + 4 (5.1b: 0/1/3/5-shot nocap) + 1 (1.3: `..._nocap_hf_batched`). 4.1/4.2 made no new runs (CPU re-scoring) |
 | RoBERTa runs | 26: 21 (5.1a: 7 sizes x 3 seeds) + 5 (1.1a precision arms of seed 13: fp32, fp16, fp16-bs3, NF4, FP4) |
 | Failed runs | RoBERTa int8 (`cublasLt ran into an error!`, not investigated); 5.1b 10-shot (`RuntimeError: data-parallel worker 0 failed:`, traceback lost); 20-shot not attempted |
-| Hypotheses (of 23 in the hypotheses doc) addressed | 1.4 and 1.1 (with caveats); 5.1 half-done (5.1a done, 5.1b partial); the other 20 not started (see `05_roadmap.md`) |
+| Hypotheses (of 23 in the hypotheses doc) addressed | 1.4, 1.1 (with caveats), 1.3 (HF only), 4.1, 4.2 (partial); 5.1 half-done (5.1a done, 5.1b partial); the other 17 not started (see `05_roadmap.md`) |
 | Not in the hypotheses doc | 1.1a (added after the 1.1 confound was found) |
 
-Order of execution (git): 1.4 (11-29) -> 5.1a (11-30) -> 1.1 (11-30) -> 1.1a (12-01) -> 5.1b (12-01).
+Order of execution (git): 1.4 (11-29) -> 5.1a (11-30) -> 1.1 (11-30) -> 1.1a (12-01) -> 5.1b (12-01) -> 1.3 (12-02) -> 4.1, 4.2 (12-03).
 
 ---
 
@@ -125,9 +125,64 @@ RoBERTa: fp32 vs fp16 free (+0.01); NF4 -0.71 (not significant), FP4 -1.98 (sign
 
 ---
 
+## 1.3 · Serving cost  (done, partial) `notebooks/1_3`
+
+**Question.** Does better serving (HF batching, vLLM with and without prefix caching) shrink the LLM/encoder cost ratio by at least 10x? **Design.** Qwen2.5-3B fp16, real 5-shot, 100 docs, 2 x T4; RoBERTa-base inference on GPU and CPU as the reference. One timing repeat.
+**Outcome.** HF unbatched 41.6 s/doc (GPU-seconds), HF batched 23.1; RoBERTa GPU 0.025, CPU 2.5. Ratio against GPU RoBERTa 1,672x before, 928x after (shrink 1.8x); against CPU RoBERTa 116x. Batched F1 0.218 vs 0.216, non-inferior, 95.8% mention agreement. Both vLLM arms failed at start-up (`03_findings_and_trust.md` F12, F16: daemonic data-parallel workers).
+**Verdict.** NOT SUPPORTED (shrink < 10x), **for HF only**. Nothing is known about vLLM.
+**Caveats.** One repeat, so the range has zero width; prices are assumptions (the ratio does not depend on them on the same GPU type). No README in the folder; numbers in `workspace/results/1.3_summary.json`.
+
+---
+
+## 4.1 · Rank stability across scoring protocols  (done) `notebooks/4_1`
+
+**Question.** Does the choice of protocol (typed exact, relaxed, unique) reverse the order of two systems beyond resampling noise? **Design.** CPU re-scoring of committed runs (spec `09_...`, prereg `workspace/prereg/4.1-4.2.md`, committed in `eeed479` before the run, still labelled DRAFT). Panel S: 11 systems on the 100-doc sample (8 Format A/B Qwen runs, RoBERTa at 50/100/250 docs as seed means), chosen by typed exact F1 between 0.10 and 0.50. Controls: Panel F (S + RoBERTa 500/1,000/2,270, 14 systems), Panel R (RoBERTa 4 sizes x 3 seeds, full FOLD_5), negative controls N_llm (one 3B configuration served three ways) and N_enc (one RoBERTa at three precisions). Paired contrast c = [X(A)-X(B)] - [Y(A)-Y(B)], B = 20,000, BH-FDR q = 0.05 per family. Runtime 99 s.
+**Gates.** G0 regression of 30 committed F1 values: passed. G3 null check and both negative controls: clean (0 tier-(ii) reversals).
+**Outcome.**
+
+| Result | Number |
+|---|---|
+| Panel S, typed family | 165 contrasts; tier (i) point reversals 22, **tier (ii) BH-significant 20**, tier (iii) both deltas significant 6; max CI half-width 0.046 |
+| Where the 20 are | 18 cross-family (Format A LLM vs RoBERTa n50/n100/n250), 2 within-LLM (3B 1-shot vs Format B GLiNER); 19 of 20 involve `unique` |
+| Direction | `unique` lifts Format A LLMs relative to RoBERTa, e.g. 14B NF4 exact 0.246 vs RoBERTa-n100 0.315, unique 0.532 vs 0.335 (confirms F14) |
+| H4.1b shares of tier (ii) | cross-family 25% (18/72), within-LLM 2.4% (2/84), within-encoder 0/9 (S) and 1% (2/198, Panel R: n1000 vs n2270 seeds, deltas under 1 point) |
+| Kendall tau-b, Panel S | exact-relaxed 0.93 [0.82, 1.00]; exact-unique **0.64 [0.45, 0.75]**; relaxed-unique 0.64 [0.38, 0.71] |
+| Kendall tau-b, Panel R / F | R: 0.94 / 0.97 / 0.91; F: 0.96 / 0.78 / 0.78 |
+| Untyped sensitivity family | supported (24 tier-(ii)) |
+| Strict normalisation (legal suffixes stripped) | 17 of the 19 `unique` reversals survive |
+
+**Verdict.** H4.1a SUPPORTED (tier-(ii) reversal present, negative controls clean). H4.1b: reversals concentrate in cross-family pairs (exploratory). H4.1c descriptive.
+**Impact.** A Format A LLM vs encoder comparison is protocol-dependent: `exact` punishes propagation, `unique` forgives it. Any paper table must name the protocol and should show both. Within RoBERTa the protocols agree.
+**Caveats.** The encoders in Panel S are small-data RoBERTa (inclusion rule), never full-data; Panel S uses the confounded 1.1 runs (capped, NF4) as systems; `unique` uses the placeholder `default_normalise`; 100 documents.
+
+---
+
+## 4.2 · Deal-level tuple metric  (done, partial) `notebooks/4_2`
+
+**Question.** Does a deal-level score (buyer, target, seller per document) rank systems differently from mention-level F1? **Design.** `utils/deal_metric.py`: entity keys = normalised strings minus leading "the" and legal suffixes, generic references stop-listed, aliases merged by token prefix; D1 = slot-level micro-F1 over clusters, D2 = strict tuple (every slot exact), D3 = core tuple (buyer + target). Same panels, bootstrap and BH as 4.1 (Family D: D1 vs typed exact, D1 vs typed unique). Runtime 67 s.
+**Gates.** G0 (18 values) passed. G1 alias audit: 310 merged pairs on FOLD_4 gold, **spot check not filled** (status "pending", alias merge kept provisionally). G3 negative controls clean. G5: 917 disagreement cases over 55 pairs (passed, so H4.2c is eligible).
+**Outcome.**
+
+| Result | Number |
+|---|---|
+| Format A oracle, full FOLD_5 | exact 0.483, unique 0.996, **D1 0.994**, D2 0.975, D3 0.981 |
+| H4.2a, Family D | 110 contrasts, **11 tier-(ii)**: 9 vs typed exact (all LLM vs RoBERTa-n100/n250, LLM favoured by D1), 2 vs typed unique (both involve 3B 1-shot) |
+| D1 per system | LLMs 0.26 (0-shot) to **0.69** (14B NF4); RoBERTa n50/n100/n250 0.18 / 0.43 / 0.60 |
+| D2 strict per system | 0.02 to 0.33 (14B best); RoBERTa-n250 0.29 |
+| D2 on docs with all three slots filled (12 docs) | RoBERTa 0 at every size; LLMs 0 to 0.50 (tiny n) |
+| Kendall tau-b, Panel S | D1-exact 0.60 [0.38, 0.67]; **D1-unique 0.89 [0.64, 0.93]**; D2-D1 0.85 |
+| H4.2c | human rating sheet built (60 cases, `artifacts/4.2c_rating_sheet.html`), `4.2c_answers.csv` empty: NOT RUN |
+
+**Verdict.** H4.2a SUPPORTED against exact and (incrementally) against unique. H4.2b descriptive. H4.2c not run.
+**Impact.** The deal view is close to `unique` with three roles: most of its "new" ranking comes from forgiving occurrence expansion, not from deal structure. The incremental claim over `unique` rests on 2 contrasts. The 0.483 ceiling is an exact-protocol artefact (the oracle scores 0.994 D1).
+**Caveats.** A deal pools a document's mentions (no buyer-target links in BUSTER); alias rule heuristic and not spot-checked; placeholder normalisation; per-slot cells small at 100 docs.
+
+---
+
 ## Cross-experiment dependencies
 
 `1.4` decision file (chosen format, sample ids, shot order) -> read by 1.1, 1.1a, 5.1b.
 `5.1a` runs -> read by 1.1 (reference), 1.1a, 5.1b (crossover).
 `1.1` runs/summary -> read by 1.1a, 5.1b.
+`1.1`, `1.3`, `1.4`, `1.1a`, `5.1a`, `5.1b` runs and results tables -> read by 4.1 and 4.2 (panel systems and G0 reference values in `prereg/4.1-4.2_panels.json`).
 Each notebook restores these from committed `notebooks/<id>/workspace` on Kaggle; **push before cloning**.

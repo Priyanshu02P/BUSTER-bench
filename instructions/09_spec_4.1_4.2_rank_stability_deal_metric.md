@@ -1,8 +1,8 @@
 # 09 · Spec: hypotheses 4.1 (rank stability across scoring protocols) and 4.2 (deal-level tuple metric)
 
-**Status:** IMPLEMENTED, NOT RUN on real data (2026-12-03, on top of HEAD `45b0c17`). Code, panel file, draft prereg and both notebooks exist (section 0a). The draft prereg `notebooks/4_1_4_2/workspace/prereg/4.1-4.2.md` fills the open decisions of section 10 with the recommended defaults; commit it (after any change) before looking at Panel S, F or R numbers. Design first written 2026-12-03 against HEAD `00c324b`.
+**Status:** RUN on real data 2026-12-03 at commit `eeed479` (prereg committed in that commit, before the run). Results: `notebooks/4_1/workspace/results/4.1_summary.json` (H4.1a SUPPORTED) and `notebooks/4_2/workspace/results/4.2_summary.json` (H4.2a SUPPORTED on both lines; G1 spot check pending; H4.2c not run). Summaries in `02_experiment_log.md`. The folder `notebooks/4_1_4_2/` named below was later split into `notebooks/4_1/` and `notebooks/4_2/`; the notebooks' paths were updated to match. Design first written 2026-12-03 against HEAD `00c324b`.
 **Tags:** `[M]` measured (a committed file or log says so) · `[D]` derived (my arithmetic or reading, not run) · `[P]` proposed.
-**No 4.1/4.2 result exists yet.** Every number tagged `[M]` was read from a committed results file; every F1 for 4.1/4.2 itself is still to be computed on Kaggle (CPU session). The notebooks were executed end to end locally only on a **fake** FOLD_5 (gold built around real run offsets) to test the plumbing; those numbers are meaningless and were not kept.
+The sections below were written before the run and are kept as the design record; `[M]` tags there refer to files committed before 4.1/4.2 ran.
 
 ## 0a. Implementation status (2026-12-03)
 
@@ -10,9 +10,9 @@
 |---|---|---|
 | K1 deal metric | `utils/deal_metric.py` (v1.0.0) + `utils/test_deal_metric.py` (9 tests) | done, CPU-tested |
 | K2 rank stability | `utils/rank_stability.py` (v1.0.0) + `utils/test_rank_stability.py` (8 tests) | done, CPU-tested |
-| Panels (section 3) | `notebooks/4_1_4_2/workspace/prereg/4.1-4.2_panels.json`: S (11), F (14), R (12), N_llm (3), N_enc (3); each system carries the committed typed exact F1 that G0 regresses against | frozen draft |
-| Prereg (G4) | `notebooks/4_1_4_2/workspace/prereg/4.1-4.2.md` | DRAFT, defaults for decisions 1-5 |
-| K4 notebooks | `notebooks/4_1_4_2/4.1_rank_stability.ipynb`, `notebooks/4_1_4_2/4.2_deal_metric.ipynb` | built; executed on fake data only |
+| Panels (section 3) | `notebooks/{4_1,4_2}/workspace/prereg/4.1-4.2_panels.json` (identical copies): S (11), F (14), R (12), N_llm (3), N_enc (3); each system carries the committed typed exact F1 that G0 regresses against | frozen draft |
+| Prereg (G4) | `notebooks/{4_1,4_2}/workspace/prereg/4.1-4.2.md` | committed in `eeed479` before the run; text still says DRAFT; defaults for decisions 1-5 |
+| K4 notebooks | now `notebooks/4_1/4-1-rank-stability-across-scoring-protocol.ipynb`, `notebooks/4_2/4.2_deal_metric.ipynb` | executed on real data 2026-12-03; internal paths updated to the new folders afterwards |
 | K5 G0 regression | in both notebooks; also the Format A oracle exact ceiling (0.482904) in 4.2 | done |
 | K7 docs | `00`, `03`, `04`, `05`, `07` updated | done |
 | K9 CR-insensitive ids | `data.sample_docs` already strips every line (read 2026-12-03) | no change needed |

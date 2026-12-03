@@ -18,8 +18,11 @@ Experiments on **entity-role extraction from M&A press releases** (the BUSTER be
 | **1.1** | Does a bigger few-shot LLM close the gap? | done | No: 3B/7B/14B score 0.217/0.217/0.246 against RoBERTa 0.680. Size buys recall, not precision. | [`notebooks/1_1`](notebooks/1_1/README.md) |
 | **1.1a** | Does weight precision change the outcome? | done, partial | Quantisation barely moves F1 but changes 56 to 75% of a 3B model's predictions; FP4 costs 2 to 6 points. RoBERTa int8 arm failed. | [`notebooks/1_1a`](notebooks/1_1a/README.md) |
 | **5.1b** | Where does RoBERTa overtake the LLM, and do more shots change that? | done, partial (10 and 20 shots did not run) | Qwen2.5-3B typed F1 0.115, 0.186, 0.205, 0.216 at 0, 1, 3, 5 shots (precision flat, recall up). RoBERTa beats the 5-shot LLM from 100 documents on the seed mean (+10.0 points, CI +6.1 to +13.7) but only 1 of 3 seeds is significant. Saturation by 10 shots untested: **verdict undecided**. | [`notebooks/5_1b`](notebooks/5_1b/README.md) |
+| **1.3** | Does batched or vLLM serving close the LLM-encoder cost gap? | done, partial (both vLLM arms failed to start) | No, on HF only: HF batching shrinks the cost ratio 1.8x (1,672x to 928x against GPU RoBERTa) at equal F1. vLLM never started (daemonic data-parallel workers), so nothing is known about it. One timing repeat. | `notebooks/1_3` |
+| **4.1** | Does the scoring protocol change which system ranks higher? | done (CPU re-scoring of saved runs) | **Yes.** 20 of 165 pair contrasts in an 11-system panel reverse order beyond noise (BH q = 0.05); 19 of the 20 involve `unique`, and 18 are Format A LLM vs small-data RoBERTa. Kendall tau-b exact vs unique 0.64 [0.45, 0.75]; negative controls clean. | `notebooks/4_1` |
+| **4.2** | Does a deal-level metric rank systems differently? | done, partial (G1 spot check and human study H4.2c not filled) | D1 slot F1 reverses 9 pairs against typed exact and 2 against typed unique; D1 tracks `unique` closely (tau-b 0.89) and exact much less (0.60). Strict deal tuple (D2): 0.02 to 0.33 per system. | `notebooks/4_2` |
 
-Not started: 1.2, 1.3, 2.1, 4.1 (named as follow-ups in the 1.1 notebook). To finish 5.1b: find and fix the 10-shot failure, run 10 and 20 shots, make the saturation check return "undecided" on an incomplete grid.
+Not run: 1.2 (LoRA notebooks in `notebooks/1_2` are unexecuted sources), 2.1. To finish 4.2: fill `notebooks/4_2/workspace/artifacts/4.2_g1_merge_spotcheck.csv` and `4.2c_answers.csv`, then re-run `notebooks/4_2/4.2_deal_metric.ipynb`. To finish 5.1b: find and fix the 10-shot failure, run 10 and 20 shots, make the saturation check return "undecided" on an incomplete grid.
 
 ## What we know so far, and how far to trust it
 
@@ -32,12 +35,15 @@ Not started: 1.2, 1.3, 2.1, 4.1 (named as follow-ups in the 1.1 notebook). To fi
 7. **A real 5-shot prompt scores like the old 2-example one, with different predictions (5.1b).** 0.216 against 0.217, 33.5% of mentions identical; the same 5-shot prompt served differently (1.4 run) is 82% identical. Shots move predictions much more than serving does, and F1 hides it.
 8. **The crossover is at about 100 training documents, and it is fragile (5.1b).** Seed-mean RoBERTa is 10.4 points below the 5-shot LLM at 50 documents and 10.0 above at 100 (CI +6.1 to +13.7); per seed at 100 documents: +1.5 and +3.2 (CIs include 0) and +25.2. Quote "between 50 and 100 documents, seed-dependent". The LLM stays competitive only on legal advisor (F1 67 against 65 for full-data RoBERTa, on 100 documents).
 9. **Pre-registered hypothesis 5.1 is undecided.** Its first half holds on the seed mean; its second half (LLM flat by 10 shots) needs the 10- and 20-shot levels, which did not run. The 10-shot failure has no recorded cause, and the printed "saturation = 5" is a fall-back default, not a measurement (see `notebooks/5_1b`, section 2.5).
+10. **The protocol decides the LLM-vs-encoder order (4.1).** Under `unique` (sets of normalised strings per document and role) Format A's copy-to-every-occurrence step is free, and Format A LLMs move up: Qwen 14B NF4 scores 0.246 exact but 0.532 unique, against 0.315 and 0.335 for RoBERTa trained on 100 documents. Within one family the protocols agree (RoBERTa sizes x seeds, full fold: tau-b 0.91 to 0.97). The panel holds only RoBERTa at 50, 100 and 250 documents (inclusion rule: typed F1 0.10 to 0.50), so this says nothing about full-data RoBERTa.
+11. **A deal-level score mostly repeats `unique` (4.2).** D1 (slot F1 over buyer, target, seller, with alias merging) ranks systems like typed unique (tau-b 0.89) and unlike typed exact (0.60); only 2 pairs reverse against unique. The strict tuple (D2) is low for everyone (best 0.33, Qwen 14B). A perfect Format A LLM scores 0.483 exact but 0.994 D1: the propagation ceiling of 1.4 is an exact-protocol effect.
 
 ## Repository layout
 
 ```
 utils/                     the helper package (imported as buster_lib.utils): config, data, evaluator, stats, prompts, propagation,
-                           shots, llm (HF / data-parallel / vLLM / mock back-ends), encoder, drift, runs, viz, synthetic; tests: pytest utils
+                           shots, candidates, llm (HF / data-parallel / vLLM / mock back-ends), serving, cost, encoder, drift, runs,
+                           tagged, lora, lora_worker, deal_metric, rank_stability, viz, synthetic; tests: pytest utils
 notebooks/<id>/            a finished experiment: executed notebook, README.md (hypothesis document), workspace/
 notebooks/<id>/workspace/  prereg/ (committed BEFORE the run) · runs/<run_id>/ (predictions.csv, meta.json, raw_outputs.jsonl)
                            results/ · figures/ · decisions/ · artifacts/
@@ -56,7 +62,7 @@ indev/                     git-ignored: notebooks not yet run, and unexecuted so
 
 ```bash
 pip install -r requirements.txt
-pytest utils                       # 13 tests
+pytest utils                       # 68 tests (2026-12-03: 66 pass, 1 skip, 1 known Windows failure in test_lora.py)
 BUSTER_DRY_RUN=1 jupyter lab       # rehearse any notebook on CPU
 ```
 
