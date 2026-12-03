@@ -1,0 +1,334 @@
+{
+ "hypothesis": "4.2",
+ "commit": "eeed479",
+ "evaluator_version": "1.0.0",
+ "deal_metric_version": "1.0.0",
+ "prereg": {
+  "committed": true,
+  "draft": true,
+  "md5": "0cfdf852ddaffd7586169c4a43bb8c5d",
+  "panels_md5": "edccabfbda978fa2b90ad84b3d4cf4c3"
+ },
+ "B_contrast": 20000,
+ "B_ci": 1000,
+ "seed": 13,
+ "q_fdr": 0.05,
+ "tol": 0.03,
+ "alias_merge": true,
+ "G0": {
+  "checked": 18,
+  "mismatches": [],
+  "passed": true
+ },
+ "G1": {
+  "merged_pairs": 310,
+  "summary": {
+   "BUYING_COMPANY": {
+    "docs_nonempty": 728,
+    "distinct_surface": 1334,
+    "distinct_keys": 1000,
+    "clusters": 845,
+    "merges": 155,
+    "docs_multi_entity": 104,
+    "stoplisted_mentions": 0,
+    "share_docs_empty": 0.03576158940397356
+   },
+   "ACQUIRED_COMPANY": {
+    "docs_nonempty": 577,
+    "distinct_surface": 1066,
+    "distinct_keys": 826,
+    "clusters": 719,
+    "merges": 107,
+    "docs_multi_entity": 118,
+    "stoplisted_mentions": 0,
+    "share_docs_empty": 0.23576158940397351
+   },
+   "SELLING_COMPANY": {
+    "docs_nonempty": 233,
+    "distinct_surface": 360,
+    "distinct_keys": 289,
+    "clusters": 256,
+    "merges": 33,
+    "docs_multi_entity": 20,
+    "stoplisted_mentions": 0,
+    "share_docs_empty": 0.6913907284768213
+   }
+  },
+  "spot_checked": 0,
+  "false_merge_rate": null,
+  "status": "pending"
+ },
+ "format_A_oracle_fold5": {
+  "exact_typed": 0.482903981264637,
+  "unique_typed": 0.9955555555555555,
+  "D1": 0.9944165270798436,
+  "D2": 0.9748010610079576,
+  "D3": 0.9814323607427056
+ },
+ "G3": {
+  "negative_control_clean": true,
+  "tier2": {
+   "N_llm": 0,
+   "N_enc": 0
+  }
+ },
+ "H4.2a": {
+  "verdict_vs_exact": "SUPPORTED",
+  "verdict_vs_unique_incremental": "SUPPORTED",
+  "tier2": 11,
+  "contrasts": 110,
+  "max_halfwidth": 0.08768359703065193,
+  "tier2_pairs": [
+   {
+    "A": "Q3B-fp16-1shot",
+    "B": "Q3B-fmtB-gliner",
+    "Y": "unique_typed",
+    "contrast": 0.09975018209656883,
+    "p_bh": 0.003019607843137255
+   },
+   {
+    "A": "Q3B-fp16-1shot",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.23088401777661557,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q3B-fp16-1shot",
+    "B": "RoBERTa-n100",
+    "Y": "unique_typed",
+    "contrast": 0.12598222097150769,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q3B-fp16-3shot",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.23788674935838533,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q3B-fp16-5shot",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.2513048533731914,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q3B-fp16-capped",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.21256764860787247,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q7B-nf4-capped",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.2837691779126198,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q7B-nf4-capped",
+    "B": "RoBERTa-n250",
+    "Y": "exact_typed",
+    "contrast": 0.21525706833018612,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q14B-nf4-capped",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.33627836297740066,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q14B-nf4-capped",
+    "B": "RoBERTa-n250",
+    "Y": "exact_typed",
+    "contrast": 0.26776625339496696,
+    "p_bh": 0.00014102564102564104
+   },
+   {
+    "A": "Q3B-fmtB-gliner",
+    "B": "RoBERTa-n100",
+    "Y": "exact_typed",
+    "contrast": 0.16943965288287946,
+    "p_bh": 0.00014102564102564104
+   }
+  ]
+ },
+ "H4.2b": [
+  {
+   "system": "Q3B-fp16-0shot",
+   "D1": 0.2588996763754045,
+   "D2": 0.07,
+   "D3": 0.13,
+   "D2_allslots": 0.08333333333333333
+  },
+  {
+   "system": "Q3B-fp16-1shot",
+   "D1": 0.5294117647058824,
+   "D2": 0.17,
+   "D3": 0.28,
+   "D2_allslots": 0.16666666666666666
+  },
+  {
+   "system": "Q3B-fp16-3shot",
+   "D1": 0.5550847457627119,
+   "D2": 0.2,
+   "D3": 0.29,
+   "D2_allslots": 0.16666666666666666
+  },
+  {
+   "system": "Q3B-fp16-5shot",
+   "D1": 0.5795454545454546,
+   "D2": 0.21,
+   "D3": 0.28,
+   "D2_allslots": 0.16666666666666666
+  },
+  {
+   "system": "Q3B-fp16-capped",
+   "D1": 0.5421412300683373,
+   "D2": 0.16,
+   "D3": 0.2,
+   "D2_allslots": 0.08333333333333333
+  },
+  {
+   "system": "Q7B-nf4-capped",
+   "D1": 0.6137787056367432,
+   "D2": 0.22,
+   "D3": 0.3,
+   "D2_allslots": 0.25
+  },
+  {
+   "system": "Q14B-nf4-capped",
+   "D1": 0.6944971537001897,
+   "D2": 0.33,
+   "D3": 0.39,
+   "D2_allslots": 0.5
+  },
+  {
+   "system": "Q3B-fmtB-gliner",
+   "D1": 0.4621733149931225,
+   "D2": 0.04,
+   "D3": 0.14,
+   "D2_allslots": 0.0
+  },
+  {
+   "system": "RoBERTa-n50",
+   "D1": 0.17956363356448937,
+   "D2": 0.02666666666666667,
+   "D3": 0.04666666666666667,
+   "D2_allslots": 0.0
+  },
+  {
+   "system": "RoBERTa-n100",
+   "D1": 0.4280041533174017,
+   "D2": 0.12,
+   "D3": 0.12,
+   "D2_allslots": 0.0
+  },
+  {
+   "system": "RoBERTa-n250",
+   "D1": 0.5963020423186791,
+   "D2": 0.29333333333333333,
+   "D3": 0.2966666666666667,
+   "D2_allslots": 0.0
+  }
+ ],
+ "kendall": [
+  {
+   "X": "D1",
+   "Y": "exact_typed",
+   "n_systems": 11,
+   "tau_b": 0.6,
+   "tau_lo": 0.38181818181818183,
+   "tau_hi": 0.6727272727272727,
+   "share_replicates_tau_eq_1": 0.0,
+   "panel": "S"
+  },
+  {
+   "X": "D1",
+   "Y": "unique_typed",
+   "n_systems": 11,
+   "tau_b": 0.8909090909090909,
+   "tau_lo": 0.6363636363636364,
+   "tau_hi": 0.9272727272727272,
+   "share_replicates_tau_eq_1": 0.00075,
+   "panel": "S"
+  },
+  {
+   "X": "D2",
+   "Y": "exact_typed",
+   "n_systems": 11,
+   "tau_b": 0.6,
+   "tau_lo": 0.37397879600338285,
+   "tau_hi": 0.697277051246695,
+   "share_replicates_tau_eq_1": 0.0,
+   "panel": "S"
+  },
+  {
+   "X": "D2",
+   "Y": "D1",
+   "n_systems": 11,
+   "tau_b": 0.8545454545454545,
+   "tau_lo": 0.6,
+   "tau_hi": 0.9075630385563792,
+   "share_replicates_tau_eq_1": 5e-05,
+   "panel": "S"
+  },
+  {
+   "X": "D1",
+   "Y": "exact_typed",
+   "n_systems": 14,
+   "tau_b": 0.7582417582417582,
+   "tau_lo": 0.6043956043956044,
+   "tau_hi": 0.8021978021978022,
+   "share_replicates_tau_eq_1": 0.0,
+   "panel": "F"
+  },
+  {
+   "X": "D1",
+   "Y": "unique_typed",
+   "n_systems": 14,
+   "tau_b": 0.9340659340659341,
+   "tau_lo": 0.7802197802197802,
+   "tau_hi": 0.9560439560439561,
+   "share_replicates_tau_eq_1": 0.00065,
+   "panel": "F"
+  },
+  {
+   "X": "D2",
+   "Y": "exact_typed",
+   "n_systems": 14,
+   "tau_b": 0.7362637362637363,
+   "tau_lo": 0.6043956043956044,
+   "tau_hi": 0.8111611843346741,
+   "share_replicates_tau_eq_1": 0.0,
+   "panel": "F"
+  },
+  {
+   "X": "D2",
+   "Y": "D1",
+   "n_systems": 14,
+   "tau_b": 0.8901098901098901,
+   "tau_lo": 0.7375337578416624,
+   "tau_hi": 0.9340659340659341,
+   "share_replicates_tau_eq_1": 5e-05,
+   "panel": "F"
+  }
+ ],
+ "G5": {
+  "cases": 917,
+  "system_pairs": 55,
+  "passed": true
+ },
+ "H4.2c": {
+  "verdict": "NOT RUN",
+  "n_answers": 0
+ },
+ "limits": "deal object pools a document's mentions (no buyer-target links); alias rule heuristic; placeholder normalisation",
+ "runtime_s": 67,
+ "timestamp": "2026-12-03 08:02:01"
+}
