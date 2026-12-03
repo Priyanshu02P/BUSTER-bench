@@ -1,6 +1,6 @@
 # 05 · Roadmap: hypothesis status and execution plan
 
-Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 6 groups; ranking there is by impact, feasibility, manual work, learning). The execution order below was proposed in the planning conversation of 2026-12-02 and cross-checked against the repo. **Status: proposed, not yet started.** Confirm with the user before treating it as agreed.
+Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 6 groups; ranking there is by impact, feasibility, manual work, learning). The execution order below was proposed in the planning conversation of 2026-12-02 and cross-checked against the repo. **Status: proposed, not yet started.** Confirm with the user before treating it as agreed. The concrete open items (with done criteria) are in `10_todo.md`.
 
 ## Status of all 23 hypotheses
 

@@ -26,6 +26,12 @@
 - Docs updated: root `README.md` (1.3, 4.1, 4.2 rows and findings 10-11), `00`, `02` (new 1.3, 4.1, 4.2 sections), `03`, `04`, `05`, `09` (status). No code or notebook changed.
 - Next: fill `4.2_g1_merge_spotcheck.csv` and `4.2c_answers.csv` and re-run 4.2; then back to `05_roadmap.md` Phase 0 item 1 (5.1b) or K8 (vLLM).
 
+## 2026-12-03 (later): hypothesis READMEs and to-do list
+- Snapshot HEAD: `a274ca0` (docs and path fix of the previous entry, committed by the user); this entry uncommitted.
+- Done: hypothesis documents `notebooks/1_3/README.md`, `notebooks/4_1/README.md`, `notebooks/4_2/README.md` in the format of the existing ones (abstract, key findings, design, results, verdict, limitations, files, reproduce), written from the committed results files. New `instructions/10_todo.md` (manual work, re-runs incl. the 1.1 redo and 5.1b, code fixes, new experiments, writing), linked from the root README, `00`, `05`.
+- Correction: of the 18 cross-family 4.1 reversals, 16 are Format A and 2 Format B (GLiNER); earlier wording said all 18 were Format A (fixed in README, `02`, `03`).
+- Next: section A of `10_todo.md`.
+
 <!-- Template for new entries:
 ## YYYY-MM-DD: <title>
 - Snapshot HEAD: <hash>

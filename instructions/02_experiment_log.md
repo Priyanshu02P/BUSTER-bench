@@ -130,11 +130,11 @@ RoBERTa: fp32 vs fp16 free (+0.01); NF4 -0.71 (not significant), FP4 -1.98 (sign
 **Question.** Does better serving (HF batching, vLLM with and without prefix caching) shrink the LLM/encoder cost ratio by at least 10x? **Design.** Qwen2.5-3B fp16, real 5-shot, 100 docs, 2 x T4; RoBERTa-base inference on GPU and CPU as the reference. One timing repeat.
 **Outcome.** HF unbatched 41.6 s/doc (GPU-seconds), HF batched 23.1; RoBERTa GPU 0.025, CPU 2.5. Ratio against GPU RoBERTa 1,672x before, 928x after (shrink 1.8x); against CPU RoBERTa 116x. Batched F1 0.218 vs 0.216, non-inferior, 95.8% mention agreement. Both vLLM arms failed at start-up (`03_findings_and_trust.md` F12, F16: daemonic data-parallel workers).
 **Verdict.** NOT SUPPORTED (shrink < 10x), **for HF only**. Nothing is known about vLLM.
-**Caveats.** One repeat, so the range has zero width; prices are assumptions (the ratio does not depend on them on the same GPU type). No README in the folder; numbers in `workspace/results/1.3_summary.json`.
+**Caveats.** One repeat, so the range has zero width; prices are assumptions (the ratio does not depend on them on the same GPU type). Hypothesis document: `notebooks/1_3/README.md`; numbers in `workspace/results/1.3_summary.json`.
 
 ---
 
-## 4.1 · Rank stability across scoring protocols  (done) `notebooks/4_1`
+## 4.1 · Rank stability across scoring protocols  (done) `notebooks/4_1` (README there)
 
 **Question.** Does the choice of protocol (typed exact, relaxed, unique) reverse the order of two systems beyond resampling noise? **Design.** CPU re-scoring of committed runs (spec `09_...`, prereg `workspace/prereg/4.1-4.2.md`, committed in `eeed479` before the run, still labelled DRAFT). Panel S: 11 systems on the 100-doc sample (8 Format A/B Qwen runs, RoBERTa at 50/100/250 docs as seed means), chosen by typed exact F1 between 0.10 and 0.50. Controls: Panel F (S + RoBERTa 500/1,000/2,270, 14 systems), Panel R (RoBERTa 4 sizes x 3 seeds, full FOLD_5), negative controls N_llm (one 3B configuration served three ways) and N_enc (one RoBERTa at three precisions). Paired contrast c = [X(A)-X(B)] - [Y(A)-Y(B)], B = 20,000, BH-FDR q = 0.05 per family. Runtime 99 s.
 **Gates.** G0 regression of 30 committed F1 values: passed. G3 null check and both negative controls: clean (0 tier-(ii) reversals).
@@ -143,7 +143,7 @@ RoBERTa: fp32 vs fp16 free (+0.01); NF4 -0.71 (not significant), FP4 -1.98 (sign
 | Result | Number |
 |---|---|
 | Panel S, typed family | 165 contrasts; tier (i) point reversals 22, **tier (ii) BH-significant 20**, tier (iii) both deltas significant 6; max CI half-width 0.046 |
-| Where the 20 are | 18 cross-family (Format A LLM vs RoBERTa n50/n100/n250), 2 within-LLM (3B 1-shot vs Format B GLiNER); 19 of 20 involve `unique` |
+| Where the 20 are | 18 cross-family (16 Format A and 2 Format B LLM vs RoBERTa n50/n100/n250), 2 within-LLM (3B 1-shot vs Format B GLiNER); 19 of 20 involve `unique` |
 | Direction | `unique` lifts Format A LLMs relative to RoBERTa, e.g. 14B NF4 exact 0.246 vs RoBERTa-n100 0.315, unique 0.532 vs 0.335 (confirms F14) |
 | H4.1b shares of tier (ii) | cross-family 25% (18/72), within-LLM 2.4% (2/84), within-encoder 0/9 (S) and 1% (2/198, Panel R: n1000 vs n2270 seeds, deltas under 1 point) |
 | Kendall tau-b, Panel S | exact-relaxed 0.93 [0.82, 1.00]; exact-unique **0.64 [0.45, 0.75]**; relaxed-unique 0.64 [0.38, 0.71] |
@@ -157,7 +157,7 @@ RoBERTa: fp32 vs fp16 free (+0.01); NF4 -0.71 (not significant), FP4 -1.98 (sign
 
 ---
 
-## 4.2 · Deal-level tuple metric  (done, partial) `notebooks/4_2`
+## 4.2 · Deal-level tuple metric  (done, partial) `notebooks/4_2` (README there)
 
 **Question.** Does a deal-level score (buyer, target, seller per document) rank systems differently from mention-level F1? **Design.** `utils/deal_metric.py`: entity keys = normalised strings minus leading "the" and legal suffixes, generic references stop-listed, aliases merged by token prefix; D1 = slot-level micro-F1 over clusters, D2 = strict tuple (every slot exact), D3 = core tuple (buyer + target). Same panels, bootstrap and BH as 4.1 (Family D: D1 vs typed exact, D1 vs typed unique). Runtime 67 s.
 **Gates.** G0 (18 values) passed. G1 alias audit: 310 merged pairs on FOLD_4 gold, **spot check not filled** (status "pending", alias merge kept provisionally). G3 negative controls clean. G5: 917 disagreement cases over 55 pairs (passed, so H4.2c is eligible).

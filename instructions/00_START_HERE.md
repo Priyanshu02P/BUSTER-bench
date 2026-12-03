@@ -1,6 +1,6 @@
 # START HERE: onboarding guide for an AI assistant working on BUSTER-bench
 
-**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `20f68ee` (2026-12-03): 4.1/4.2 implemented (`eeed479`), run on real data, and their notebooks and workspaces moved to `notebooks/4_1/` and `notebooks/4_2/` (`f7474e3`, `20f68ee`). The body of this guide was written at `3fb4957` (2026-12-02); `07_session_log.md` lists what changed since.
+**Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `a274ca0` (2026-12-03): 4.1/4.2 implemented (`eeed479`), run on real data, and their notebooks and workspaces moved to `notebooks/4_1/` and `notebooks/4_2/` (`f7474e3`, `20f68ee`), docs and notebook paths updated (`a274ca0`). The body of this guide was written at `3fb4957` (2026-12-02); `07_session_log.md` lists what changed since.
 Remote: `github.com/Priyanshu02P/BUSTER-bench`.
 
 ## Role you are asked to play
@@ -21,6 +21,8 @@ When the user uploads the project zip again, you must **not** re-read the whole 
 | 6 | `05_roadmap.md` | status of all 23 hypotheses, the execution plan, gates, risks |
 | 7 | `06_working_agreements.md` | methodological rules and how to answer |
 | 8 | `07_session_log.md` | what changed between snapshots (append to it every session) |
+| 9 | `10_todo.md` | the open work: manual steps, re-runs, code fixes, new experiments |
+| (as needed) | `08_spec_1.2_lora.md`, `09_spec_4.1_4.2_rank_stability_deal_metric.md` | design specs for 1.2 and 4.1/4.2 |
 
 ## Protocol when a zip arrives
 
@@ -30,7 +32,7 @@ When the user uploads the project zip again, you must **not** re-read the whole 
    - **Newer HEAD or new files:** read only the diff (`git log <old>..HEAD --stat`, new `notebooks/<id>/README.md`, new `workspace/results/*`), then update the docs (see "Keeping the docs current").
    - **No `instructions/` folder:** the user dropped it; rebuild from the root `README.md`, `indev/README.md`, each `notebooks/<id>/README.md`, `indev/BUSTER Paper Extension Hypotheses.md`.
 3. Health check (30 s): `pip install pytest numpy pandas scipy matplotlib seaborn scikit-learn tqdm --break-system-packages && python -m pytest utils -q` printed `13 passed` at `3fb4957`; on 2026-12-03 (Windows, CPU) it prints `66 passed, 1 skipped, 1 failed`. The failure is `test_lora.py::test_host_oom_kill_counts_as_oom`, and it fails on the untouched HEAD too.
-4. Ask what the user wants this session. Default next work is `05_roadmap.md` Phase 0.
+4. Ask what the user wants this session. Default next work is the top of `10_todo.md` (section A, then B).
 
 ## Where the truth lives (precedence when files disagree)
 
@@ -42,7 +44,7 @@ When the user uploads the project zip again, you must **not** re-read the whole 
 
 ## Keeping the docs current
 
-After any session that changes the repo: append an entry to `07_session_log.md`; update the status tables in `02_experiment_log.md` and `05_roadmap.md`; move any new defect or trust change into `03_findings_and_trust.md`; bump the snapshot line at the top of this file. Keep the docs shorter than the repo's own READMEs: they are a map, not a copy.
+After any session that changes the repo: append an entry to `07_session_log.md`; tick or add items in `10_todo.md`; update the status tables in `02_experiment_log.md` and `05_roadmap.md`; move any new defect or trust change into `03_findings_and_trust.md`; bump the snapshot line at the top of this file. Keep the docs shorter than the repo's own READMEs: they are a map, not a copy.
 
 ## Repo hygiene facts you will otherwise rediscover
 
@@ -50,6 +52,6 @@ After any session that changes the repo: append an entry to `07_session_log.md`;
 - `LICENSE` shows as modified in `git status` (21 insertions, 21 deletions; looks like line endings). Ignore.
 - **The executed notebook of 1.1 is missing:** `notebooks/1_1/` has README, workspace, no `.ipynb`. The unexecuted source is `indev/1.1_model_size_sweep_kaggle.ipynb`. The README says the executed copy "belongs next to this file".
 - `notebooks/1_4/workspace/results/` is empty; 1.4's numbers live in `decisions/1.4_output_format.json` and the README.
-- 4.1 and 4.2 live in `notebooks/4_1/` (`4-1-rank-stability-across-scoring-protocol.ipynb`) and `notebooks/4_2/` (`4.2_deal_metric.ipynb`). Each reads the prereg and panels from its own `workspace/prereg/` (two identical copies); 4.2 picks up filled G1 / H4.2c files from `notebooks/4_2/workspace/artifacts/`. Paths were fixed after the move (session log, 2026-12-03). Neither has a README; the numbers are in `workspace/results/4.1_summary.json` and `4.2_summary.json`.
+- 4.1 and 4.2 live in `notebooks/4_1/` (`4-1-rank-stability-across-scoring-protocol.ipynb`) and `notebooks/4_2/` (`4.2_deal_metric.ipynb`). Each reads the prereg and panels from its own `workspace/prereg/` (two identical copies); 4.2 picks up filled G1 / H4.2c files from `notebooks/4_2/workspace/artifacts/`. Paths were fixed after the move (session log, 2026-12-03). Each now has a hypothesis README (added 2026-12-03, as has `notebooks/1_3/README.md`); the raw numbers are in `workspace/results/4.1_summary.json` and `4.2_summary.json`.
 - `notebooks/1_2/` holds two **unexecuted** LoRA notebooks (`1.2_lora_g0_smoke.ipynb`, `1.2_lora_vs_roberta.ipynb`; no outputs, no workspace).
 - `workspace/` folders are duplicated across experiments by design (each notebook restores its dependencies' outputs), so the same run can appear in several places (89 run folders across all workspaces, of which only 14 LLM + 26 RoBERTa runs are distinct). They are copies; do not count them twice.
