@@ -1,0 +1,10 @@
+
+--- stderr ---
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py:190: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1269.46it/s]
+0/586 windows, 0s
+200/586 windows, 21s
+400/586 windows, 42s

@@ -1,0 +1,43 @@
+{
+ "verdicts": {
+  "H2.1a": [
+   "UNDECIDED",
+   "+0.4 [-3.2, +3.8]"
+  ],
+  "H2.1b": [
+   "NOT SUPPORTED",
+   "1.99 spurious per gold mention [1.72, 2.30] vs Format A 2.67"
+  ],
+  "H2.1c": [
+   "DESCRIPTIVE",
+   "S3 \u2212 RoBERTa(n=100, seed mean) = -9.6 [-12.7, -6.1] points"
+  ]
+ },
+ "frozen": {
+  "detector": {
+   "win": 200,
+   "thr": 0.3
+  },
+  "arm": "S3",
+  "dev_typed_f1": {
+   "S2 (plain shots)": 0.17766749379652605,
+   "S3 (NONE-aware)": 0.21251348435814454,
+   "S4 gold spans": 0.7695431472081219,
+   "S5 gold \u222a distractors": 0.2924576706003078
+  },
+  "dev_ids": 100,
+  "k_shots": 5,
+  "eps_dev": 0.03135106267504197
+ },
+ "failed": {},
+ "runs": {
+  "S0": "llm_qwen2.5-3b_fmtA_shots5_nocap",
+  "S4": "llm_qwen2.5-3b_fmtB_shots5_t14oracle",
+  "S2": "llm_qwen2.5-3b_fmtB_shots5_s2-t30w200-mp",
+  "S3": "llm_qwen2.5-3b_fmtB_shots5_s3-t30w200-noneshots-mp",
+  "S5": "llm_qwen2.5-3b_fmtB_shots5_s5-t30w200-noneshots-mp"
+ },
+ "placement": "model",
+ "evaluator": "1.0.0",
+ "dry_run": false
+}

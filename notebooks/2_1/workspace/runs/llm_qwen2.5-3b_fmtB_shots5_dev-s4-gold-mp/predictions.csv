@@ -1,0 +1,461 @@
+run_id,document_id,start,end,text,label,confidence,source_stage
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1001604-000100160405000225-alterrasalepressrelease,220,228,EMERITUS,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1001604-000100160405000225-alterrasalepressrelease,255,273,ALTERRA HEALTHCARE,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1001604-000100160405000225-alterrasalepressrelease,324,348,Emeritus Assisted Living,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1001604-000100160405000225-alterrasalepressrelease,542,560,Alterra Healthcare,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1001604-000100160405000225-alterrasalepressrelease,726,755,Fortress Investment Group LLC,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1010286-000110465906059209-a06-18675_2ex99d4,290,317,First Avenue Networks Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1010286-000110465906059209-a06-18675_2ex99d4,390,412,FiberTower Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1018336-000101833606000031-ex991,55,77,Information Architects,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1018336-000101833606000031-ex991,87,104,Anywhere Internet,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1018336-000101833606000031-ex991,192,214,Information Architects,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1018336-000101833606000031-ex991,355,380,"Anywhere Internet , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,323,329,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,395,418,Macoven Pharmaceuticals,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,572,608,"Pernix Therapeutics Holdings , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,1161,1168,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,1188,1195,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,1599,1606,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1024126-000135448810002902-ptx_ex991,2538,2544,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1045390-000114420412007273-v301774_ex99-1,75,108,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1045390-000114420412007273-v301774_ex99-1,209,242,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1045390-000114420412007273-v301774_ex99-1,610,635,Dairo Ruben Herrera Perez,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1045390-000114420412007273-v301774_ex99-1,640,658,Ariel Salcedo Leal,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,86,100,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,105,115,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,174,190,Ritchie Bros ' .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,206,216,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,318,332,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,411,421,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2113,2127,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2164,2174,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2244,2268,Goldman Sachs & Co . LLC,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2333,2353,Dorsey & Whitney LLP,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2402,2424,"Houlihan Lokey , Inc .",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2475,2496,"Robinson + Cole , LLP",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,325,333,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,360,374,"Incentra , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,535,543,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,686,700,"Incentra , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,1019,1032,$ 100 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,5092,5100,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1056923-000110465909071028-a09-36840_1ex99d1,5205,5218,Cross Telecom,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1083712-000119312505145484-dex991,186,198,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1083712-000119312505145484-dex991,238,249,PictureArts,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1083712-000119312505145484-dex991,324,348,Jupitermedia Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1083712-000119312505145484-dex991,421,444,PictureArts Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1083712-000119312505145484-dex991,699,728,"JPMorgan Chase Bank , N . A .",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,98,112,TAYLOR MADISON,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,122,150,"TELZUIT TECHNOLOGIES , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,306,334,"Telzuit Technologies , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,557,578,Taylor Madison Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,649,656,Telzuit,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,893,900,Telzuit,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1093837-000121478205000084-doc13,1633,1662,"Midtown Partners & Co . , LLC",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1095861-000119312504175431-dex991,166,191,"VISION BANCSHARES , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1095861-000119312504175431-dex991,217,237,BANKTRUST OF FLORIDA,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1095861-000119312504175431-dex991,254,271,"VISION BANK , FSB",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1095861-000119312504175431-dex991,316,341,"Vision Bancshares , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1095861-000119312504175431-dex991,411,431,BankTrust of Florida,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1095861-000119312504175431-dex991,544,561,"Vision Bank , FSB",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,404,422,Zhone Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,448,471,DASAN Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,561,590,"DASAN Zhone Solutions , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,611,629,Zhone Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,788,819,"DASAN Network Solutions , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1421,1444,DASAN Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1471,1482,DASAN Zhone,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,4986,5000,DASAN Networks,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5345,5369,DASAN Networks Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5398,5412,DASAN Networks,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,7379,7402,Dasan Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,80,88,MATERION,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,114,128,H . C . STARCK,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,294,314,Materion Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,466,490,H . C . Starck Solutions,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,2244,2252,Materion,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,2262,2265,HCS,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,2609,2617,Materion,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,3658,3661,HCS,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1104657-000110465721000102-exhibit991hcs,3764,3767,HCS,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1108827-000110882708000011-qmr8k030408prex991,73,80,Questar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1108827-000110882708000011-qmr8k030408prex991,216,235,Questar Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,195,216,THE MEDICINES COMPANY,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,286,295,PROFIBRIX,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,623,644,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,2306,2327,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,2359,2368,ProFibrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,2415,2424,ProFibrix,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,2633,2654,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,2698,2707,ProFibrix,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,5025,5043,BofA Merrill Lynch,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,5076,5086,WilmerHale,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,5159,5167,Barclays,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,5200,5207,Dechert,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1113481-000110465913061081-a13-18148_1ex99d1,5212,5226,Loyens & Loeff,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1145254-000114420406031639-ex99-5,301,318,"Ariel Way , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1161976-000162253616000113-exhibit99104042016,205,217,Talen Energy,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1161976-000162253616000113-exhibit99104042016,310,334,Talen Energy Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1161976-000162253616000113-exhibit99104042016,468,512,Brookfield Renewable Energy Partners L . P .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1161976-000162253616000113-exhibit99104042016,1010,1029,RBC Capital Markets,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1161976-000162253616000113-exhibit99104042016,1076,1108,"Simpson , Thacher & Bartlett LLP",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,400,424,MarkWest Energy Partners,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,683,691,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,722,766,"MarkWest Liberty Midstream & Resources , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,775,778,EMG,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,1710,1713,EMG,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,3100,3125,Morgan Stanley & Co . LLC,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,3171,3190,Vinson & Elkins LLP,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,3266,3275,Citigroup,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166036-000110465911071739-a11-32464_1ex99d1,3321,3335,Locke Lord LLP,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166220-000110465906056496-a06-18409_1ex99d2,181,207,J . L . Halsey Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1166220-000110465906056496-a06-18409_1ex99d2,567,578,ClickTracks,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1175636-000102660806000057-eei_8k040606ex991,385,405,ELECTRO ENERGY INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1175636-000102660806000057-eei_8k040606ex991,555,575,Electro Energy Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1175636-000102660806000057-eei_8k040606ex991,781,804,Energizer Power Systems,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1175636-000102660806000057-eei_8k040606ex991,7418,7459,"Consulting For Strategic Growth I , Ltd .",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1185348-000129993305003891-exhibit2,175,204,PORTFOLIO RECOVERY ASSOCIATES,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1185348-000129993305003891-exhibit2,214,220,ALATAX,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1185348-000129993305003891-exhibit2,401,438,"Portfolio Recovery Associates , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1185348-000129993305003891-exhibit2,621,635,"Alatax , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1185348-000129993305003891-exhibit2,3937,3961,Kaulkin Ginsberg Company,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1274032-000156459018005287-ifon-ex991_70,1461,1495,"InfoSonics Acquisition Sub , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1282980-000114420411021212-v218101_ex99-1,77,96,Novint Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1282980-000114420411021212-v218101_ex99-1,101,121,ForceTek Enterprises,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1282980-000114420411021212-v218101_ex99-1,274,301,"Novint Technologies , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1282980-000114420411021212-v218101_ex99-1,356,362,Novint,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1282980-000114420411021212-v218101_ex99-1,378,404,"ForceTek Enterprises , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1287808-000110465918041875-a18-15839_1ex99d1,91,109,Hill International,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1287808-000110465918041875-a18-15839_1ex99d1,178,196,Hill International,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1287808-000110465918041875-a18-15839_1ex99d1,433,448,$ 125.4 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1287808-000110465918041875-a18-15839_1ex99d1,557,582,Construction Claims Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1287808-000110465918041875-a18-15839_1ex99d1,809,834,Construction Claims Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1289496-000135448814004949-cbai_ex992,212,238,"Cord Blood America , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1289496-000135448814004949-cbai_ex992,414,445,"Biocordcell Argentina , S . A .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1289496-000135448814004949-cbai_ex992,457,470,Diego Rissola,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1290504-000108503705001492-f8k082605ex991,263,277,Cascade Energy,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1290504-000108503705001492-f8k082605ex991,299,315,Bolloque Project,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1290504-000108503705001492-f8k082605ex991,355,377,"Cascade Energy , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1290504-000108503705001492-f8k082605ex991,486,502,Bolloque Project,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1290504-000108503705001492-f8k082605ex991,654,661,Cascade,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1302946-000130294609000040-nvdk8k_pressrelease,282,301,"HCIC Holdings , LLC",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1302946-000130294609000040-nvdk8k_pressrelease,822,835,HCIC Holdings,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1307345-000116552711000414-ex99-2,180,202,ITP Energy Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1307345-000116552711000414-ex99-2,240,255,"Netfone , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1307345-000116552711000414-ex99-2,413,436,ITP Benelli S . p . A .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1308711-000118811206000614-tex99_3,245,273,"HARVARD PROPERTY TRUST , LLC",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1308711-000118811206000614-tex99_3,336,375,"BEHRINGER HARVARD OPPORTUNITY OP I , LP",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1310383-000110465907073722-a07-26215_1ex99d1,182,222,"Cornerstone Core Properties REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1310383-000110465907073722-a07-26215_1ex99d1,327,365,"Cornerstone Core Properties REIT , Inc",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1310383-000110465907073722-a07-26215_1ex99d1,507,522,LaPour Partners,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1313918-000129993312000320-exhibit2,140,151,CIFC Corp .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1313918-000129993312000320-exhibit2,260,292,DFR Middle Market Holdings Ltd .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1313918-000129993312000320-exhibit2,297,329,Deerfield Capital Management LLC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1315255-000093244009000723-exh99-1_1392167,110,137,GLOBAL TELECOM & TECHNOLOGY,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1315255-000093244009000723-exh99-1_1392167,163,174,WBS CONNECT,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1315255-000093244009000723-exh99-1_1392167,301,336,"Global Telecom & Technology , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1315255-000093244009000723-exh99-1_1392167,570,581,WBS Connect,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1315255-000093244009000723-exh99-1_1392167,782,785,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1315255-000093244009000723-exh99-1_1392167,2087,2090,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1332349-000134100406001062-was683317,153,162,Brookdale,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1332349-000134100406001062-was683317,173,203,Southern Assisted Living Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1332349-000134100406001062-was683317,248,277,Brookdale Senior Living Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1332349-000134100406001062-was683317,350,380,Southern Assisted Living Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1332349-000134100406001062-was683317,995,1004,Brookdale,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1338749-000133874914000056-pchpressrelease,324,332,Potlatch,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1338749-000133874914000056-pchpressrelease,438,458,Potlatch Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1338749-000133874914000056-pchpressrelease,637,670,"Resource Management Service , LLC",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,94,100,Splunk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,147,155,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,347,359,Splunk Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,487,495,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,693,701,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,1509,1517,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,2503,2509,Splunk,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,2514,2522,SignalFx,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1353283-000141057819001502-tv530497_ex99-1,3011,3019,SignalFx,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1356576-000135657620000037-ex99106-09x2020,74,82,Supernus,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1356576-000135657620000037-ex99106-09x2020,127,139,US WorldMeds,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1356576-000135657620000037-ex99106-09x2020,308,340,"Supernus Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1356576-000135657620000037-ex99106-09x2020,571,583,US WorldMeds,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1358190-000114544309003270-d25842_ex99-1,365,383,"Orient Paper , Inc",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1358190-000114544309003270-d25842_ex99-1,472,492,"Orient Paper , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1358190-000114544309003270-d25842_ex99-1,930,965,"Hebei Shuangxing Paper Co . , Ltd .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,135,159,Parallax Health Sciences,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,206,228,Global Career Networks,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,276,308,"Parallax Health Sciences , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,490,520,"Global Career Networks , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1466225-000119312521022842-d66946dex991,72,93,"Resource REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1466225-000119312521022842-d66946dex991,232,253,"Resource REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1466225-000119312521022842-d66946dex991,291,339,"Resource Real Estate Opportunity REIT II , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1466225-000119312521022842-d66946dex991,397,442,"Resource Real Estate Opportunity REIT , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1466225-000119312521022842-d66946dex991,476,511,"Resource Apartment REIT III , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,78,99,Better Choice Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,163,185,"Halo , Purely for Pets",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,236,257,Better Choice Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,467,489,"Halo , Purely for Pets",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,3041,3054,Jefferies LLC,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,3103,3120,Greenberg Traurig,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1471727-000114036119023257-ex99_1,3151,3167,Latham & Watkins,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1474464-000114420417052062-tv476837_ex99-1,110,129,"NEW YORK REIT , INC",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1474464-000114420417052062-tv476837_ex99-1,272,293,"New York REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1481832-000148183215000085-press_releasex-xlenoxxport,103,142,"Preferred Apartment Communities , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1481832-000148183215000085-press_releasex-xlenoxxport,392,395,PAC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1495231-000149523118000071-exhibit991pressrelease2018,85,89,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1495231-000149523118000071-exhibit991pressrelease2018,111,123,TapInfluence,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1495231-000149523118000071-exhibit991pressrelease2018,372,392,"TapInfluence , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1495231-000149523118000071-exhibit991pressrelease2018,4815,4827,TapInfluence,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1518222-000151822216000088-rate-20160622xex99_1,100,108,Bankrate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1518222-000151822216000088-rate-20160622xex99_1,145,156,NextAdvisor,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1518222-000151822216000088-rate-20160622xex99_1,194,210,"Bankrate , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1518222-000151822216000088-rate-20160622xex99_1,323,342,"NextAdvisor , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1532619-000149315221005852-ex99-1,44,54,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1532619-000149315221005852-ex99-1,214,224,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1532619-000149315221005852-ex99-1,686,696,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1555538-000119312519185419-d65218dex991,140,162,"SUNCOKE ENERGY , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1555538-000119312519185419-d65218dex991,188,221,"SUNCOKE ENERGY PARTNERS , L . P .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1555538-000119312519185419-d65218dex991,399,406,SunCoke,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1555538-000119312519185419-d65218dex991,468,472,SXCP,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1579684-000114036119020986-nc10003799x30_ex99-1,227,259,New Media Investment Group Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1579684-000114036119020986-nc10003799x30_ex99-1,298,318,"Gannett Co . , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1579684-000114036119020986-nc10003799x30_ex99-1,443,450,Gannett,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1579684-000114036119020986-nc10003799x30_ex99-1,454,463,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,158,166,Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,209,236,O ' Connor Capital Partners,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,354,365,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,595,629,"O ' Connor Mall Partners , L . P .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3296,3315,Eastdil Secured LLC,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3322,3354,"Wachtell , Lipton , Rosen & Katz",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3396,3425,"Neal , Gerber & Eisenberg LLP",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3871,3882,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594879-000110465918069612-a18-40517_1ex99d1,69,73,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594879-000110465918069612-a18-40517_1ex99d1,98,110,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594879-000110465918069612-a18-40517_1ex99d1,528,544,CAVA Group Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594879-000110465918069612-a18-40517_1ex99d1,682,704,"Zoe 's Kitchen , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594879-000110465918069612-a18-40517_1ex99d1,3045,3057,$ 24 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1594879-000110465918069612-a18-40517_1ex99d1,3146,3159,$ 340 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1595262-000119312516728750-d198408dex991,898,925,"IMS Health Holdings , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1595262-000119312516728750-d198408dex991,945,983,Quintiles Transnational Holdings Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1595262-000119312516728750-d198408dex991,998,1008,IMS Health,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1595262-000119312516728750-d198408dex991,1078,1087,Quintiles,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1595262-000119312516728750-d198408dex991,1385,1395,IMS Health,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1595262-000119312516728750-d198408dex991,1408,1417,Quintiles,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1612630-000117184319005139-exh_991,72,88,The Joint Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1612630-000117184319005139-exh_991,347,363,The Joint Corp .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1618673-000119312521263304-d226850dex992,776,779,PFG,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1618673-000119312521263304-d226850dex992,789,800,Core - Mark,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,185,209,American Healthcare REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,242,280,Griffin - American Healthcare REIT III,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,285,322,Griffin - American Healthcare REIT IV,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,342,371,American Healthcare Investors,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,488,512,American Healthcare REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,660,698,Griffin - American Healthcare REIT III,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1632970-000163297021000095-exh991ahrformmergerclosing,976,1005,American Healthcare Investors,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1633931-000110465915049826-a15-15044_1ex99d1,777,790,$ 1.5 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,69,91,Tabula Rasa HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,101,111,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,302,332,"Tabula Rasa HealthCare , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,595,605,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,2461,2471,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,3051,3065,$ 27.1 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,3152,3165,Piper Jaffrey,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465917055888-a17-21370_1ex99d1,3265,3293,"Morgan , Lewis & Bockius LLP",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,73,95,Tabula Rasa HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,158,170,PersonifilRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,175,185,Pharmastar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,248,278,"Tabula Rasa HealthCare , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,422,437,"Personica , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,459,471,PersonifilRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,474,484,Pharmastar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,489,513,PersonifilRx New England,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,3532,3545,$ 9.7 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,3648,3676,"Morgan , Lewis & Bockius LLP",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1651561-000110465920111963-tm2032350d1_ex99-1,3711,3755,Anderson O ' Brien Bertz Skrenes & Golla LLP,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1711291-000171129121000055-curokatapultrelease6921,65,69,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1711291-000171129121000055-curokatapultrelease6921,91,99,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1711291-000171129121000055-curokatapultrelease6921,104,130,FinServ Acquisition Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1711291-000171129121000055-curokatapultrelease6921,219,245,CURO Group Holdings Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1711291-000171129121000055-curokatapultrelease6921,600,624,"Katapult Holding , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1711291-000171129121000055-curokatapultrelease6921,703,729,FinServ Acquisition Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1729750-000114036121040290-brhc10031318_ex99-1,74,81,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1729750-000114036121040290-brhc10031318_ex99-1,135,154,MediaCrossing Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1729750-000114036121040290-brhc10031318_ex99-1,225,240,"Kubient , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,1729750-000114036121040290-brhc10031318_ex99-1,455,474,MediaCrossing Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,215419-000021541907000111-exhibit991,388,414,"CHECKPOINT SYSTEMS , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,215419-000021541907000111-exhibit991,561,587,"Checkpoint Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,215419-000021541907000111-exhibit991,814,837,Alpha Security Products,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,23795-000119312521023648-d113606dex991,367,384,CTO Realty Growth,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,23795-000119312521023648-d113606dex991,471,485,CTO NEWCO REIT,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,30697-000003069714000002-ex991pressrelease,91,100,WENDY ' S,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,30697-000003069714000002-ex991pressrelease,306,327,The Wendy ' s Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,30697-000003069714000002-ex991pressrelease,442,470,"MUY Hamburger Partners , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,30697-000003069714000002-ex991pressrelease,1239,1261,MUY Hamburger Partners,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,63296-000006329608000039-exhibit99-1pressrls050808,93,103,SAUERESSIG,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,63296-000006329608000039-exhibit99-1pressrls050808,238,272,MATTHEWS INTERNATIONAL CORPORATION,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,63296-000006329608000039-exhibit99-1pressrls050808,536,561,Saueressig GmbH & Co . KG,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,63296-000006329608000039-exhibit99-1pressrls050808,968,978,Saueressig,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,63296-000006329608000039-exhibit99-1pressrls050808,1015,1023,Matthews,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,63296-000006329608000039-exhibit99-1pressrls050808,1205,1217,€ 90 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,65596-000135448815004925-ex99-1,374,403,"Muriel Siebert & Co . , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,65596-000135448815004925-ex99-1,524,547,firm 's majority owners,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,719135-000071913518000057-a2018bvxexhibit99120180830,108,133,Bovie Medical Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,719135-000071913518000057-a2018bvxexhibit99120180830,192,215,Symmetry Surgical Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,719135-000071913518000057-a2018bvxexhibit99120180830,443,468,Bovie Medical Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,719135-000071913518000057-a2018bvxexhibit99120180830,849,872,Symmetry Surgical Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,719135-000071913518000057-a2018bvxexhibit99120180830,918,931,Bovie Medical,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,719135-000071913518000057-a2018bvxexhibit99120180830,1137,1145,Symmetry,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,720154-000114420418037096-tv497955_ex99-1,238,242,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,720154-000114420418037096-tv497955_ex99-1,247,272,Seventh Wave Laboratories,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,720154-000114420418037096-tv497955_ex99-1,404,434,"Bio analytical Systems , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,720154-000114420418037096-tv497955_ex99-1,457,488,"Seventh Wave Laboratories , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,720154-000114420418037096-tv497955_ex99-1,2355,2380,Seventh Wave Laboratories,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,720154-000114420418037096-tv497955_ex99-1,2456,2468,$ 11 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,155,161,HANGER,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,216,228,$ 10 MILLION,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,306,320,"Hanger , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,527,539,$ 10 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,563,591,"East Coast Orthotics , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,594,609,"Nascott , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,612,642,"Keller 's Limb & Brace , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,722723-000110465913064879-a13-18941_1ex99d1,673,703,"Development & Research , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,741114-000115895711000036-exhibit991,72,107,"Integrated Security Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,741114-000115895711000036-exhibit991,126,136,B & B ARMR,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,741114-000115895711000036-exhibit991,178,213,"Integrated Security Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,741114-000115895711000036-exhibit991,309,319,B & B ARMR,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,741114-000115895711000036-exhibit991,444,472,Strait Lane Capital Partners,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,742112-000074211204000031-exhibit99,244,264,INVACARE CORPORATION,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,742112-000074211204000031-exhibit99,308,321,WP DOMUS GMBH,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,742112-000074211204000031-exhibit99,361,381,Invacare Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,742112-000074211204000031-exhibit99,471,484,WP Domus GmbH,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,742112-000074211204000031-exhibit99,546,554,Invacare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,742112-000074211204000031-exhibit99,591,596,Domus,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,767920-000115752306002146-a5091823ex99_1,67,79,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,767920-000115752306002146-a5091823ex99_1,141,159,Avago Technologies,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,767920-000115752306002146-a5091823ex99_1,224,244,"PMC - Sierra , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,767920-000115752306002146-a5091823ex99_1,434,452,Avago Technologies,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,767920-000115752306002146-a5091823ex99_1,546,558,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,801898-000080189808000042-pr2142008,26,42,JOY GLOBAL INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,801898-000080189808000042-pr2142008,249,265,JOY GLOBAL INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,801898-000080189808000042-pr2142008,309,341,"CONTINENTAL GLOBAL GROUP , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,801898-000080189808000042-pr2142008,380,396,Joy Global Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,801898-000080189808000042-pr2142008,582,614,"Continental Global Group , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,801898-000080189808000042-pr2142008,943,956,$ 340 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,817720-000119312521346669-d278258dex991,73,82,Synaptics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,817720-000119312521346669-d278258dex991,108,117,DSP Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,817720-000119312521346669-d278258dex991,188,210,Synaptics Incorporated,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,817720-000119312521346669-d278258dex991,286,295,DSP Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,58,81,"110 Media Group , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,91,112,Global Portals Online,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,113,136,"110 Media Group , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,253,274,Global Portals Online,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,359,374,110 Media Group,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,433,462,"Global Portals Online , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,824104-000114420405041224-v032238_ex99-1,721,750,"Global Portals Online , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,847831-000101540205000297-exhibit99_1,284,301,MC Shipping Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,847831-000101540205000297-exhibit99_1,430,434,KGAL,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,8504-000157570521000017-ex99_1,59,81,AgEagle Aerial Systems,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,8504-000157570521000017-ex99_1,107,116,MicaSense,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,8504-000157570521000017-ex99_1,309,337,AgEagle Aerial Systems Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,8504-000157570521000017-ex99_1,509,526,"MicaSense , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,8504-000157570521000017-ex99_1,532,538,Parrot,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,852766-000101376213001304-ex991,188,213,"YTB International , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,852766-000101376213001304-ex991,357,382,"YTB Global Travel , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,857855-000118811207001766-ex99-1,201,231,"UNITED COMMUNITY BANKS , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,857855-000118811207001766-ex99-1,257,290,"GWINNETT COMMERCIAL GROUP , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,857855-000118811207001766-ex99-1,328,358,"United Community Banks , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,857855-000118811207001766-ex99-1,456,489,"Gwinnett Commercial Group , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,858452-000085845211000018-trcr8k20110801salarex991,353,362,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,858452-000085845211000018-trcr8k20110801salarex991,394,399,Salar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,858452-000085845211000018-trcr8k20110801salarex991,648,672,TRANSCEND SERVICES INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,858452-000085845211000018-trcr8k20110801salarex991,726,737,Salar Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,858452-000085845211000018-trcr8k20110801salarex991,1269,1280,$ 4 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,860413-000086041318000133-ex991_inbclosepr,2935,2973,"Sandler O ' Neill & Partners , L . P .",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,860413-000086041318000133-ex991_inbclosepr,3008,3024,"Luse Gorman , PC",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,860413-000086041318000133-ex991_inbclosepr,3071,3094,D . A . Davidson & Co .,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,860413-000086041318000133-ex991_inbclosepr,3127,3145,Witherspoon Kelley,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,75,83,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,109,113,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,312,320,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,502,506,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,1192,1204,$ 70 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,1977,1985,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,2218,2226,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,2240,2244,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,3982,4009,"Guggenheim Securities , LLC",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,4096,4137,Wilmer Cutler Pickering Hale and Dorr LLP,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,876167-000087616720000123-chefpressrelease,4177,4213,Wilson Sonsini Goodrich & Rosati LLP,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,877890-000115752305007511-a4953431ex991,87,93,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,877890-000115752305007511-a4953431ex991,119,128,NetScaler,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,877890-000115752305007511-a4953431ex991,253,259,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,877890-000115752305007511-a4953431ex991,418,433,NetScaler Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,877890-000115752305007511-a4953431ex991,3106,3115,NetScaler,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,884382-000110465905047532-a05-16433_4ex99d1,69,77,PRIMEDIA,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,884382-000110465905047532-a05-16433_4ex99d1,162,176,PRIMEDIA Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,884382-000110465905047532-a05-16433_4ex99d1,242,271,PRIMEDIA Business Information,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,884382-000110465905047532-a05-16433_4ex99d1,275,301,"PBI Media Holdings , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,884382-000110465905047532-a05-16433_4ex99d1,527,540,$ 1.1 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,886346-000088634605000129-kaiform8k102705exh992,265,271,Kadant,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,886346-000088634605000129-kaiform8k102705exh992,364,376,Kadant Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,886346-000088634605000129-kaiform8k102705exh992,411,432,Kadant Composites LLC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,886346-000088634605000129-kaiform8k102705exh992,3143,3156,$ 270 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,890564-000089056415000038-ex991creativecirclepressre,129,142,On Assignment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,890564-000089056415000038-ex991creativecirclepressre,165,194,Creative Circle On Assignment,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,890564-000089056415000038-ex991creativecirclepressre,369,390,"On Assignment , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,890564-000089056415000038-ex991creativecirclepressre,1387,1400,On Assignment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,890564-000089056415000038-ex991creativecirclepressre,2571,2610,"Wells Fargo Bank , National Association",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,895051-000114420418004070-tv484208_ex99-1,122,142,CASI PHARMACEUTICALS,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,895051-000114420418004070-tv484208_ex99-1,152,156,ANDA,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,895051-000114420418004070-tv484208_ex99-1,172,184,SANDOZ INC .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,895051-000114420418004070-tv484208_ex99-1,237,265,"CASI Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,904978-000090497812000086-ex991,2779,2787,Barclays,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,904978-000090497812000086-ex991,2842,2885,"Skadden , Arps , Slate , Meagher & Flom LLP",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,904978-000090497812000086-ex991,2888,2933,Williams Mullen and Arnall Golden Gregory LLP,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,904978-000090497812000086-ex991,2964,2993,"MTS Health Partners , L . P .",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,904978-000090497812000086-ex991,3045,3068,O ' Melveny & Myers LLP,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,908937-000093041319000260-c92896_ex99-1,75,83,SIRIUSXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,908937-000093041319000260-c92896_ex99-1,109,116,PANDORA,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,908937-000093041319000260-c92896_ex99-1,277,301,Sirius XM Holdings Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,908937-000093041319000260-c92896_ex99-1,377,398,"Pandora Media , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,908937-000093041319000260-c92896_ex99-1,431,439,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,914156-000117184321008678-exh_991,71,87,UFP Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,914156-000117184321008678-exh_991,97,108,DAS Medical,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,914156-000117184321008678-exh_991,169,193,"UFP Technologies , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,914156-000117184321008678-exh_991,388,407,"DAS Medical , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,914156-000117184321008678-exh_991,2870,2889,"DAS Medical , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,921738-000110465905047129-a05-17093_1ex99d3,384,412,"Penn National Gaming , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,921738-000110465905047129-a05-17093_1ex99d3,488,509,Argosy Gaming Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,921738-000110465905047129-a05-17093_1ex99d3,1070,1083,Penn National,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,921738-000110465905047129-a05-17093_1ex99d3,1697,1708,$ 2 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,921738-000110465905047129-a05-17093_1ex99d3,4729,4744,Columbia Sussex,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,921738-000110465905047129-a05-17093_1ex99d3,4837,4858,Argosy Gaming Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,83,97,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,130,141,"GTN , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,287,301,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,376,398,"DG FastChannel , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,623,634,"GTN , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,1056,1070,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,1080,1083,GTN,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,934448-000110465907067697-a07-22785_2ex99d1,1281,1294,$ 6.0 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,41,65,BRAZIL INTERACTIVE MEDIA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,91,119,AMERICAN CANNABIS CONSULTING,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,135,159,Brazil Interactive Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,185,213,American Cannabis Consulting,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,307,339,"Brazil Interactive Media , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,459,477,Cannamerica Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,680,708,American Cannabis Consulting,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,1714,1733,Cannabis Consulting,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,945617-000072174814000484-bimi0515148kex99_1,5254,5273,Cannabis Consulting,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,947559-000115752319002171-a52121478ex99_1,68,96,"The First Bancshares , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,947559-000115752319002171-a52121478ex99_1,122,151,"First Florida Bancorp , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,947559-000115752319002171-a52121478ex99_1,218,246,"The First Bancshares , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,947559-000115752319002171-a52121478ex99_1,455,484,"First Florida Bancorp , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,948844-000095013605001216-file004,42,50,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,948844-000095013605001216-file004,69,92,Heavy Duty OEM Business,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,948844-000095013605001216-file004,96,116,Modine Manufacturing,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,948844-000095013605001216-file004,183,199,"Transpro , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,948844-000095013605001216-file004,453,465,$ 50 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,96879-000095012404004674-v02131exv99w1,64,73,TEKTRONIX,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,96879-000095012404004674-v02131exv99w1,99,116,INET TECHNOLOGIES,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,96879-000095012404004674-v02131exv99w1,159,176,"Tektronix , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,96879-000095012404004674-v02131exv99w1,336,361,"Inet Technologies , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s4-gold-mp,96879-000095012404004674-v02131exv99w1,581,590,Tektronix,BUYING_COMPANY,,llm_B

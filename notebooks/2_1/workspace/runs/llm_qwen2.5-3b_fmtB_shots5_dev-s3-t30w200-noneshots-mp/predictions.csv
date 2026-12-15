@@ -1,0 +1,1330 @@
+run_id,document_id,start,end,text,label,confidence,source_stage
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1001604-000100160405000225-alterrasalepressrelease,324,348,Emeritus Assisted Living,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1001604-000100160405000225-alterrasalepressrelease,542,560,Alterra Healthcare,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1001604-000100160405000225-alterrasalepressrelease,726,755,Fortress Investment Group LLC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1001604-000100160405000225-alterrasalepressrelease,907,914,Alterra,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1001604-000100160405000225-alterrasalepressrelease,1010,1017,Alterra,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1001604-000100160405000225-alterrasalepressrelease,1876,1906,"approximately 18,400 residents",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,150,172,FiberTower Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,290,317,First Avenue Networks Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,390,412,FiberTower Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,419,441,FiberTower Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,532,554,FiberTower Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,1744,1756,First Avenue,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,1971,1993,FiberTower Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,2230,2268,Crown Castle International Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,2305,2317,M2Z Networks,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,2508,2530,FiberTower Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,2837,2847,FiberTower,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,2918,2928,FiberTower,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,4720,4737,wireless carriers,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,4916,4933,wireless carriers,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,5680,5692,First Avenue,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1010286-000110465906059209-a06-18675_2ex99d4,5728,5738,FiberTower,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,55,77,Information Architects,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,87,104,Anywhere Internet,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,192,221,Information Architects ( IA ),BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,355,380,"Anywhere Internet , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,2371,2373,IA,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,2378,2395,Anywhere Internet,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,2514,2516,IA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,2575,2577,IA,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,2675,2677,IA,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1018336-000101833606000031-ex991,2682,2699,Anywhere Internet,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,395,418,Macoven Pharmaceuticals,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,572,608,"Pernix Therapeutics Holdings , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,793,830,"Macoven Pharmaceuticals , L . L . C .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1161,1168,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1188,1195,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1289,1295,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1316,1323,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1411,1417,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1447,1454,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1473,1479,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1599,1606,Macoven,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1609,1615,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1671,1677,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1740,1747,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1798,1805,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,1873,1879,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2069,2076,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2244,2250,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2271,2277,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2351,2357,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2402,2409,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2483,2489,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2538,2544,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2547,2554,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2675,2681,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,2717,2724,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,4542,4549,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,4610,4616,Pernix,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,5350,5357,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,5414,5421,Macoven,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,5834,5840,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,6507,6513,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1024126-000135448810002902-ptx_ex991,6862,6868,Pernix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,75,108,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,209,242,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,1399,1402,CCP,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,2688,2721,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,3519,3552,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,4235,4268,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,4572,4605,"Colombia Energy Resources , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1045390-000114420412007273-v301774_ex99-1,4606,4639,"Colombia Energy Resources , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,86,100,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,105,115,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,206,216,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,318,332,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,411,421,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,882,892,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,1037,1047,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,1340,1365,approximately $ 1 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,1675,1689,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,1807,1817,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,1920,1930,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2113,2127,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2164,2174,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2460,2470,SmartEquip,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2533,2547,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2572,2586,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,2962,2988,Ritchie Bros . Auctioneers,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3388,3394,Mascus,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3455,3484,Ritchie Bros . Private Treaty,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3573,3587,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3608,3626,Rouse Services LLC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3763,3777,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3918,3932,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,3981,3995,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,4540,4554,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,4559,4569,SmartEquip,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,4676,4690,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,5635,5649,Ritchie Bros .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,5654,5664,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,5726,5736,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,5770,5782,Ritchie Bros,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,5870,5880,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,5968,5978,SmartEquip,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1046102-000110465921133065-tm2131613d1_ex99-1,6573,6585,Ritchie Bros,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,312,320,datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,325,333,Datalink,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,360,374,"Incentra , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,535,543,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,686,700,"Incentra , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,906,914,Incentra,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,1004,1032,$ 90 million - $ 100 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,1158,1166,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,1252,1265,$ 275 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,1603,1611,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,2847,2855,Incentra,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,2970,2978,Incentra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3035,3043,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3164,3172,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3391,3399,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3640,3648,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3767,3775,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3831,3840,In centra,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,3885,3893,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,4079,4087,Incentra,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,4114,4122,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,4514,4522,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,4610,4618,Incentra,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,4769,4777,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,4898,4906,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,5092,5100,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,5205,5218,Cross Telecom,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,5540,5548,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,5673,5681,Datalink,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1056923-000110465909071028-a09-36840_1ex99d1,7379,7387,revenues,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,67,91,JUPITERMEDIA CORPORATION,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,132,156,Jupitermedia Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,324,348,Jupitermedia Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,421,444,PictureArts Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,775,798,PictureArts Corporation,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,1007,1018,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,1208,1219,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,1376,1387,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,1575,1586,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,1808,1819,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,1965,1976,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,2053,2064,PictureArts,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,3227,3237,JupiterWeb,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,3436,3451,JupiterResearch,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,3616,3629,JupiterEvents,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,4407,4419,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,4455,4467,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,4529,4541,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,4642,4654,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,4710,4722,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,4847,4859,Jupitermedia,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,5268,5280,jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,5297,5309,Jupitermedia,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1083712-000119312505145484-dex991,5297,5321,Jupitermedia Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,122,150,"TELZUIT TECHNOLOGIES , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,306,334,"Telzuit Technologies , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,401,422,Taylor Madison Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,557,578,Taylor Madison Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,1382,1396,Taylor Madison,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,1789,1803,Taylor Madison,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,1808,1815,Telzuit,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,1929,1943,Taylor Madison,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,2316,2330,Taylor Madison,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,2375,2395,Telzuit Technologies,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,2427,2441,Taylor Madison,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,2465,2493,"TELZUIT TECHNOLOGIES , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,3841,3855,Taylor Madison,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,3860,3867,Telzuit,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,4692,4706,Taylor Madison,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1093837-000121478205000084-doc13,4711,4718,Telzuit,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1095861-000119312504175431-dex991,166,191,"VISION BANCSHARES , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1095861-000119312504175431-dex991,316,341,"Vision Bancshares , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1095861-000119312504175431-dex991,1715,1726,Vision Bank,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1095861-000119312504175431-dex991,2006,2017,Vision Bank,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1096654-000117184304000275-newsrelease,220,236,Ohio Legacy Corp,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1096654-000117184304000275-newsrelease,1047,1063,Ohio Legacy Corp,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1096654-000117184304000275-newsrelease,1141,1167,"Ohio Legacy Bank , N . A .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,404,422,Zhone Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,788,819,"DASAN Network Solutions , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1145,1167,"DASAN Networks , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1201,1224,DASAN Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1251,1280,"DASAN Zhone Solutions , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1421,1444,DASAN Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1654,1675,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1880,1903,DASAN Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,1986,2007,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,3023,3044,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,3191,3212,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,3360,3381,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,3650,3671,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,4069,4090,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,4569,4583,DASAN Networks,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,4685,4699,DASAN Networks,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,4986,5000,DASAN Networks,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5231,5239,Softbank,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5242,5246,KDDI,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5255,5259,BSNL,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5271,5279,Chunghwa,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5284,5289,Taifo,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5345,5359,DASAN Networks,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5398,5412,DASAN Networks,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,5726,5755,"DASAN Zhone Solutions , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,6412,6433,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,6626,6647,DASAN Zhone Solutions,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,6717,6746,"DASAN Zhone Solutions , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,7379,7402,Dasan Network Solutions,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,8452,8463,DASAN Zhone,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,8570,8581,DASAN Zhone,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,8656,8667,DASAN Zhone,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1101680-000110168016000103-exhibit991dasanzhonemerger,8900,8911,DASAN Zhone,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,294,314,Materion Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,466,490,H . C . Starck Solutions,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,1103,1129,HCS - Electronic Materials,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,1770,1796,HCS - Electronic Materials,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,1833,1860,approximately $ 145 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,1884,1910,approximately $ 29 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,1977,1996,Value - Added Sales,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,2020,2046,approximately $ 29 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,2244,2252,Materion,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,2262,2288,HCS - Electronic Materials,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,2351,2364,$ 380 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,3658,3684,HCS - Electronic Materials,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1104657-000110465721000102-exhibit991hcs,5719,5739,Materion Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,73,80,Questar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,245,248,STR,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,283,325,Questar Exploration and Production Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,328,341,Questar E & P,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,512,525,$ 659 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,737,744,Questar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,1158,1171,Questar E & P,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,2310,2317,Questar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,2550,2557,Questar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1108827-000110882708000011-qmr8k030408prex991,4233,4240,questar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,79,100,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,481,502,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,2359,2368,ProFibrix,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,2415,2432,ProFibrix B . V .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,2473,2494,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,2633,2654,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,4528,4549,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,4704,4725,The Medicines Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,4738,4761,peak Fibrocaps revenues,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,4778,4791,$ 300 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,5135,5156,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,5275,5284,ProFibrix,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,6714,6735,The Medicines Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,7850,7857,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,8243,8250,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,8353,8360,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,8630,8637,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1113481-000110465913061081-a13-18148_1ex99d1,8802,8809,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,77,105,HAIGHTS CROSS COMMUNICATIONS,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,298,326,HAIGHTS CROSS COMMUNICATIONS,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,412,448,"Haights Cross Communications , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,582,608,"Options Publishing , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,1086,1114,HAIGHTS CROSS COMMUNICATIONS,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,1166,1194,Haights Cross Communications,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1124289-000095012304014440-y69320exv99w1,1691,1709,Options Publishing,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1145254-000114420406031639-ex99-5,301,318,"Ariel Way , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1145254-000114420406031639-ex99-5,827,834,Netfran,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1145254-000114420406031639-ex99-5,1172,1198,NETFRAN DEVELOPMENT CORP .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1161976-000162253616000113-exhibit99104042016,205,217,Talen Energy,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1161976-000162253616000113-exhibit99104042016,310,322,Talen Energy,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1161976-000162253616000113-exhibit99104042016,468,512,Brookfield Renewable Energy Partners L . P .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1161976-000162253616000113-exhibit99104042016,1061,1073,Talen Energy,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,2553,2556,EMG,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,2601,2609,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,2704,2712,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,2859,2867,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,2956,2964,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,3218,3226,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,4152,4165,$ 3.3 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,4839,4847,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,5339,5347,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166036-000110465911071739-a11-32464_1ex99d1,5734,5742,MarkWest,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,87,101,J . L . HALSEY,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,181,207,J . L . Halsey Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,567,588,ClickTracks Analytics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,935,941,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,1337,1343,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,1513,1519,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,1714,1720,Halsey,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,1787,1793,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,1809,1812,LDN,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,1916,1922,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,3381,3387,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,4756,4762,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,4899,4905,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1166220-000110465906056496-a06-18409_1ex99d2,4963,4969,Halsey,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,385,405,ELECTRO ENERGY INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,555,575,Electro Energy Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,781,804,Energizer Power Systems,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,1963,1977,Electro Energy,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,2888,2895,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,2956,2970,Electro Energy,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,3150,3164,Electro Energy,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,3231,3238,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,3304,3318,Electro Energy,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,3523,3537,Electro Energy,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,3653,3660,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,3756,3763,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,4605,4612,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,5175,5195,Electro Energy Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,5587,5591,EEEI,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,7273,7293,Electro Energy Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,7483,7497,Electro Energy,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,7750,7764,Electro Energy,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1175636-000102660806000057-eei_8k040606ex991,7816,7830,Electro Energy,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,401,438,"Portfolio Recovery Associates , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,621,635,"Alatax , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,888,917,Portfolio Recovery Associates,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1243,1249,Alatax,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1289,1318,Portfolio Recovery Associates,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1665,1671,Alatax,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1693,1722,Portfolio Recovery Associates,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1783,1789,Alatax,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1888,1917,Portfolio Recovery Associates,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,1920,1926,Alatax,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,2279,2285,Alatax,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,2378,2411,Revenue Discovery Systems ( RDS ),ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,2448,2477,Portfolio Recovery Associates,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,3937,3961,Kaulkin Ginsberg Company,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1185348-000129993305003891-exhibit2,5413,5442,Portfolio Recovery Associates,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,173,195,InfoSonics Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,2543,2554,the Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,2726,2737,the Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,3196,3218,InfoSonics Corporation,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,4848,4858,InfoSonics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,5248,5258,InfoSonics,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,5336,5346,InfoSonics,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1274032-000156459018005287-ifon-ex991_70,5517,5527,InfoSonics,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,77,96,Novint Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,101,121,ForceTek Enterprises,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,274,301,"Novint Technologies , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,378,404,"ForceTek Enterprises , LLC",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,1842,1848,Novint,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,1980,1988,ForceTek,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,2195,2201,Novint,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,2815,2822,Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1282980-000114420411021212-v218101_ex99-1,3077,3084,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1287808-000110465918041875-a18-15839_1ex99d1,91,109,Hill International,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1287808-000110465918041875-a18-15839_1ex99d1,433,448,$ 125.4 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1287808-000110465918041875-a18-15839_1ex99d1,4189,4215,"Hill International , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1287808-000110465918041875-a18-15839_1ex99d1,4274,4300,"Hill International , Inc .",LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1287808-000110465918041875-a18-15839_1ex99d1,4427,4453,"Hill International , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,81,107,"Cord Blood America , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,133,164,"Biocordcell Argentina , S . A .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,212,238,"Cord Blood America , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,414,445,"Biocordcell Argentina , S . A .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,1078,1086,revenues,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,1197,1200,Bio,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,1497,1501,CBAI,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,1724,1728,CBAI,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,2231,2257,"Cord Blood America , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,2283,2308,"CorCell Companies , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,2328,2354,"Cord Blood America , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,2742,2768,"Cord Blood America , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,2773,2796,"CorCell Companies , Inc",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1289496-000135448814004949-cbai_ex992,2773,2798,"CorCell Companies , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,71,91,Cascade Energy Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,355,377,"Cascade Energy , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,3757,3766,"$ 450,000",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,3790,3797,Cascade,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,3954,3961,Cascade,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,4222,4229,Cascade,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,4528,4535,Cascade,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1290504-000108503705001492-f8k082605ex991,5450,5470,Cascade Energy Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,213,247,"Navidec Financial Services , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,459,497,Huerfano - Cucharas Irrigation Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,770,794,Two Rivers Water Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,2151,2158,Navidec,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,3148,3182,"Navidec Financial Services , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,3696,3709,HCIC Holdings,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,3956,3990,"Navidec Financial Services , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1302946-000130294609000040-nvdk8k_pressrelease,4550,4584,"Navidec Financial Services , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1308711-000118811206000614-tex99_3,245,273,"HARVARD PROPERTY TRUST , LLC",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1308711-000118811206000614-tex99_3,593,628,Metropolitan Life Insurance Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1308711-000118811206000614-tex99_3,1359,1387,"HARVARD PROPERTY TRUST , LLC",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1308711-000118811206000614-tex99_3,1526,1561,BEHRINGER HARVARD OPERATING OP I LP,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,182,222,"Cornerstone Core Properties REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,1977,1990,Grubb & Ellis,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,2517,2525,CCP REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,2722,2730,CCP REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,3199,3237,"Cornerstone Core Properties REIT , Inc",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,4120,4155,"Pacific Cornerstone Capital , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1310383-000110465907073722-a07-26215_1ex99d1,4254,4289,"Pacific Cornerstone Capital , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1313918-000129993312000320-exhibit2,53,64,CIFC CORP .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1313918-000129993312000320-exhibit2,140,151,CIFC Corp .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1313918-000129993312000320-exhibit2,260,292,DFR Middle Market Holdings Ltd .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,301,336,"Global Telecom & Technology , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,782,785,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,1084,1087,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,1214,1225,WBS Connect,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,1876,1879,WBS,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,1948,1951,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,2087,2090,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,2328,2331,WBS,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,2411,2417,EBITDA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,2490,2493,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,2659,2662,GTT,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,2857,2860,GTT,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,3035,3038,GTT,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,3184,3187,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,3389,3392,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,3677,3680,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,4339,4342,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,4560,4563,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,4613,4639,Jaymie Scotto & Associates,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1315255-000093244009000723-exh99-1_1392167,4685,4688,GTT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,173,203,Southern Assisted Living Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,248,277,Brookdale Senior Living Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,350,380,Southern Assisted Living Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,995,1004,Brookdale,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,1056,1069,$ 727 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,1350,1373,Brookdale Senior Living,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,1374,1403,Brookdale Senior Living Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,2698,2707,Brookdale,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1332349-000134100406001062-was683317,3019,3028,Brookdale,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1338749-000133874914000056-pchpressrelease,83,103,Potlatch Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1338749-000133874914000056-pchpressrelease,438,458,Potlatch Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1338749-000133874914000056-pchpressrelease,1734,1742,Potlatch,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1338749-000133874914000056-pchpressrelease,1897,1905,Potlatch,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,347,359,Splunk Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,903,911,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1103,1109,Splunk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1352,1360,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1472,1478,Splunk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1509,1517,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1525,1531,Splunk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1657,1665,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1763,1771,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,1921,1927,Splunk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,2090,2096,Splunk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,2158,2166,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,2293,2301,SignalFx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,2514,2522,SignalFx,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1353283-000141057819001502-tv530497_ex99-1,3055,3061,Splunk,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,127,139,US WorldMeds,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,308,340,"Supernus Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,571,583,US WorldMeds,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,1000,1008,Supernus,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,2545,2578,Britannia Pharmaceuticals Limited,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,2610,2626,Zambon S . p . A,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1356576-000135657620000037-ex99106-09x2020,5799,5831,"Supernus Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,215,235,"Orient Paper , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,472,492,"Orient Paper , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,607,640,"Orient Paper Milling Co . , Ltd .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,930,965,"Hebei Shuangxing Paper Co . , Ltd .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,1079,1093,RMB 93 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,1096,1124,approximately $ 13.6 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,1290,1302,Orient Paper,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,1779,1791,Orient Paper,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,4093,4100,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1358190-000114544309003270-d25842_ex99-1,4307,4314,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,276,308,"Parallax Health Sciences , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,490,520,"Global Career Networks , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,1083,1086,GCN,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,2037,2067,"Global Career Networks , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,2609,2638,"Global Career Network , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,3044,3068,Parallax Health Sciences,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,3069,3093,Parallax Health Sciences,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1388410-000138841019000111-ex99120190919pressreleasegcn,5636,5668,"Parallax Health Sciences , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,72,93,"Resource REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,232,253,"Resource REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,291,339,"Resource Real Estate Opportunity REIT II , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,397,442,"Resource Real Estate Opportunity REIT , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,447,462,Resource REIT I,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,476,511,"Resource Apartment REIT III , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,1031,1042,$ 3 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,1259,1272,Resource REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1466225-000119312521022842-d66946dex991,1535,1546,$ 3 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,236,265,"Better Choice Company , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,822,826,Halo,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,969,977,PetSmart,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,982,987,Petco,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,1076,1089,Better Choice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,1885,1898,Better Choice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,2353,2366,Better Choice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,2488,2501,Better Choice,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,2654,2667,Better Choice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,2654,2675,Better Choice Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,4866,4895,"Better Choice Company , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,4896,4923,"Better Choice Company , Inc",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,5246,5250,BTTR,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,5954,5967,Better Choice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1471727-000114036119023257-ex99_1,6918,6947,"Better Choice Company , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1474464-000114420417052062-tv476837_ex99-1,272,293,"New York REIT , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,103,142,"Preferred Apartment Communities , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,262,301,"Preferred Apartment Communities , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,3240,3279,"Preferred Apartment Communities , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,4704,4711,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,4940,4947,Company,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,5011,5018,Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,5475,5482,Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,6327,6366,"Preferred Apartment Communities , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1481832-000148183215000085-press_releasex-xlenoxxport,6367,6406,"Preferred Apartment Communities , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,77,93,BRT REALTY TRUST,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,233,236,BRT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,355,358,BRT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,821,824,BRT,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,1874,1877,BRT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,2548,2551,BRT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,14846-000001484616000027-exhibit9918knewark,2725,2728,BRT,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,170,182,"IZEA , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,372,392,"TapInfluence , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,395,407,TapInfluence,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,501,513,"IZEA , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,1723,1735,"IZEA , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,1841,1845,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,2241,2245,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,2250,2262,TapInfluence,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,2430,2434,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,2563,2576,$ 7.6 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,2645,2649,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,3246,3250,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,3487,3491,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,4455,4459,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,4669,4673,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,4725,4729,IZEA,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,4734,4746,TapInfluence,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,4908,4912,IZEA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1495231-000149523118000071-exhibit991pressrelease2018,5307,5319,"IZEA , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1518222-000151822216000088-rate-20160622xex99_1,194,210,"Bankrate , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1518222-000151822216000088-rate-20160622xex99_1,323,342,"NextAdvisor , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1518222-000151822216000088-rate-20160622xex99_1,586,602,"Bankrate , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,44,54,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,214,224,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,263,273,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,686,696,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,825,840,Gas Station LLC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,845,856,Gas Station,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,863,873,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,1021,1027,PropCo,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,1099,1110,Gas Station,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,1183,1194,Gas Station,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,1414,1425,Gas Station,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,1455,1466,Gas Station,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,1786,1792,PropCo,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,2049,2058,"$ 301,000",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,2261,2270,"$ 301,000",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,2323,2333,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,2457,2468,Gas Station,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,3563,3573,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,3649,3683,Controlled Environment Agriculture,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,4032,4042,Power REIT,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,4673,4701,"approximately 50,000,000 kWh",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,5182,5192,Power REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,7359,7365,pwreit,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1532619-000149315221005852-ex99-1,7469,7475,pwreit,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,140,162,"SUNCOKE ENERGY , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,188,221,"SUNCOKE ENERGY PARTNERS , L . P .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,257,279,"SunCoke Energy , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,315,348,"SunCoke Energy Partners , L . P .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,399,406,SunCoke,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,1085,1107,"SunCoke Energy , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,4448,4451,SXC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,4757,4760,SXC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,4810,4813,SXC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1555538-000119312519185419-d65218dex991,4954,4957,SXC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,75,84,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,264,273,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,298,318,"Gannett Co . , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,754,774,"Gannett Co . , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,813,822,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,924,927,GCI,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,1355,1364,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,1569,1578,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,1921,1928,Gannett,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,2376,2385,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,2552,2561,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,2936,2943,Gannett,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,3264,3274,ReachLocal,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,3277,3287,WordStream,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,3292,3299,SweetIQ,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,3356,3363,Gannett,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,3376,3383,gannett,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,4149,4158,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,4163,4170,Gannett,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,5603,5612,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,5617,5624,Gannett,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,5870,5879,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,6005,6014,New Media,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1579684-000114036119020986-nc10003799x30_ex99-1,6019,6026,Gannett,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,155,166,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,354,365,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,786,797,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,902,913,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,942,953,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,1381,1392,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,1505,1516,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,1789,1816,O ' Connor Capital Partners,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3265,3276,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3382,3393,WP Glimcher,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3470,3481,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3482,3501,"WP Glimcher , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3733,3744,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,3871,3882,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,4217,4228,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,4538,4549,WP Glimcher,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,7088,7091,WPG,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594686-000159468615000015-exhibit991oconnorjvcomplet,9042,9053,WP Glimcher,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,69,73,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,98,110,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,528,544,CAVA Group Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,549,553,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,709,720,NYSE : ZOES,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,726,738,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,841,853,Zoës Kitchen,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,876,883,$ 12.75,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,947,960,$ 300 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1040,1052,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1190,1194,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1229,1241,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1387,1391,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1449,1453,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1671,1675,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1685,1697,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1716,1720,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,1860,1864,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,2328,2332,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,2563,2567,CAVA,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,2631,2643,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,2650,2662,Zoës Kitchen,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,2859,2871,Zoës Kitchen,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,2899,2911,Zoës Kitchen,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,3031,3057,approximately $ 24 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,3132,3159,approximately $ 340 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,3569,3573,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,3574,3578,CAVA,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,4047,4051,CAVA,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,4104,4108,CAVA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,4282,4300,Whole Foods Market,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,4506,4510,CAVA,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,4535,4547,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,4566,4578,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,5001,5013,Zoës Kitchen,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,5326,5330,CAVA,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1594879-000110465918069612-a18-40517_1ex99d1,5367,5371,cava,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1595262-000119312516728750-d198408dex991,2362,2374,QuintilesIMS,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1595262-000119312516728750-d198408dex991,2490,2502,QuintilesIMS,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1595262-000119312516728750-d198408dex991,2734,2746,QuintilesIMS,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1595262-000119312516728750-d198408dex991,2912,2924,QuintilesIMS,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1595262-000119312516728750-d198408dex991,3057,3064,biotech,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1595262-000119312516728750-d198408dex991,3426,3438,QuintilesIMS,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,72,88,The Joint Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,347,363,The Joint Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,1114,1130,The Joint Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,2038,2047,The Joint,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,2236,2252,The Joint Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,2627,2643,The Joint Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1612630-000117184319005139-exh_991,2803,2819,The Joint Corp .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,322,352,Performance Food Group Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,417,447,Performance Food Group Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,706,741,"Core - Mark Holding Company , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,864,876,Ripple Foods,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,1087,1099,Foster Farms,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,1240,1261,"ConAgra Foods , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,1479,1492,PepsiCo Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,1544,1565,"General Mills , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,1570,1583,PepsiCo Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1618673-000119312521263304-d226850dex992,2177,2198,Callaway Golf Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,342,371,American Healthcare Investors,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,488,520,"American Healthcare REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,976,1005,American Healthcare Investors,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,1108,1111,AHI,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,1213,1237,American Healthcare REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,1743,1767,American Healthcare REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,2153,2177,American Healthcare REIT,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,2640,2672,"American Healthcare REIT , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,4710,4717,GAHR IV,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,4817,4825,GAHR III,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,4833,4840,GAHR IV,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,5021,5029,GAHR III,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,5034,5041,GAHR IV,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,5125,5133,GAHR III,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1632970-000163297021000095-exh991ahrformmergerclosing,5138,5145,GAHR IV,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,2208,2216,TopBuild,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,2313,2320,TruTeam,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,2387,2395,TopBuild,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,2567,2575,TopBuild,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,2744,2752,TopBuild,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,2906,2914,TopBuild,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,4425,4442,Masco Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1633931-000110465915049826-a15-15044_1ex99d1,5327,5340,TopBuild Corp,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,69,91,Tabula Rasa HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,101,111,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,302,332,"Tabula Rasa HealthCare , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,595,605,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,949,953,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,1248,1258,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,1320,1331,Tabula Rasa,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,1484,1495,Tabula Rasa,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,2461,2471,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,2491,2495,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,2746,2750,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,2958,2962,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3019,3029,SinfoníaRx,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3051,3065,$ 27.1 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3114,3126,$ 31 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3223,3227,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3321,3325,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3355,3359,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,3413,3423,SinfoníaRx,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,4655,4659,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,5114,5124,SinfoníaRx,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,5385,5395,SinfoníaRx,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,6222,6226,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465917055888-a17-21370_1ex99d1,7873,7877,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,73,95,Tabula Rasa HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,422,437,"Personica , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,1767,1771,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,2106,2115,Personica,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,2736,2740,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,4848,4857,Personica,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,4863,4867,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,4975,4979,TRHC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,6195,6199,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,6594,6598,trhc,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,6654,6658,trhc,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,6686,6690,TRHC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1651561-000110465920111963-tm2032350d1_ex99-1,6735,6739,trhc,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,65,69,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,104,130,FinServ Acquisition Corp .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,219,245,CURO Group Holdings Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,255,259,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,266,270,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,600,624,"Katapult Holding , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,703,729,FinServ Acquisition Corp .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,741,745,FSRV,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,873,877,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,894,902,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,905,909,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,931,946,$ 146.9 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1092,1096,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1272,1280,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1363,1371,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1401,1409,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1636,1644,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1741,1749,Katapult,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,1761,1765,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,2149,2157,Katapult,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,4287,4291,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,4292,4318,CURO Group Holdings Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,4328,4332,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,4834,4838,CURO,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,5035,5039,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,5250,5254,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,5473,5477,curo,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,5512,5516,Curo,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1711291-000171129121000055-curokatapultrelease6921,5535,5539,CURO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,225,240,"Kubient , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,1656,1663,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,1905,1912,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,2002,2015,MediaCrossing,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,2193,2200,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,2479,2486,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,2654,2661,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,2924,2937,MediaCrossing,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,2953,2960,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,3085,3092,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,3397,3404,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,3521,3528,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,3659,3666,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,3848,3855,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,3971,3984,MediaCrossing,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4004,4011,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4132,4145,MediaCrossing,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4444,4451,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4674,4681,Kubient,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4702,4715,MediaCrossing,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4765,4769,ICON,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4932,4939,Yahoo !,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4942,4947,Bitly,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4954,4969,Booker Software,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,4999,5012,MediaCrossing,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,5154,5161,Kubient,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,1729750-000114036121040290-brhc10031318_ex99-1,5302,5309,Kubient,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,215419-000021541907000111-exhibit991,4812,4816,NYSE,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,215419-000021541907000111-exhibit991,4819,4823,NYSE,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,215419-000021541907000111-exhibit991,4826,4829,CKP,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,215419-000021541907000111-exhibit991,4834,4844,Checkpoint,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,215419-000021541907000111-exhibit991,5769,5777,Alpha S3,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,215419-000021541907000111-exhibit991,5842,5850,Alpha S3,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,367,392,"CTO Realty Growth , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,453,456,CTO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,471,493,"CTO NEWCO REIT , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,525,528,CTO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,1352,1355,CTO,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,2924,2931,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,2970,2977,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,3138,3145,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,3199,3206,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,3697,3704,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,4068,4075,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,4218,4225,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,4474,4481,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,4568,4575,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,4664,4671,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,23795-000119312521023648-d113606dex991,4958,4965,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,306,327,The Wendy ' s Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,442,470,"MUY Hamburger Partners , LLC",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,1130,1143,$ 235 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,1156,1169,$ 138 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,1239,1261,MUY Hamburger Partners,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,2974,2995,The Wendy ' s Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,3852,3859,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,4037,4044,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,4275,4282,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,4671,4678,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,6304,6312,Arby ' s,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,6366,6374,Arby ' s,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,6510,6517,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,6810,6817,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,7024,7031,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,7235,7246,the Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,7239,7246,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,7426,7433,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,8142,8153,the Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,30697-000003069714000002-ex991pressrelease,8372,8383,the Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,54381-000005438119000050-ex991pressrelease,89,106,Kaman Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,54381-000005438119000050-ex991pressrelease,208,225,LITTLEJOHN & CO .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,54381-000005438119000050-ex991pressrelease,274,286,Kaman Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,54381-000005438119000050-ex991pressrelease,395,412,Littlejohn & Co .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,54381-000005438119000050-ex991pressrelease,445,458,$ 700 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,238,272,MATTHEWS INTERNATIONAL CORPORATION,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,340,365,SAUERESSIG GMBH & CO . KG,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,400,434,Matthews International Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,536,561,Saueressig GmbH & Co . KG,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,1205,1217,€ 90 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,1220,1241,U . S . $ 130 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,3059,3066,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,63296-000006329608000039-exhibit99-1pressrls050808,3245,3252,Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,62,86,SIEBERT FINANCIAL CORP .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,135,159,SIEBERT FINANCIAL CORP .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,298,322,Siebert Financial Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,374,403,"Muriel Siebert & Co . , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,898,922,Siebert Financial Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,1078,1102,Siebert Financial Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,1419,1443,Siebert Financial Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,1444,1468,Siebert Financial Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,1545,1574,"Muriel Siebert & Co . , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,2050,2058,revenues,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,2927,2934,Siebert,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,65596-000135448815004925-ex99-1,4143,4150,Siebert,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,108,133,Bovie Medical Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,192,215,Symmetry Surgical Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,443,468,Bovie Medical Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,849,872,Symmetry Surgical Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,895,907,$ 97 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,2284,2309,Bovie Medical Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,2926,2951,Bovie Medical Corporation,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,3659,3684,Bovie Medical Corporation,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,3727,3750,Symmetry Surgical Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,4918,4925,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,5620,5627,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,5693,5700,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,5770,5777,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,719135-000071913518000057-a2018bvxexhibit99120180830,6305,6330,Bovie Medical Corporation,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,238,242,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,659,663,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,1277,1281,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,1334,1359,Seventh Wave Laboratories,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,2065,2069,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,2442,2468,approximately $ 11 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,2482,2486,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,2491,2516,Seventh Wave Laboratories,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,2756,2760,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,2943,2947,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,3345,3370,Seventh Wave Laboratories,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,3578,3582,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4038,4063,Seventh Wave Laboratories,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4100,4104,BASI,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4109,4134,approximately $ 7 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4296,4300,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4525,4550,Seventh Wave Laboratories,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4578,4582,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4738,4742,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,4781,4785,BASi,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,5184,5215,"Seventh Wave Laboratories , LLC",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,720154-000114420418037096-tv497955_ex99-1,5218,5243,Seventh Wave Laboratories,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,722723-000110465913064879-a13-18941_1ex99d1,2646,2653,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,722723-000110465913064879-a13-18941_1ex99d1,2880,2887,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,722723-000110465913064879-a13-18941_1ex99d1,3037,3044,Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,741114-000115895711000036-exhibit991,72,107,"Integrated Security Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,741114-000115895711000036-exhibit991,178,213,"Integrated Security Systems , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,244,264,INVACARE CORPORATION,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,308,321,WP DOMUS GMBH,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,361,381,Invacare Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,471,484,WP Domus GmbH,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,927,932,Domus,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,984,1000,96 million euros,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,1004,1017,$ 116 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,1045,1050,Domus,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,1301,1309,Invacare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,1730,1735,Domus,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,1895,1903,Invacare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,1922,1930,invacare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,3023,3031,Invacare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,3498,3509,Respironics,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,742112-000074211204000031-exhibit99,3806,3814,Invacare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,67,79,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,141,159,Avago Technologies,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,224,244,"PMC - Sierra , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,434,452,Avago Technologies,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,1749,1761,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,2418,2430,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,2570,2582,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,2603,2615,PMC - Sierra,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,3347,3367,"PMC - Sierra , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,3477,3497,"PMC - Sierra , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,767920-000115752306002146-a5091823ex99_1,3573,3593,"PMC - Sierra , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,26,42,JOY GLOBAL INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,309,341,"CONTINENTAL GLOBAL GROUP , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,380,396,Joy Global Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,582,614,"Continental Global Group , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,853,863,Joy Global,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,896,907,Continental,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,943,956,$ 340 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,801898-000080189808000042-pr2142008,2265,2287,P & H Mining Equipment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,108,117,DSP Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,188,210,Synaptics Incorporated,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,222,226,SYNA,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,286,295,DSP Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,1195,1204,Synaptics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,1540,1549,Synaptics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,1626,1635,Synaptics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,1794,1810,$ 390M to $ 420M,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,1811,1827,$ 410M to $ 430M,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,2186,2195,DSP Group,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,3339,3361,Synaptics Incorporated,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,3364,3373,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,3557,3566,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,3832,3841,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4040,4049,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4102,4111,synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4118,4127,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4136,4145,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4169,4178,Synaptics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4358,4367,Synaptics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4458,4461,EPS,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,4761,4768,company,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,5278,5285,company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,817720-000119312521346669-d278258dex991,6362,6371,Synaptics,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,249,275,Actient Pharmaceutical LLC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,944,951,Striant,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,1011,1024,$ 3.1 Million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,1186,1193,Striant,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,2047,2054,Striant,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,2874,2901,"Columbia Laboratories , Inc",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,2940,2960,Net Product Revenues,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,2961,2973,"$ 27,046,730",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,2992,3004,"$ 25,857,330",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,3022,3043,"1,252,382 - 1,252,382",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,3109,3118,"1,189,400",ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,4373,4380,Striant,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,5791,5804,$ 3.1 Million,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,821995-000082199511000034-exhibit992,5834,5841,Striant,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,58,81,"110 Media Group , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,91,112,Global Portals Online,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,113,136,"110 Media Group , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,253,274,Global Portals Online,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,433,462,"Global Portals Online , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,721,750,"Global Portals Online , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,1564,1585,Global Portals Online,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,2285,2306,Global Portals Online,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,2613,2627,America Online,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,2666,2687,Global Portals Online,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,824104-000114420405041224-v032238_ex99-1,3016,3026,big brands,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,111,128,MC Shipping Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,284,301,MC Shipping Inc .,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,476,480,KGAL,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,858,869,Fortis Bank,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,1066,1072,Maersk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,1630,1636,Maersk,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,1740,1747,company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,847831-000101540205000297-exhibit99_1,1901,1908,company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,309,337,AgEagle Aerial Systems Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,509,526,"MicaSense , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,532,538,Parrot,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,994,1003,MicaSense,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,1324,1333,MicaSense,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,1607,1614,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,1770,1779,MicaSense,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,2485,2492,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,2497,2506,MicaSense,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,2556,2563,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,3360,3367,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,3477,3484,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,3552,3559,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,3655,3664,MicaSense,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,3848,3876,AgEagle Aerial Systems Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,4351,4358,AgEagle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,5123,5132,MicaSense,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,5462,5471,MicaSense,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,5683,5689,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,5725,5731,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,5856,5862,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,5972,5978,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,6100,6106,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,6410,6416,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,6608,6614,Parrot,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,8504-000157570521000017-ex99_1,7841,7869,AgEagle Aerial Systems Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,68,93,"YTB International , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,188,213,"YTB International , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,357,382,"YTB Global Travel , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,895,912,YTB International,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,981,998,YTB Global Travel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,1001,1018,YTB Global Travel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,1539,1556,YTB Global Travel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,1769,1786,YTB International,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,852766-000101376213001304-ex991,2016,2033,YTB International,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,201,231,"UNITED COMMUNITY BANKS , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,257,290,"GWINNETT COMMERCIAL GROUP , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,328,358,"United Community Banks , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,456,489,"Gwinnett Commercial Group , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,2309,2339,"United Community Banks , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,2654,2684,"United Community Banks , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,2716,2738,United Community Banks,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,2796,2818,United Community Banks,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,857855-000118811207001766-ex99-1,3169,3191,United Community Banks,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,60,64,TRCR,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,590,594,TRCR,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,648,672,TRANSCEND SERVICES INC .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,684,688,TRCR,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,726,737,Salar Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1006,1015,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1173,1178,Salar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1269,1280,$ 4 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1455,1464,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1649,1654,Salar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1698,1703,Salar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,1828,1833,Salar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,2309,2318,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,3004,3009,Salar,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,3154,3159,Salar,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,3481,3490,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,3628,3634,Encore,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,3768,3777,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,3852,3857,Salar,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,4141,4150,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,4725,4734,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,4890,4899,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,4955,4964,Transcend,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,4982,4987,Salar,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,5105,5123,Transcend Services,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,5659,5664,Salar,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,5792,5797,Salar,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,5935,5940,Salar,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,7353,7360,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,7496,7503,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,858452-000085845211000018-trcr8k20110801salarex991,7562,7569,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,84,119,"First Interstate BancSystem , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,145,177,"Northwest Bancorporation , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,247,282,"First Interstate BancSystem , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,346,362,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,403,435,"Northwest Bancorporation , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,898,901,INB,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,956,959,INB,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,1053,1056,INB,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,1109,1112,INB,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,1164,1180,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,1304,1320,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,1568,1584,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,1616,1632,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,2192,2227,"First Interstate BancSystem , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,2790,2806,First Interstate,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,2842,2858,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,3071,3094,D . A . Davidson & Co .,LEGAL_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,3191,3226,"First Interstate BancSystem , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,3227,3262,"First Interstate BancSystem , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,3424,3440,First Interstate,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,3684,3700,First Interstate,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,3959,3975,First Interstate,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,4012,4033,Inland Northwest Bank,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,4034,4055,Inland Northwest Bank,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,5032,5048,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,5809,5825,First Interstate,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,6039,6055,First Interstate,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,6183,6199,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,860413-000086041318000133-ex991_inbclosepr,6382,6398,First Interstate,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,184,216,BioSpecifics Technologies Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,535,557,Endo International plc,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,1012,1024,BioSpecifics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,1155,1167,BioSpecifics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,1294,1298,Endo,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,1521,1525,Endo,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,1580,1592,BioSpecifics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,1600,1612,BioSpecifics,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,2480,2484,Endo,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,2928,2950,Endo International plc,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,2951,2973,Endo International plc,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,4676,4683,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,4813,4817,Endo,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,5054,5058,Endo,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,5340,5347,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,875622-000119312520307955-d294149dex991,5439,5446,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,2921,2925,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3092,3096,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3122,3130,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3178,3186,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3327,3331,Chef,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3355,3359,Chef,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3380,3388,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3531,3535,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,3581,3589,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,4054,4058,Chef,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,4148,4156,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,4224,4228,Chef,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,5160,5168,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,5186,5190,Chef,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,7175,7183,Progress,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,7226,7234,Progress,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,7294,7298,Chef,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,7354,7358,Chef,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,876167-000087616720000123-chefpressrelease,7508,7512,Chef,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,34,56,"CITRIX SYSTEMS , INC .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,418,433,NetScaler Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,1141,1147,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,2459,2465,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,2656,2662,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,2739,2745,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,2755,2765,Expertcity,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,2928,2932,Net6,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,2970,2976,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,3555,3561,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,3586,3592,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,3593,3615,"Citrix Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,3903,3909,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,4136,4142,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,4292,4298,citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,4309,4315,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,4978,4984,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,5537,5543,Citrix,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,5579,5585,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,5734,5740,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,5884,5890,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,5937,5943,Citrix,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,8131,8153,"Citrix Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,877890-000115752305007511-a4953431ex991,8400,8422,"Citrix Systems , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,4542,4570,Union Bankshares Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,5352,5388,"Middleburg Investment Services , LLC",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,5431,5458,"Union Insurance Group , LLC",GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,5993,5999,Access,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,7335,7340,Union,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,7696,7701,Union,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,7706,7712,Access,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,883948-000088394819000028-accessclosingrelease,9858,9877,Atlantic Union Bank,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,884382-000110465905047532-a05-16433_4ex99d1,162,176,PRIMEDIA Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,884382-000110465905047532-a05-16433_4ex99d1,275,301,"PBI Media Holdings , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,884382-000110465905047532-a05-16433_4ex99d1,527,540,$ 1.1 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,364,376,Kadant Inc .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,411,432,Kadant Composites LLC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,519,538,LDI Composites Co .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,692,722,Liberty Diversified Industries,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,1793,1796,LDI,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,1858,1879,Kadant Composites LLC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,2176,2197,Kadant Composites LLC,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,3007,3013,Kadant,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,886346-000088634605000129-kaiform8k102705exh992,3143,3156,$ 270 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,2705,2718,On Assignment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,2767,2782,Creative Circle,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,2826,2839,On Assignment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,3309,3324,Creative Circle,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,3875,3890,Creative Circle,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,4019,4032,On Assignment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,4067,4082,Creative Circle,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,4268,4283,Creative Circle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,4385,4400,Creative Circle,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,4413,4426,On Assignment,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,4479,4490,$ 3 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,5067,5080,On Assignment,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,5081,5102,"On Assignment , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,5491,5504,On Assignment,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,5603,5616,On Assignment,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,5721,5734,On Assignment,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,6417,6430,On Assignment,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,6731,6738,Company,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,6793,6811,earnings per share,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,7944,7962,Muirfield Partners,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,890564-000089056415000038-ex991creativecirclepressre,8036,8057,"On Assignment , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,892025-000110465910007602-a10-3966_1ex99d1,179,202,"Amerifit Brands , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,892025-000110465910007602-a10-3966_1ex99d1,242,272,Martek Biosciences Corporation,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,892025-000110465910007602-a10-3966_1ex99d1,345,368,"Amerifit Brands , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,892025-000110465910007602-a10-3966_1ex99d1,374,400,"Charterhouse Group , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,122,142,CASI PHARMACEUTICALS,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,172,178,SANDOZ,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,187,193,SANDOZ,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,237,265,"CASI Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,2061,2089,"CASI Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,2512,2544,"Spectrum Pharmaceuticals , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,3312,3340,"CASI Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,4629,4645,CFDA authorities,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,895051-000114420418004070-tv484208_ex99-1,6144,6176,"Spectrum Pharmaceuticals , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,108,126,Genesis HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,144,162,GENESIS HEALTHCARE,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,172,200,"SUN HEALTHCARE GROUP , INC .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,245,263,Genesis HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,443,471,"Sun Healthcare Group , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,939,946,Genesis,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,956,959,Sun,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,1165,1168,Sun,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,1828,1847,Life Choice Hospice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,2062,2081,Life Choice Hospice,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,3104,3122,Genesis HealthCare,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,904978-000090497812000086-ex991,3123,3141,Genesis HealthCare,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,75,83,SIRIUSXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,377,398,"Pandora Media , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,431,439,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,580,588,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,778,786,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,1014,1022,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,1233,1241,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,1246,1253,Pandora,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,1527,1535,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,1588,1595,Pandora,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,2202,2211,Sirius XM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,2556,2564,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,2608,2615,Pandora,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,3660,3668,SiriusXM,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,3728,3736,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,4239,4247,SiriusXM,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,908937-000093041319000260-c92896_ex99-1,6129,6150,"Pandora Media , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,914156-000117184321008678-exh_991,169,193,"UFP Technologies , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,914156-000117184321008678-exh_991,388,407,"DAS Medical , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,914156-000117184321008678-exh_991,1844,1847,UFP,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,914156-000117184321008678-exh_991,2073,2089,UFP Technologies,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,914156-000117184321008678-exh_991,2870,2889,"DAS Medical , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,311,332,ARGOSY GAMING COMPANY,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,384,412,"Penn National Gaming , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,488,509,Argosy Gaming Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,908,921,Penn National,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,955,970,$ 2.725 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,1402,1417,Columbia Sussex,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,1697,1708,$ 2 billion,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,1859,1872,Penn National,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,2141,2154,Penn National,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,7429,7450,Argosy Gaming Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,8396,8403,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,921738-000110465905047129-a05-17093_1ex99d3,8493,8500,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,130,141,"GTN , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,376,398,"DG FastChannel , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,623,634,"GTN , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1056,1070,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1080,1083,GTN,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1131,1144,$ 3.0 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1223,1226,GTN,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1281,1294,$ 6.0 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1539,1553,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1636,1650,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1967,1970,GTN,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,1983,1997,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,2142,2156,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,2307,2310,GTN,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,2612,2625,$ 8.5 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,2760,2774,DG FastChannel,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,2783,2797,DG FastChannel,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,2800,2804,DGIT,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,3103,3117,DG FastChannel,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,3435,3449,DG FastChannel,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,3936,3950,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,4119,4133,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,934448-000110465907067697-a07-22785_2ex99d1,5087,5101,DG FastChannel,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,91,119,AMERICAN CANNABIS CONSULTING,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,307,339,"Brazil Interactive Media , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,459,477,Cannamerica Corp .,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,641,669,Hollister & Blacksmith Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,680,708,American Cannabis Consulting,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,1003,1036,"American Cannabis Company , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,1155,1186,Dutchess Opportunity Fund II LP,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,1705,1733,American Cannabis Consulting,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,1736,1751,Cube Root Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,1756,1777,The Trade Winds Inc .,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,2674,2677,ACC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,3683,3699,Dutchess Capital,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,4105,4108,ACC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,4273,4276,ACC,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,5132,5157,American Cannabis Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,5160,5185,American Cannabis Company,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,5276,5291,Cube Root Inc .,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,5296,5317,The Trade Winds Inc .,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,5533,5536,ACC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,5817,5820,ACC,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,6092,6123,Dutchess Opportunity Fund II LP,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,6124,6155,Dutchess Opportunity Fund II LP,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,6289,6305,Dutchess Capital,GENERIC_CONSULTING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,6480,6511,Dutchess Opportunity Fund II LP,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,945617-000072174814000484-bimi0515148kex99_1,6654,6662,Dutchess,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,68,96,"The First Bancshares , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,122,151,"First Florida Bancorp , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,218,246,"The First Bancshares , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,455,484,"First Florida Bancorp , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,4190,4197,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,4513,4520,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,4780,4787,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,5204,5211,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,5331,5338,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,947559-000115752319002171-a52121478ex99_1,5424,5431,Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,96,124,Modine Manufacturing Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,183,199,"Transpro , Inc .",SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,317,345,Modine Manufacturing Company,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,439,465,approximately $ 50 million,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,2723,2751,Modine Manufacturing Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,2770,2798,Modine Manufacturing Company,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,2944,2950,Modine,ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5165,5173,revenues,ANNUAL_REVENUES,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5286,5294,Transpro,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5415,5423,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5462,5470,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5612,5620,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5667,5675,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5682,5690,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5723,5731,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,5983,5991,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,6346,6354,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,6544,6552,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,6719,6727,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,6903,6909,Modine,SELLING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,7004,7010,Modine,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,948844-000095013605001216-file004,7057,7065,Transpro,BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,96879-000095012404004674-v02131exv99w1,159,176,"Tektronix , Inc .",BUYING_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,96879-000095012404004674-v02131exv99w1,336,361,"Inet Technologies , Inc .",ACQUIRED_COMPANY,,llm_B
+llm_qwen2.5-3b_fmtB_shots5_dev-s3-t30w200-noneshots-mp,96879-000095012404004674-v02131exv99w1,1124,1133,Tektronix,BUYING_COMPANY,,llm_B
