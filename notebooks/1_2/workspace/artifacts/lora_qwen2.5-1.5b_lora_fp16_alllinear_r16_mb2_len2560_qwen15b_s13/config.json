@@ -1,0 +1,22 @@
+{
+ "base_hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+ "quant": "none",
+ "r": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "epochs": 2,
+ "lr": 0.0001,
+ "effective_batch": 16,
+ "micro_batch": 2,
+ "max_len": 2560,
+ "warmup_ratio": 0.03,
+ "weight_decay": 0.0,
+ "seed": 13,
+ "max_val_chunks": 150,
+ "save_every": 50,
+ "log_every": 10,
+ "max_steps": null,
+ "reserve_gib": 5.0,
+ "base": "Qwen/Qwen2.5-1.5B-Instruct",
+ "out_dir": "workspace/artifacts/lora_qwen2.5-1.5b_lora_fp16_alllinear_r16_mb2_len2560_qwen15b_s13"
+}

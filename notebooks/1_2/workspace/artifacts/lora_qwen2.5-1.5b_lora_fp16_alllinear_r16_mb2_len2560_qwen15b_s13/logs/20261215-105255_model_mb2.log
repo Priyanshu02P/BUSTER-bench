@@ -1,0 +1,16 @@
+[lora] strategy=model world=1 micro_batch=2 accum=8 effective_batch=16 | train 5674/5678 (dropped 4 longer than 2560 tokens) | val 149 | mean len 1278 max 2549
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<02:44,  2.05it/s]
+Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 251.48it/s]
+Loading weights:  52%|█████▏    | 176/338 [00:00<00:00, 281.96it/s]
+Loading weights:  67%|██████▋   | 226/338 [00:00<00:00, 300.18it/s]
+Loading weights:  80%|███████▉  | 270/338 [00:01<00:00, 291.75it/s]
+Loading weights:  91%|█████████ | 308/338 [00:01<00:00, 303.12it/s]
+Loading weights: 100%|██████████| 338/338 [00:01<00:00, 267.76it/s]
+[lora] rank 0: base model loaded in 2s
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+[lora] trainable parameters: 18.5 M
+[lora] CUDA OUT OF MEMORY (rank 0, strategy model, micro-batch 2) -> exit 17

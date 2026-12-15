@@ -1,0 +1,82 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[lora] strategy=ddp world=2 micro_batch=1 accum=8 effective_batch=16 | train 96/96 (dropped 0 longer than 2560 tokens) | val 15 | mean len 1261 max 1835
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<04:47,  1.17it/s]
+Loading weights:  61%|██████    | 207/338 [00:00<00:00, 283.95it/s]
+Loading weights:  89%|████████▉ | 300/338 [00:01<00:00, 315.46it/s]
+Loading weights: 100%|██████████| 338/338 [00:01<00:00, 254.66it/s]
+[lora] rank 0: base model loaded in 2s
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1215 10:47:51.190656625 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<04:22,  1.28it/s]
+Loading weights:  48%|████▊     | 161/338 [00:00<00:00, 248.36it/s]
+Loading weights:  75%|███████▌  | 254/338 [00:01<00:00, 263.43it/s]
+Loading weights:  94%|█████████▍| 318/338 [00:01<00:00, 267.71it/s]
+Loading weights: 100%|██████████| 338/338 [00:01<00:00, 230.15it/s]
+[lora] rank 1: base model loaded in 2s
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+[lora] trainable parameters: 18.5 M
+[lora] CUDA OUT OF MEMORY (rank 0, strategy ddp, micro-batch 1) -> exit 17[lora] CUDA OUT OF MEMORY (rank 1, strategy ddp, micro-batch 1) -> exit 17
+
+W1215 10:47:58.141000 233 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 241 closing signal SIGTERM
+E1215 10:47:58.206000 233 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 17) local_rank: 1 (pid: 242) of binary: /usr/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 994, in <module>
+    main()
+    ~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+    ~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/kaggle/working/buster_lib/utils/lora_worker.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-15_10:47:58
+  host      : 81c44becae87
+  rank      : 0 (local_rank: 0)
+  exitcode  : 17 (pid: 241)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-15_10:47:58
+  host      : 81c44becae87
+  rank      : 1 (local_rank: 1)
+  exitcode  : 17 (pid: 242)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

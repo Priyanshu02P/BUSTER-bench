@@ -1,0 +1,17 @@
+{
+ "steps": 6,
+ "best_val_loss": 0.050650830425325984,
+ "history": [
+  {
+   "step": 6,
+   "val_loss": 0.050650830425325984
+  }
+ ],
+ "strategy": "model",
+ "world": 1,
+ "micro_batch": 1,
+ "train_seconds_this_session": 158.39223217964172,
+ "base": "Qwen/Qwen2.5-1.5B-Instruct",
+ "quant": "none",
+ "n_train": 96
+}

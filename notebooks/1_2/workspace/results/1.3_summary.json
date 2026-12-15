@@ -1,0 +1,121 @@
+{
+ "verdict": {
+  "verdict": "NOT SUPPORTED",
+  "shrink_ge_10x": "fail",
+  "stays_above_10x": "pass",
+  "shrink_range": [
+   1.802018120286618,
+   1.802018120286618
+  ],
+  "ratio_after_range": [
+   927.7060669563408,
+   927.7060669563408
+  ],
+  "ratio_before": 1671.7431429551566,
+  "best_arm": "hf_batched",
+  "n_repeats": 1,
+  "failed": {
+   "vllm_nocache#0": "RuntimeError: data-parallel worker 0 failed:",
+   "vllm_cache#0": "RuntimeError: data-parallel worker 0 failed:"
+  },
+  "paper_ratio": 554.0,
+  "ratio_cpu_encoder": {
+   "RoBERTa-base (GPU)": 927.7060669563408,
+   "RoBERTa-base (CPU)": 116.25326933824665
+  },
+  "note": "single repeat: the range has zero width, so UNDECIDED can never arise from timing noise - run a second repeat before trusting it"
+ },
+ "arms": {
+  "hf_unbatched": {
+   "arm": "hf_unbatched",
+   "kind": "llm",
+   "n_docs": 100,
+   "wall_s": 2077.9933185577393,
+   "n_units": 2,
+   "load_s": null,
+   "tokens_in": 1226451,
+   "tokens_out": 23115,
+   "notes": "",
+   "unit_seconds_per_doc": 41.55986637115478
+  },
+  "hf_batched": {
+   "arm": "hf_batched",
+   "kind": "llm",
+   "n_docs": 100,
+   "wall_s": 1153.1478486061096,
+   "n_units": 2,
+   "load_s": 61.99775767326355,
+   "tokens_in": 1226451,
+   "tokens_out": 21458,
+   "notes": "",
+   "unit_seconds_per_doc": 23.062956972122194
+  }
+ },
+ "encoders": {
+  "RoBERTa-base (GPU)": {
+   "arm": "RoBERTa-base (GPU)",
+   "kind": "encoder_gpu",
+   "n_docs": 100,
+   "wall_s": 2.4860198497772217,
+   "n_units": 1,
+   "load_s": 7.9108662605285645,
+   "tokens_in": null,
+   "tokens_out": null,
+   "notes": "",
+   "unit_seconds_per_doc": 0.024860198497772216
+  },
+  "RoBERTa-base (CPU)": {
+   "arm": "RoBERTa-base (CPU)",
+   "kind": "encoder_cpu",
+   "n_docs": 20,
+   "wall_s": 24.79818105697632,
+   "n_units": 2,
+   "load_s": 0.6034054756164551,
+   "tokens_in": null,
+   "tokens_out": null,
+   "notes": "",
+   "unit_seconds_per_doc": 2.479818105697632
+  }
+ },
+ "quality": [
+  {
+   "arm": "hf_unbatched",
+   "typed F1": 0.21570319240724764,
+   "CI": "21.6 [18.5, 24.8]",
+   "\u0394 vs baseline [95% CI] (pts)": "-",
+   "quality": "baseline",
+   "mention agreement %": 100.0,
+   "parse-fail %": 5.3061224489795915,
+   "cached prompt share": null,
+   "strategy": "data_parallel:2x"
+  },
+  {
+   "arm": "hf_batched",
+   "typed F1": 0.218213058419244,
+   "CI": "21.8 [18.7, 24.9]",
+   "\u0394 vs baseline [95% CI] (pts)": "+0.3 [-0.0, +0.7]",
+   "quality": "non-inferior",
+   "mention agreement %": 95.76457645764577,
+   "parse-fail %": 4.489795918367347,
+   "cached prompt share": null,
+   "strategy": "data"
+  }
+ ],
+ "spread": {
+  "hf_unbatched": {
+   "n": 1,
+   "mean": 2077.9933185577393,
+   "min": 2077.9933185577393,
+   "max": 2077.9933185577393,
+   "rel_range": 0.0
+  },
+  "hf_batched": {
+   "n": 1,
+   "mean": 1153.1478486061096,
+   "min": 1153.1478486061096,
+   "max": 1153.1478486061096,
+   "rel_range": 0.0
+  }
+ },
+ "train_seconds_5.1a": 1748.1369613011677
+}
