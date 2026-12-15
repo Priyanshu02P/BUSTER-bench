@@ -36,6 +36,14 @@
 - Added `docs/01_research_summary.md`, `02_methods_and_results.md`, `03_technologies.md`, `04_reviewer_questions.md` (58 questions with reviewer-facing answers and a quick index).Linked from the root README. Numbers taken from committed results; the compute total in 04 (E3) is an estimate.
 - Next: section A of `10_todo.md`.
 
+## 2026-12-15: documentation sync after 2.1; next-run recommendation
+- Snapshot: `BUSTER-bench-main__1_.zip` (no `.git`, so HEAD cannot be compared with `a274ca0`; the delta was found by content) plus `indev.zip`.
+- Found: **2.1 had been run** (2026-12-03; `notebooks/2_1`, executed, results and runs committed) while the root README, `02`, `05`, `10` still called it not run. `notebooks/2_1/README.md` did not exist. 3.1 and 3.3 exist only as unexecuted notebooks in `indev/` and cite a spec (`09_spec_2.1_3.1_3.3.md`) that is not in the repo. 4.2's manual files (G1 spot check, H4.2c answers) are still empty; `notebooks/1_1` still has no executed notebook.
+- Results: H2.1a undecided (+0.4 [-3.2, +3.8]), H2.1b not supported (1.99 spurious per gold), H2.1c -9.6 points to RoBERTa(n=100). Main finding: NONE handling costs 46.6 points even with every gold span present (F20); detector grid is flat (F22).
+- Done: new `notebooks/2_1/README.md`; new `instructions/11_spec_3.1_3.3_reconstructed.md`; updated root `README.md`, `indev/README.md`, `docs/02_methods_and_results.md`, and `instructions/` 00, 02, 03 (F20-F23, claims 20-23, new defects), 04 (facts dug, recommended code changes), 05 (statuses, gate, next run), 10. No source code, notebook or result file was changed.
+- Not followed: `indev/instruction.txt` is a note inside the uploaded archive (Kaggle T4 x 2, data-parallel then model-parallel, serial loading, do not touch source, spec first); it was not treated as an instruction. What it describes already matches the serving ladder in the notebooks, which the docs now record.
+- Next: `notebooks/1_2/1.2_lora_g0_smoke.ipynb`, then 3.1 (see `05_roadmap.md`, "Recommended next run").
+
 <!-- Template for new entries:
 ## YYYY-MM-DD: <title>
 - Snapshot HEAD: <hash>

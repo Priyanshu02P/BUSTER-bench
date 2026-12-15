@@ -10,15 +10,15 @@ Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 
 | 1.2 | LoRA-tuned LLM vs RoBERTa | code written, not run | must account for the 0.483 Format A ceiling; `notebooks/1_2/` holds two unexecuted notebooks; spec `08_spec_1.2_lora.md` |
 | 1.3 | Cost under vLLM + prefix caching | **run, partial: not supported (HF only)** | HF batching shrinks the ratio 1.8x (1,672x -> 928x); both vLLM arms failed (daemonic workers, F16); one repeat |
 | 1.4 | Output format / propagation | **done, hypothesis refuted** (mention-level -3.5 pts); ceiling 0.483 | |
-| 2.1 | Detect-then-type (GLiNER -> LLM role classifier with NONE) | not started | stage 1 code exists, untuned |
-| 2.2 | Per-class thresholds + short GLiNER fine-tune | not started | |
+| 2.1 | Detect-then-type (GLiNER -> LLM role classifier with NONE) | **run: undecided / not supported** | `notebooks/2_1`; S3 0.220 vs Format A 0.216 (+0.4 [-3.2, +3.8]); the LLM cannot abstain: gold spans + distractors 0.344 vs gold only 0.810 |
+| 2.2 | Per-class thresholds + short GLiNER fine-tune | not started | threshold grid is flat (span-F1 0.20-0.22), so only fine-tuning or a different candidate source can move recall (0.6) and precision (0.14) |
 | 2.3 | Deal-structure constraints / ILP | not started | |
 | 2.4 | Guideline-enriched prompts | not started | |
 | 2.5 | Hand-label 300 ACQUIRED->SELLING errors | not started | manual |
 | 2.6 | ANNUAL_REVENUES regex candidates + LLM owner | not started | needs full fold (18 sample mentions) |
-| 3.1 | Retrieved deal-relevant context (isolated/lead/retrieved/full) | not started | |
+| 3.1 | Retrieved deal-relevant context (isolated/lead/retrieved/full) | **built, not run** | `indev/3_1_retrieved_context.ipynb`; card `11_spec_3.1_3.3_reconstructed.md`; oracle headroom only about 19 points |
 | 3.2 | Wrong-role vs distance to deal sentence | not started | |
-| 3.3 | Two-pass LLM (deal tuple, then tag) | not started | highest novelty, highest risk |
+| 3.3 | Two-pass LLM (deal tuple, then tag) | **built, not run** | `indev/3_3_two_pass.ipynb`; needs 3.1's isolated run; kill-switch on the oracle bound; highest novelty, highest risk |
 | 3.4 | Does full context help only at larger sizes | not started | |
 | 3.5 | Long-context encoder / windows | not started | 87% of docs exceed 512 tokens |
 | 4.1 | Rank stability across protocols (>= 8 systems) | **done, supported** | `notebooks/4_1`; 20/165 BH-significant reversals in Panel S, 19 involve `unique`; tau-b exact-unique 0.64; controls clean |
@@ -32,6 +32,13 @@ Source of hypotheses: `indev/BUSTER Paper Extension Hypotheses.md` (23 items in 
 | (1.1a) | Precision ladder | done, partial | not in hypotheses doc |
 
 Suggested paper bundles (from the hypotheses doc): **Paper 1** = 1.1 + 1.2 + 1.3 + 4.1 + 5.1 (fair quality-cost study); **Paper 2** = 2.1-2.4 (detect-then-type); **Paper 3** = 3.1-3.4 (evidence-aware context).
+
+## Recommended next run (2026-12-15)
+
+1. **`notebooks/1_2/1.2_lora_g0_smoke.ipynb`** (Kaggle T4 x 2, fresh kernel, `nvidia-smi` below 1 GiB on both GPUs, push patched `utils/` first). It is first on your own priority list, it is the only unrun gate of Paper 1 ("does LoRA match RoBERTa" changes the framing of every other result), it is cheap, and it verifies fixes that have never touched a GPU. If it passes, run `1.2_lora_vs_roberta.ipynb` in the next session.
+2. **`indev/3_1_retrieved_context.ipynb`** (then move to `notebooks/3_1`), with `PLACEMENT = "model"`, `BLOCK_DOCS = 1`, `RUN_PROBE = True` once (commit `g0_probe.json`). Read its realistic arm first; the oracle arm has about 19 points of headroom.
+3. **CPU, any time:** the 2.1 error anatomy of `10_todo.md` (where S5's missing 38% of gold mentions go, and how many "distractors" are unannotated true mentions). It costs no GPU and decides whether abstention is a model problem or an annotation-convention problem before you spend GPU hours on 3.3.
+4. Blocked on code, not on you: 1.1 redo (C2), 1.3 vLLM arms (C1). 5.1b 10/20 shots can be retried now with `PLACEMENT = "model"`.
 
 ## Execution plan
 
@@ -60,7 +67,7 @@ Suggested paper bundles (from the hypotheses doc): **Paper 1** = 1.1 + 1.2 + 1.3
 | After | Question | If yes / if no |
 |---|---|---|
 | Phase 1 | Does a LoRA model match RoBERTa on typed F1? | yes: story changes from "encoder wins" to "encoder wins on cost"; settle the framing before writing |
-| 2.1 oracle test | Do oracle candidates give only a small gain over the current pipeline? | yes: drop "LLM can't assign roles"; the problem is span detection, so 2.2 (GLiNER tuning) becomes the priority |
+| 2.1 oracle test | Do oracle candidates give only a small gain over the current pipeline? | **Observed 2026-12-03 (recorded 12-15): no, the gain is large** (+59.0 points, S4 - S3). So the literal "small gain" branch does not apply. Reading: 46.6 of the 59 points are lost to NONE handling even with every gold span present (S4 - S5), 12.4 to missed spans (S5 - S3). The gate wording is ambiguous; my reading is that the next lever is abstention / candidate precision, not role assignment and not detector thresholds (flat grid). 2.2 therefore means fine-tuning or a new candidate source, not threshold tuning |
 | 5.1b rerun | Is the LLM curve flat by 10 shots? | decides the second half of H5.1; seeds still decide the crossover, consider the full-fold re-score |
 
 ## Risks

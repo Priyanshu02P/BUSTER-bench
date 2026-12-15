@@ -4,17 +4,17 @@
 
 | | Count |
 |---|---|
-| Experiment notebooks executed | **8**: 1.4, 5.1a, 1.1, 1.1a, 5.1b, 1.3, 4.1, 4.2 |
-| Fully complete | 4 (1.4, 5.1a, 1.1, 4.1) |
+| Experiment notebooks executed | **9**: 1.4, 5.1a, 1.1, 1.1a, 5.1b, 1.3, 4.1, 4.2, 2.1 |
+| Fully complete | 5 (1.4, 5.1a, 1.1, 4.1, 2.1) |
 | Partial | 4 (1.1a: RoBERTa int8 arm failed; 5.1b: 10- and 20-shot levels did not run; 1.3: both vLLM arms failed; 4.2: G1 spot check and H4.2c human rating not filled) |
-| Pre-registered hypotheses with a verdict | 1.4 (H1 supported, H2 **refuted**, H3 descriptive), 5.1a (H5.1a-1 supported), 1.1 (supported under the written rule, weakly), 1.1a (**not supported / mixed**), 5.1 (**undecided**), 1.3 (**not supported**, HF only), H4.1a (**supported**), H4.2a (**supported**, both lines; alias merge not yet spot-checked), H4.2c (not run) |
-| LLM runs (distinct, 100-doc sample) | 15: 3 (1.4: A, B-oracle, B-stage1) + 3 (1.1: 3B/7B/14B) + 4 (1.1a: 3B fp16 re-run, int8, NF4, FP4) + 4 (5.1b: 0/1/3/5-shot nocap) + 1 (1.3: `..._nocap_hf_batched`). 4.1/4.2 made no new runs (CPU re-scoring) |
+| Pre-registered hypotheses with a verdict | 1.4 (H1 supported, H2 **refuted**, H3 descriptive), 5.1a (H5.1a-1 supported), 1.1 (supported under the written rule, weakly), 1.1a (**not supported / mixed**), 5.1 (**undecided**), 1.3 (**not supported**, HF only), H4.1a (**supported**), H4.2a (**supported**, both lines; alias merge not yet spot-checked), H4.2c (not run), 2.1 (H2.1a **undecided**, H2.1b **not supported**, H2.1c descriptive) |
+| LLM runs (distinct) | 23: 3 (1.4: A, B-oracle, B-stage1) + 3 (1.1: 3B/7B/14B) + 4 (1.1a: 3B fp16 re-run, int8, NF4, FP4) + 4 (5.1b: 0/1/3/5-shot nocap) + 1 (1.3: `..._nocap_hf_batched`) + 8 (2.1: S2, S3, S5 on the FOLD 5 sample; 5 dev runs on 100 FOLD 4 documents; S0 and S4 are reused from 5.1b and 1.4). 4.1/4.2 made no new runs (CPU re-scoring) |
 | RoBERTa runs | 26: 21 (5.1a: 7 sizes x 3 seeds) + 5 (1.1a precision arms of seed 13: fp32, fp16, fp16-bs3, NF4, FP4) |
-| Failed runs | RoBERTa int8 (`cublasLt ran into an error!`, not investigated); 5.1b 10-shot (`RuntimeError: data-parallel worker 0 failed:`, traceback lost); 20-shot not attempted |
-| Hypotheses (of 23 in the hypotheses doc) addressed | 1.4, 1.1 (with caveats), 1.3 (HF only), 4.1, 4.2 (partial); 5.1 half-done (5.1a done, 5.1b partial); the other 17 not started (see `05_roadmap.md`) |
+| Failed runs | 2.1: the first data-parallel attempt crashed (`worker 0 failed`, traceback not kept) so every 2.1 LLM run is model-parallel; RoBERTa int8 (`cublasLt ran into an error!`, not investigated); 5.1b 10-shot (`RuntimeError: data-parallel worker 0 failed:`, traceback lost); 20-shot not attempted |
+| Hypotheses (of 23 in the hypotheses doc) addressed | 1.4, 1.1 (with caveats), 1.3 (HF only), 2.1 (undecided / not supported), 4.1, 4.2 (partial); 5.1 half-done (5.1a done, 5.1b partial); the other 16 not started (see `05_roadmap.md`) |
 | Not in the hypotheses doc | 1.1a (added after the 1.1 confound was found) |
 
-Order of execution (git): 1.4 (11-29) -> 5.1a (11-30) -> 1.1 (11-30) -> 1.1a (12-01) -> 5.1b (12-01) -> 1.3 (12-02) -> 4.1, 4.2 (12-03).
+Order of execution (git): 1.4 (11-29) -> 5.1a (11-30) -> 1.1 (11-30) -> 1.1a (12-01) -> 5.1b (12-01) -> 1.3 (12-02) -> 4.1, 4.2, 2.1 (12-03; 2.1's README written 12-15).
 
 ---
 
@@ -179,10 +179,31 @@ RoBERTa: fp32 vs fp16 free (+0.01); NF4 -0.71 (not significant), FP4 -1.98 (sign
 
 ---
 
+## 2.1 · Detect-then-type  (done, hypothesis not supported) `notebooks/2_1` (README there)
+
+**Question.** Does a tuned GLiNER detector plus an LLM that only assigns a role or `NONE` (Format B) beat Format A 5-shot? **Design.** Qwen2.5-3B fp16, 5 shots, 100 FOLD 4 documents for all tuning (detector grid 4 thresholds x 2 windows, then dev LLM runs choose configuration and S2-vs-S3), freeze to `decisions/2.1_frozen.json`, then FOLD 5 arms S2, S3, S5 once each (S0 Format A and S4 gold spans reused). All new runs model-parallel (`mp`).
+**Outcome.**
+
+| Result | Number |
+|---|---|
+| S3 (frozen: window 200, thr 0.3, NONE-aware shots) vs S0 Format A, typed F1 | 0.220 vs 0.216: **+0.4 [-3.2, +3.8]** (rule: >= +2 and CI lower bound > 0) |
+| Spurious per gold mention | S3 1.99 [1.72, 2.30]; Format A 2.67; target 1.3 |
+| S4 gold spans / S5 gold + ~25 distractors | 0.810 / 0.344; NONE rate on distractors 0.49 |
+| Decomposition | NONE cost with perfect recall (S4 - S5) +46.6 [41.2, 51.9]; missed-span cost (S5 - S3) +12.4 [9.6, 15.6]; NONE-aware shots (S3 - S2) +4.0 [0.9, 6.8] |
+| Detector grid (dev) | recall 0.53-0.66, precision 0.12-0.14, span-F1 0.202-0.222: flat across thresholds |
+| H2.1c | S3 - RoBERTa(n=100, seed mean) = -9.6 [-12.7, -6.1] |
+
+**Verdict.** H2.1a UNDECIDED, H2.1b NOT SUPPORTED, H2.1c descriptive.
+**Impact.** The oracle test of the roadmap gate says role assignment is not the weak step when the span is right (0.81), but the model cannot reject wrong candidates even when the right one is present. The problem moves from "LLM over-generates" to "LLM does not abstain"; a better detector alone cannot fix that (flat grid, recall capped near 0.6).
+**Caveats.** One 3B model, one deterministic run per arm, 100 documents. The primary contrast S3 - S0 crosses placements (model-parallel vs data-parallel). Detector windows (150-200 words) differ from LLM chunks (500 words). Distractors may include real but unannotated companies. S5 recall is 0.618, so "perfect recall" refers to span presence, not to correct roles.
+
+---
+
 ## Cross-experiment dependencies
 
 `1.4` decision file (chosen format, sample ids, shot order) -> read by 1.1, 1.1a, 5.1b.
 `5.1a` runs -> read by 1.1 (reference), 1.1a, 5.1b (crossover).
 `1.1` runs/summary -> read by 1.1a, 5.1b.
 `1.1`, `1.3`, `1.4`, `1.1a`, `5.1a`, `5.1b` runs and results tables -> read by 4.1 and 4.2 (panel systems and G0 reference values in `prereg/4.1-4.2_panels.json`).
+`1.4` and `5.1a`/`5.1b` outputs -> read by 2.1; `2.1` frozen detector, dev ids and detector caches -> read by 3.1 and 3.3 (not yet run); `3.1` isolated oracle run -> read by 3.3 as its control.
 Each notebook restores these from committed `notebooks/<id>/workspace` on Kaggle; **push before cloning**.

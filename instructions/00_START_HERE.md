@@ -2,6 +2,7 @@
 
 **Snapshot this guide describes:** repo `26-11-18-BUSTER-bench`, git HEAD `a274ca0` (2026-12-03): 4.1/4.2 implemented (`eeed479`), run on real data, and their notebooks and workspaces moved to `notebooks/4_1/` and `notebooks/4_2/` (`f7474e3`, `20f68ee`), docs and notebook paths updated (`a274ca0`). The body of this guide was written at `3fb4957` (2026-12-02); `07_session_log.md` lists what changed since.
 Remote: `github.com/Priyanshu02P/BUSTER-bench`.
+**Update 2026-12-15:** a newer zip (no `.git`, so HEAD unverified) adds the executed 2.1 notebook; `indev.zip` holds unexecuted 3.1 and 3.3. See `07_session_log.md` (2026-12-15) and `05_roadmap.md` ("Recommended next run").
 
 ## Role you are asked to play
 
@@ -22,7 +23,7 @@ When the user uploads the project zip again, you must **not** re-read the whole 
 | 7 | `06_working_agreements.md` | methodological rules and how to answer |
 | 8 | `07_session_log.md` | what changed between snapshots (append to it every session) |
 | 9 | `10_todo.md` | the open work: manual steps, re-runs, code fixes, new experiments |
-| (as needed) | `08_spec_1.2_lora.md`, `09_spec_4.1_4.2_rank_stability_deal_metric.md` | design specs for 1.2 and 4.1/4.2 |
+| (as needed) | `08_spec_1.2_lora.md`, `09_spec_4.1_4.2_rank_stability_deal_metric.md`, `11_spec_3.1_3.3_reconstructed.md` | design specs for 1.2 and 4.1/4.2; status card for 3.1/3.3 (the original 2.1/3.1/3.3 spec is missing) |
 
 ## Protocol when a zip arrives
 
@@ -55,3 +56,5 @@ After any session that changes the repo: append an entry to `07_session_log.md`;
 - 4.1 and 4.2 live in `notebooks/4_1/` (`4-1-rank-stability-across-scoring-protocol.ipynb`) and `notebooks/4_2/` (`4.2_deal_metric.ipynb`). Each reads the prereg and panels from its own `workspace/prereg/` (two identical copies); 4.2 picks up filled G1 / H4.2c files from `notebooks/4_2/workspace/artifacts/`. Paths were fixed after the move (session log, 2026-12-03). Each now has a hypothesis README (added 2026-12-03, as has `notebooks/1_3/README.md`); the raw numbers are in `workspace/results/4.1_summary.json` and `4.2_summary.json`.
 - `notebooks/1_2/` holds two **unexecuted** LoRA notebooks (`1.2_lora_g0_smoke.ipynb`, `1.2_lora_vs_roberta.ipynb`; no outputs, no workspace).
 - `workspace/` folders are duplicated across experiments by design (each notebook restores its dependencies' outputs), so the same run can appear in several places (89 run folders across all workspaces, of which only 14 LLM + 26 RoBERTa runs are distinct). They are copies; do not count them twice.
+- `notebooks/2_1/` is executed and has a README (2026-12-15). `indev/` now also holds unexecuted `3_1_retrieved_context.ipynb` and `3_3_two_pass.ipynb`, a stale pre-run copy of 2.1, `instruction.txt` (a note on Kaggle serving, not part of the project record) and a 40-byte priority-order file (`1.2 1.1 2.1 3.1 4.2 1.4 3.3 4.1 5.1 1.3`).
+- Zips without `.git` cannot be compared with the snapshot HEAD: compare by content (new `notebooks/<id>/`, new `workspace/results`) and say so.

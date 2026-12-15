@@ -214,7 +214,8 @@ These two experiments needed **no GPU**: they re-score the saved predictions of 
 | ID | What | State |
 |---|---|---|
 | 1.2 | LoRA fine-tuned LLM vs RoBERTa | code and two notebooks written; never ran on a GPU (earlier attempts ran out of memory; a likely cause was fixed but is untested) |
-| 2.1 to 2.6 | detect-then-type, thresholds, deal constraints, better prompts | not started |
+| 2.1 | detect-then-type (a detector proposes spans, the LLM gives a role or NONE) | run: no better than the plain prompt (0.220 vs 0.216); the model rarely answers NONE |
+| 2.2 to 2.6 | thresholds, deal constraints, better prompts | not started |
 | 3.1 to 3.5 | giving the LLM better context | not started |
 | 4.3, 4.4 | annotation errors, 5-seed variance | not started (3 seeds exist) |
 | 5.2, 5.3, 6.1 | silver data, LLM pseudo-labels, other domains | not started |
