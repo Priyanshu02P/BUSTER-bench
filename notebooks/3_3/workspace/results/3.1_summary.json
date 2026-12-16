@@ -1,0 +1,36 @@
+{
+ "verdicts": {
+  "H3.1a": [
+   "NOT SUPPORTED",
+   "-3.3 [-7.7, +1.1]"
+  ],
+  "H3.1b": [
+   "NOT SUPPORTED",
+   "retrieved \u2212 random = -2.1 [-5.1, +1.1]"
+  ],
+  "H3.1c": [
+   "UNDECIDED",
+   "retrieved \u2212 full = -0.4 [-5.7, +4.8], \u03b5 = 5.2 points, token ratio 0.80"
+  ],
+  "H3.1a (realistic arm)": [
+   "NOT SUPPORTED",
+   "-2.2 [-4.1, -0.4]"
+  ]
+ },
+ "ctx_winner": "lead+retrieved",
+ "runs": {
+  "isolated": "llm_qwen2.5-3b_fmtB_shots3_ctx-isolated-oracle-nf4-mp",
+  "lead": "llm_qwen2.5-3b_fmtB_shots3_ctx-lead-oracle-nf4-mp",
+  "retrieved": "llm_qwen2.5-3b_fmtB_shots3_ctx-retrieved-oracle-nf4-mp",
+  "random": "llm_qwen2.5-3b_fmtB_shots3_ctx-random-oracle-nf4-mp",
+  "full": "llm_qwen2.5-3b_fmtB_shots3_ctx-full-oracle-nf4-mp"
+ },
+ "runs_realistic": {
+  "isolated": "llm_qwen2.5-3b_fmtB_shots3_ctx-isolated-real-t30w200-nf4-mp",
+  "retrieved": "llm_qwen2.5-3b_fmtB_shots3_ctx-retrieved-real-t30w200-nf4-mp"
+ },
+ "placement": "model",
+ "failed": {},
+ "evaluator": "1.0.0",
+ "dry_run": false
+}

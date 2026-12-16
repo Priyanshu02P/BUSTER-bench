@@ -1,0 +1,41 @@
+{
+ "verdicts": {
+  "H3.3a": [
+   "SUPPORTED",
+   "T-pred \u2212 T0 = +2.8 [+0.0, +5.9] points (stage-1 spans)"
+  ],
+  "H3.3b": [
+   "SUPPORTED",
+   "vs Format A 5-shot (nocap): +7.9 [+2.3, +13.4]; vs Format B stage 1 (untuned): +18.5 [+13.2, +24.1]; vs RoBERTa n=100 (seeds): +22.1 [+17.1, +27.3]"
+  ]
+ },
+ "kill": false,
+ "bound": "+6.7 [+2.3, +11.1]",
+ "runs": {
+  "T0-oracle": "llm_qwen2.5-3b_fmtB_shots3_ctx-isolated-oracle",
+  "T-gold": "llm_qwen2.5-3b_fmtB_shots3_tuple-gold-oracle",
+  "T0-s1": "llm_qwen2.5-3b_fmtB_shots3_t0-t30w200",
+  "T-pred": "llm_qwen2.5-3b_fmtB_shots3_tuple-pred-t30w200"
+ },
+ "frozen_2_1": {
+  "detector": {
+   "win": 200,
+   "thr": 0.3
+  },
+  "arm": "S3",
+  "dev_typed_f1": {
+   "S2 (plain shots)": 0.17766749379652605,
+   "S3 (NONE-aware)": 0.21251348435814454,
+   "S4 gold spans": 0.7695431472081219,
+   "S5 gold \u222a distractors": 0.2924576706003078
+  },
+  "dev_ids": 100,
+  "k_shots": 5,
+  "eps_dev": 0.03135106267504197
+ },
+ "placement": "auto",
+ "failed": {},
+ "pass1_parse_failures": 0,
+ "evaluator": "1.0.0",
+ "dry_run": false
+}

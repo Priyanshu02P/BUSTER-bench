@@ -1,0 +1,16 @@
+{
+ "detector": {
+  "win": 200,
+  "thr": 0.3
+ },
+ "arm": "S3",
+ "dev_typed_f1": {
+  "S2 (plain shots)": 0.17766749379652605,
+  "S3 (NONE-aware)": 0.21251348435814454,
+  "S4 gold spans": 0.7695431472081219,
+  "S5 gold \u222a distractors": 0.2924576706003078
+ },
+ "dev_ids": 100,
+ "k_shots": 5,
+ "eps_dev": 0.03135106267504197
+}
