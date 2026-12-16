@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/kaggle/working/buster_lib/utils/serving.py", line 199, in generate
+    return self._be.generate(reqs)
+           ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/kaggle/working/buster_lib/utils/llm.py", line 262, in generate
+    for i, r in zip(ids, self._run_batch_safe(texts, ids)):
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/kaggle/working/buster_lib/utils/llm.py", line 243, in _run_batch_safe
+    raise RuntimeError(f"CUDA OOM on a SINGLE prompt of {n_tok} tokens with {self.spec.key} "
+                       f"({'4-bit' if self.spec.quant4 else self.dtype}, {self.placement}). Options: lower max_new_tokens or "
+                       f"max_input_tokens, raise the VRAM reserve, use 4-bit, or CPU-offload.")
+RuntimeError: CUDA OOM on a SINGLE prompt of 9880 tokens with qwen2.5-3b (4-bit, model_parallel:balanced). Options: lower max_new_tokens or max_input_tokens, raise the VRAM reserve, use 4-bit, or CPU-offload.

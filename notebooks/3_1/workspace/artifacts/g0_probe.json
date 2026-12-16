@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "target_tokens": 512,
+   "real_prompt_tokens": 392,
+   "ok": true,
+   "output_chars": 28,
+   "seconds": 49.9,
+   "placement_after": "model_parallel:balanced",
+   "peak_gpu_used_gib": 1.81,
+   "ladder_events": 0,
+   "failed_requests": 0,
+   "first_error": null,
+   "first_error_phase": null,
+   "first_error_log": null
+  },
+  {
+   "target_tokens": 2048,
+   "real_prompt_tokens": 1928,
+   "ok": true,
+   "output_chars": 57,
+   "seconds": 11.0,
+   "placement_after": "model_parallel:balanced",
+   "peak_gpu_used_gib": 2.4,
+   "ladder_events": 0,
+   "failed_requests": 0,
+   "first_error": null,
+   "first_error_phase": null,
+   "first_error_log": null
+  },
+  {
+   "target_tokens": 4096,
+   "real_prompt_tokens": 3976,
+   "ok": true,
+   "output_chars": 57,
+   "seconds": 13.4,
+   "placement_after": "model_parallel:balanced",
+   "peak_gpu_used_gib": 4.24,
+   "ladder_events": 0,
+   "failed_requests": 0,
+   "first_error": null,
+   "first_error_phase": null,
+   "first_error_log": null
+  },
+  {
+   "target_tokens": 6000,
+   "real_prompt_tokens": 5880,
+   "ok": true,
+   "output_chars": 57,
+   "seconds": 17.6,
+   "placement_after": "model_parallel:balanced",
+   "peak_gpu_used_gib": 7.0,
+   "ladder_events": 0,
+   "failed_requests": 0,
+   "first_error": null,
+   "first_error_phase": null,
+   "first_error_log": null
+  },
+  {
+   "target_tokens": 8000,
+   "real_prompt_tokens": 7880,
+   "ok": true,
+   "output_chars": 56,
+   "seconds": 24.5,
+   "placement_after": "model_parallel:balanced",
+   "peak_gpu_used_gib": 11.0,
+   "ladder_events": 0,
+   "failed_requests": 0,
+   "first_error": null,
+   "first_error_phase": null,
+   "first_error_log": null
+  },
+  {
+   "target_tokens": 10000,
+   "real_prompt_tokens": 9880,
+   "ok": false,
+   "output_chars": 0,
+   "seconds": 24.4,
+   "placement_after": "model",
+   "peak_gpu_used_gib": 14.28,
+   "ladder_events": 2,
+   "failed_requests": 1,
+   "first_error": "out of memory with every strategy ('model',); attempts: [",
+   "first_error_phase": "generate",
+   "first_error_log": "workspace/artifacts/serving_logs/20261215-174549_generate_oom_0.log"
+  }
+ ],
+ "events": [
+  {
+   "t": "17:45:49",
+   "kind": "oom",
+   "phase": "generate",
+   "head": "out of memory with every strategy ('model',); attempts: [",
+   "gpu_used_gib": [
+    0.15,
+    0.15
+   ],
+   "log": "workspace/artifacts/serving_logs/20261215-174549_generate_oom_0.log"
+  },
+  {
+   "t": "17:46:01",
+   "kind": "oom",
+   "phase": "single",
+   "head": "out of memory with every strategy ('model',); attempts: [",
+   "gpu_used_gib": [
+    0.15,
+    0.15
+   ],
+   "log": "workspace/artifacts/serving_logs/20261215-174601_single_oom_1.log"
+  }
+ ],
+ "failed": [
+  {
+   "sha": "b4c0e4224c",
+   "chars": 46962,
+   "key": "probe10000"
+  }
+ ],
+ "strategies_after": [
+  "model"
+ ],
+ "quantization": "bnb-nf4-4bit / fp16-compute",
+ "max_new_tokens": 768,
+ "offload_enabled": false
+}

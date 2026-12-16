@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/kaggle/working/buster_lib/utils/serving.py", line 199, in generate
+    return self._be.generate(reqs)
+           ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/kaggle/working/buster_lib/utils/llm.py", line 262, in generate
+    for i, r in zip(ids, self._run_batch_safe(texts, ids)):
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/kaggle/working/buster_lib/utils/llm.py", line 243, in _run_batch_safe
+    raise RuntimeError(f"CUDA OOM on a SINGLE prompt of {n_tok} tokens with {self.spec.key} "
+                       f"({'4-bit' if self.spec.quant4 else self.dtype}, {self.placement}). Options: lower max_new_tokens or "
+                       f"max_input_tokens, raise the VRAM reserve, use 4-bit, or CPU-offload.")
+RuntimeError: CUDA OOM on a SINGLE prompt of 9880 tokens with qwen2.5-3b (4-bit, model_parallel:balanced). Options: lower max_new_tokens or max_input_tokens, raise the VRAM reserve, use 4-bit, or CPU-offload.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/ipykernel_23/2165909446.py", line 113, in _singles
+    out[i] = main.generate([reqs[i]])[0]; self.n_single += 1; continue
+             ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/buster_lib/utils/serving.py", line 203, in generate
+    self._record_failure("generate", e, time.time() - t0)          # re-raises unless OOM with a strategy left
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/buster_lib/utils/serving.py", line 176, in _record_failure
+    raise RuntimeError(f"out of memory with every strategy {self.strategies}; attempts: {json.dumps(self.attempts, indent=1)}") from e
+RuntimeError: out of memory with every strategy ('model',); attempts: [
+ {
+  "strategy": "model",
+  "phase": "load",
+  "ok": true,
+  "seconds": 6.7
+ },
+ {
+  "strategy": "model",
+  "phase": "generate",
+  "ok": false,
+  "kind": "oom",
+  "seconds": 1.9,
+  "head": "CUDA OOM on a SINGLE prompt of 9880 tokens with qwen2.5-3b (4-bit, model_parallel:balanced). Options: lower max_new_tokens or max_input_tokens, raise the VRAM reserve, use 4-bit, or CPU-offload.",
+  "log": "workspace/artifacts/serving_logs/20261215-174559_model_generate_oom.log"
+ }
+]
