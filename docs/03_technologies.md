@@ -47,7 +47,7 @@ The key design idea: **GPU work produces prediction files once; everything else 
 | **Datasets / Hugging Face Hub** | downloads datasets and model files | getting `expertai/BUSTER` and model weights (needs `HF_TOKEN`) |
 | **Accelerate** | helper that Transformers calls to place a big model across GPUs | splitting 7B/14B over both GPUs ("model parallel", `device_map="balanced"`) |
 | **bitsandbytes** | stores model weights in 8 or 4 bits | 7B/14B in NF4 (1.1); the precision ladder int8 / NF4 / FP4 (1.1a) |
-| **PEFT** | parameter-efficient fine-tuning (LoRA) | LoRA training of Qwen for 1.2 (written, not yet run on GPU) |
+| **PEFT** | parameter-efficient fine-tuning (LoRA) | LoRA training of Qwen for 1.2 (first GPU attempt 2026-12-15: smoke test passed, full run out of memory on an old code snapshot, no result) |
 | **vLLM** | a fast LLM serving engine with batching and *prefix caching* (re-uses the shared start of prompts) | 1.3 vLLM arms; **crashed at start-up**, no results |
 | **gliner** | the GLiNER package | candidate spans in 1.4 |
 | **NumPy / pandas** | arrays and tables | bootstrap counts, prediction files, results tables |
@@ -101,7 +101,7 @@ The key design idea: **GPU work produces prediction files once; everything else 
 
 - **Format A** (list of names and roles) + **label propagation** (copy to every occurrence).
 - **Format B** (label numbered candidate spans or say NONE).
-- **Format C** (rewrite the text with tags like `<BUY>Acme</BUY>`; no copying step). Planned for 1.2.
+- **Format C** (rewrite the text with tags like `<BUY>Acme</BUY>`; no copying step). Built for 1.2; on real documents it round-trips the gold labels perfectly (F1 1.000).
 
 ### Statistics
 
@@ -129,4 +129,6 @@ The key design idea: **GPU work produces prediction files once; everything else 
 | 5.1b | 2 T4 | Transformers data parallel, uncapped prompts |
 | 1.3 | 2 T4 | HF batching, vLLM (failed), cost model |
 | 4.1, 4.2 | none | NumPy / pandas bootstrap, BH, Kendall tau, deal metric |
-| 1.2 (planned) | 2 T4 | PEFT LoRA, PyTorch distributed, Format C |
+| 1.2 (attempted 2026-12-15, no result) | 2 T4 | PEFT LoRA, PyTorch distributed, Format C; Qwen2.5-1.5B |
+| 3.1 (run 2026-12-15) | 2 T4, model-parallel | bitsandbytes NF4 4-bit Qwen2.5-3B, Format B, GLiNER detector from 2.1 |
+| 3.3 (run 2026-12-16) | 2 T4, data-parallel | fp16 Qwen2.5-3B, two-pass prompts (deal tuple, then tagging) |

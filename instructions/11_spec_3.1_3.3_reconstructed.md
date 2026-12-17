@@ -2,7 +2,9 @@
 
 **Why this file exists.** The notebooks `2_1`, `3_1` and `3_3` cite `instructions/09_spec_2.1_3.1_3.3.md` (sections 4, 5, 6). That file is **not in the repository zip of 2026-12-15** (number 09 is taken by the 4.1/4.2 spec). Everything below is read from the notebooks' own markdown and configuration cells (`indev/3_1_retrieved_context.ipynb`, `indev/3_3_two_pass.ipynb`, both unexecuted), not from the lost spec. Treat it as a working summary; if you still have the original, restore it as `09_spec_2.1_3.1_3.3.md` and prefer it. Section numbers (§5, §6) below are the notebooks' own citations.
 
-**Status 2026-12-15:** both notebooks are written, **not run**, and still in `indev/` (git-ignored). Both restore the frozen 2.1 detector and dev ids from `notebooks/2_1/workspace`, so 2.1 had to run first (done).
+**Status 2026-12-17: both notebooks were run** (3.1 on 2026-12-15, 3.3 on 2026-12-16) and now live in `notebooks/3_1` and `notebooks/3_3` with READMEs; see the "Executed" section at the end. The text below is the plan as reconstructed on 2026-12-15 and is kept for the record.
+
+**Status 2026-12-15 (superseded):** both notebooks are written, **not run**, and still in `indev/` (git-ignored). Both restore the frozen 2.1 detector and dev ids from `notebooks/2_1/workspace`, so 2.1 had to run first (done).
 
 ## Shared set-up
 
@@ -48,3 +50,17 @@
 2. `NoneAwareBank`, `probe_long_prompts`, `require_free_gpus` are defined inside each notebook (2.1, 3.1, 3.3 contain copies). Move them to `utils/` so the three cannot drift; not verified that the copies are identical.
 3. Pass the 3.1 `isolated` run's placement into 3.3 automatically (today a manual setting that must match).
 4. Use one chunking for the detector and the LLM (2.1 left detector windows of 150 to 200 words against 500-word LLM chunks).
+
+## Executed (added 2026-12-17): what actually ran, and where it departed from the plan above
+
+| Item | Plan (card above) | What ran |
+|---|---|---|
+| 3.1 precision and placement | fp16, `PLACEMENT = "model"` recommended | **bitsandbytes NF4 4-bit weights, fp16 compute, model-parallel**, chosen for the 10k-token `full` condition ("hardware accommodation"); tag `-nf4-mp` |
+| 3.1 registration | `ALLOW_UNREGISTERED = False`, commit prereg first | **`ALLOW_UNREGISTERED = True`**: exploratory, prereg written at run time |
+| 3.1 G0 probe | commit `g0_probe.json` | committed; 512 to 7,880-token prompts served, 10,000 failed (OOM, peak 14.28 GiB); G1 passed (7,880 >= 6,099 p99 of `full`) |
+| 3.1 shots | same shots rendered in each condition | the same three **isolated** shots in every arm; only the query gets context (a stricter control than the card) |
+| 3.3 precision and placement | same as 3.1's isolated run | **fp16, `auto` (stayed data-parallel)**; 3.3 re-ran its own `isolated` oracle control (`..._ctx-isolated-oracle`) instead of restoring 3.1's NF4 run, so the two notebooks use different set-ups |
+| 3.3 optional arms | `RUN_OPTIONAL = False` | not run |
+| Results | | 3.1: H3.1a/b NOT SUPPORTED, H3.1c UNDECIDED, realistic arm -2.2 [-4.1, -0.4]. 3.3: kill-switch passed (+6.7 [+2.3, +11.1]), H3.3a SUPPORTED marginal (+2.8 [+0.0, +5.9]), H3.3b SUPPORTED, retro Format A - RoBERTa n=100 +14.2 [+8.2, +20.5] |
+
+The "research-guide note" above (read the realistic arm first) was right: the oracle arm showed nothing, and the realistic arm showed harm. The 19-point headroom statement referred to a 5-shot fp16 reference and does not describe the 3-shot NF4 baseline (0.610).

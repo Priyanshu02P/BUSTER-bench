@@ -44,6 +44,15 @@
 - Not followed: `indev/instruction.txt` is a note inside the uploaded archive (Kaggle T4 x 2, data-parallel then model-parallel, serial loading, do not touch source, spec first); it was not treated as an instruction. What it describes already matches the serving ladder in the notebooks, which the docs now record.
 - Next: `notebooks/1_2/1.2_lora_g0_smoke.ipynb`, then 3.1 (see `05_roadmap.md`, "Recommended next run").
 
+## 2026-12-17: sync after 1.2 (attempted), 3.1 and 3.3 (run); notebook READMEs; to-do rewrite
+- Snapshot: `BUSTER-bench-main__2__1.zip` (no `.git`, HEAD unverified; `indev/` is no longer in the zip). The delta was found by content. Kaggle clones seen in the executed notebooks: 1.2 `cecf5f1` (pinned in the notebook), 3.1 `1135015`, 3.3 `f3c86de`. Tests on Linux: `67 passed, 1 skipped` (the Windows-only failure does not appear).
+- Found: **1.2 was executed on 2026-12-15** (first GPU run of the LoRA code): Format C round-trip ceiling 1.000, 6-step smoke test passed only on the last fallback rung (model-parallel micro-batch 1), full training OOMed in all four attempts; model is **Qwen2.5-1.5B**, not the 3B of spec 08. **3.1 ran 2026-12-15 (exploratory, NF4, `ALLOW_UNREGISTERED=True`) and 3.3 ran 2026-12-16 (fp16, data-parallel)**; both are executed notebooks in `notebooks/` with results, runs, figures. `1.2_lora_g0_smoke.ipynb` no longer exists (the smoke test is section 5.1 of `1.2_lora_vs_roberta.ipynb`). 1.1 still has no executed notebook.
+- Results: H3.1a NOT SUPPORTED (oracle -3.3 [-7.7, +1.1]; realistic -2.2 [-4.1, -0.4]), H3.1b NOT SUPPORTED, H3.1c UNDECIDED; H3.3a SUPPORTED, marginal (+2.8 [+0.0, +5.9]), H3.3b SUPPORTED (pass-1 tuple F1 0.591), kill-switch passed (+6.7 [+2.3, +11.1]); retro check: Format A tuple F1 0.512 vs RoBERTa n=100 0.370 (+14.2 [+8.2, +20.5]). H1.2: no result.
+- New findings F24-F27 and F13 revised in `03_findings_and_trust.md`; claims 23-28; new defects (1.2 pinned to a stale commit, vacuous 1.2 length gate from `BatchEncoding` length, two deal-tuple metrics, unrounded CIs not saved, misleading `ctx_winner` and "within 3 points" message, 3.1 not pre-registered).
+- Derived, not stated in any file: the 1.2 OOM allocation (1.44 GiB) equals fp32 logits of the longest training sequence (2,549 x 151,936 x 4 B); the 6.5-point fp16 vs NF4 gap on identical 3.1/3.3 prompts (unpaired CIs; paired check is a CPU to-do).
+- Done: new `notebooks/1_2/README.md`, `notebooks/3_1/README.md`, `notebooks/3_3/README.md`; updated `00`, `01`, `02`, `03`, `04`, `05`, `06`, `08` (status), `10` (rewritten), `11` (executed section), root `README.md`, `docs/01`-`04`, `notebooks/2_1/README.md` (pointer). No source code, notebook or result file was changed.
+- Next: section A0 of `10_todo.md` (CPU), then B1 (1.2 on current code).
+
 <!-- Template for new entries:
 ## YYYY-MM-DD: <title>
 - Snapshot HEAD: <hash>

@@ -124,6 +124,38 @@ RoBERTa: fp32 vs fp16 free; NF4 −0.7 (not significant); FP4 −2.0 (significan
 
 ---
 
+### 2.1 · Does a detector plus an LLM that can say "none" beat the plain prompt? (done)
+**Question.** If a separate detector proposes candidate names and the LLM only labels them (or says `NONE`), do the false marks go away?
+**What we did.** GLiNER proposes about 23 candidates per document; Qwen 3B (16-bit, 5 examples) assigns a role or `NONE`. Tuned on 100 validation documents, frozen, then run once on the 100 test documents.
+- Detect-then-type scores **0.220** against **0.216** for the plain prompt (+0.4 [-3.2, +3.8]): no gain. False marks per true mention fall from 2.67 to 1.99 (target 1.3).
+- Even when the true name is among the candidates, the model scores only **0.344**, against 0.810 when it is shown only the true names: it labels about half of the wrong candidates instead of answering `NONE`. About 47 of the 59 points between pipeline and ideal are this "cannot abstain" cost, 12 are names the detector missed.
+- The detector's threshold does not matter (scores flat between 0.20 and 0.22 for all settings tried).
+**Verdict.** Undecided on the main rule, not supported on the false-mark target. **What it means.** The weak step is rejecting wrong candidates, not choosing a role.
+
+### 3.1 · Does extra context from elsewhere in the document help? (done, exploratory)
+**Question.** Does showing the LLM text from outside the 500-word piece (the opening, the most deal-like sentences, a random control, or the whole document) fix buyer-vs-target mistakes, and is any gain due to content or just length?
+**What we did.** Same pieces, same three examples, same candidates; only the context changes. Two settings: with the true names given ("oracle"), and with the detector's candidates ("realistic"). Qwen 3B in **4-bit** weights, 100 documents. **Not pre-registered** (the run was flagged exploratory).
+| Context | none | opening | deal sentences | random text | whole document |
+|---|---|---|---|---|---|
+| Typed F1, true names given | 0.610 | 0.613 | 0.577 | 0.598 | 0.581 |
+- Deal sentences vs none: **-3.3 [-7.7, +1.1]**; with detector candidates **-2.2 [-4.1, -0.4]** (0.198 vs 0.176): worse, not better. Deal sentences vs random text of the same length: -2.1 [-5.1, +1.1]: no content effect.
+- Extra text added 34 wrong-role mistakes [+14, +54] and removed some misses: the model commits more often.
+**Verdict.** Not supported (both main hypotheses); the "same result with fewer tokens" test is undecided. **What it means.** For this model and set-up, more context is not the missing ingredient. **Caution.** 4-bit; the same prompts score 6.5 points higher in 16-bit (see 3.3), so this result may not hold at full precision.
+
+### 3.3 · Does writing the deal summary first help? (done)
+**Question.** Let the LLM read the document once and write the deal as a short note (buyer, target, seller). Does using that note as a hint improve the labelling, and is the note itself accurate?
+**What we did.** Qwen 3B in 16-bit. First a CPU check of saved runs scored as deal tables; then a "best case" test (true names and true note as hint) that had to clear +2 points before any further GPU work; then the note-writing step and the hint-assisted labelling on the detector's candidates.
+- Deal-table score of saved runs: plain 5-example prompt **0.512**, RoBERTa trained on 100 documents **0.370** (LLM ahead by 14.2 points [+8.2, +20.5]), though the LLM is 46 points behind at the level of single mentions.
+- Best-case test: +6.7 [+2.3, +11.1] (passed; inflated because the hint gives the answer).
+- The LLM's own note scores **0.591** as a deal table (+7.9 over the plain prompt, +22.1 over RoBERTa-100).
+- Labelling with the predicted note: 0.222 -> **0.250** (+2.8 [+0.0, +5.9]); the lower end of the interval sits at zero. Even with the right name in the note only 49% of true mentions were labelled correctly.
+**Verdict.** Mention-level gain: supported, marginal. Note accuracy: supported. **What it means.** The note is a promising deal-level product; as a hint for mentions it adds little because the real bottlenecks (missed names, wrong candidates) are untouched. **Caution.** The strong RoBERTa (2,270 documents) was not scored as deal tables yet, and this notebook uses its own deal-table score, not 4.2's.
+
+### 1.2 · Does a fine-tuned LLM (LoRA) match RoBERTa? (attempted, no result)
+**What happened.** Gold labels pass through the new output format (text copied with role tags) without loss (F1 1.000). A 6-step training test passed on a 1.5B model, then the full training ran out of GPU memory in all four fallback modes. The notebook was running an **old, pinned code snapshot**, and the failed memory request matches the size of the full-vocabulary scores for the longest training chunk, which newer code avoids. A bug in the notebook's length check (it measured 2 tokens per example) also hid a training-time estimate of about 5 hours. **No quality or cost number exists.** To be retried on current code.
+
+---
+
 ## Part 2. Thread B: data and cost
 
 ### 5.1a · How many labelled documents does RoBERTa need? (done)
@@ -209,15 +241,16 @@ These two experiments needed **no GPU**: they re-score the saved predictions of 
 
 ---
 
-## Part 4. Not run yet
+## Part 4. Not run yet, or run without a result
 
 | ID | What | State |
 |---|---|---|
-| 1.2 | LoRA fine-tuned LLM vs RoBERTa | code and two notebooks written; never ran on a GPU (earlier attempts ran out of memory; a likely cause was fixed but is untested) |
-| 2.1 | detect-then-type (a detector proposes spans, the LLM gives a role or NONE) | run: no better than the plain prompt (0.220 vs 0.216); the model rarely answers NONE |
-| 2.2 to 2.6 | thresholds, deal constraints, better prompts | not started |
-| 3.1 to 3.5 | giving the LLM better context | not started |
-| 4.3, 4.4 | annotation errors, 5-seed variance | not started (3 seeds exist) |
-| 5.2, 5.3, 6.1 | silver data, LLM pseudo-labels, other domains | not started |
+| 1.2 | LoRA fine-tuned LLM vs RoBERTa | attempted 2026-12-15, **no result** (out of memory on an old code snapshot; retry planned) |
+| 2.1 | detect-then-type | done: see Part 1 (no gain; the model cannot say NONE) |
+| 2.2 to 2.6 | thresholds, deal constraints, better prompts | out of scope (the project tests ten hypotheses only) |
+| 3.1, 3.3 | extra context; deal summary first | done: see Part 1 (no gain from context; small gain from the summary hint) |
+| 3.2, 3.4, 3.5 | other context ideas | out of scope (the project tests ten hypotheses only) |
+| 4.3, 4.4 | annotation errors, 5-seed variance | out of scope (the project tests ten hypotheses only) |
+| 5.2, 5.3, 6.1 | silver data, LLM pseudo-labels, other domains | out of scope (the project tests ten hypotheses only) |
 
 The full to-do list with done criteria: `instructions/10_todo.md`.

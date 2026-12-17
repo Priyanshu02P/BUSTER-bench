@@ -1,6 +1,6 @@
 # 1 · Research summary: the big picture
 
-*Written 2026-12-03, at repo HEAD `a274ca0`, for someone new to the project. Numbers come from the committed results files. Where something is a plan or a guess, it says so.*
+*Written 2026-12-03, at repo HEAD `a274ca0`; updated 2026-12-17 for the 2.1, 3.1, 3.3 results and the 1.2 attempt (zip without `.git`), for someone new to the project. Numbers come from the committed results files. Where something is a plan or a guess, it says so.*
 
 ---
 
@@ -25,7 +25,7 @@ That leaves several open questions, which are the gaps this project goes after:
 
 ## 3. The three threads and how the experiments connect
 
-Think of the work as three connected threads. Each experiment has an ID (like 1.4) that comes from the project's list of 23 planned hypotheses.
+Think of the work as three connected threads. Each experiment has an ID (like 1.4) that comes from the project's list of 23 planned hypotheses; **only ten of them are being tested** (1.2, 1.1, 2.1, 3.1, 4.2, 1.4, 3.3, 4.1, 5.1, 1.3).
 
 ```
  THREAD A: Why does the LLM lose?          THREAD B: When and at what cost?
@@ -38,6 +38,12 @@ Think of the work as three connected threads. Each experiment has an ID (like 1.
          v                     |              |
  1.1a precision control        |              v
        (explains confound #2)  |           1.3   serving cost
+         |                     |
+         v                     |
+ 2.1  detector + LLM "role or NONE"          (no gain)
+ 3.1  extra context for the LLM              (no gain)
+ 3.3  deal tuple first, then tag             (small gain)
+ 1.2  LoRA-tuned LLM                         (attempted, no result)
                                |
                                v
              THREAD C: Are we scoring fairly?
@@ -55,6 +61,10 @@ Think of the work as three connected threads. Each experiment has an ID (like 1.
 5. **1.3 (cost)** reused 5.1b's run as its baseline and asked whether better serving shrinks the cost gap. Batching halved the cost but the gap stays huge (928x). The faster serving engine (vLLM) crashed at start-up, so that part is untested.
 6. **4.1 (scoring fairness)** followed directly from 1.4: if copying labels hurts under the strict score, a looser score that ignores repeats should be kinder to LLMs. It is: 20 pairs of systems swap places beyond chance when the score type changes, and 18 of those 20 are an LLM against a small RoBERTa model.
 7. **4.2 (deal-level score)** asked what a real user needs: one correct table per document (buyer, target, seller). It found that this score mostly agrees with the loose `unique` score from 4.1, so it adds less new information than hoped.
+8. **2.1 (detector first)** tried to cure the false marks: a separate tool proposes candidate names and the LLM only says which role each has, or `NONE`. Result: no better than the plain prompt (0.220 vs 0.216). The LLM almost never says `NONE`: with the right answer among about 25 candidates it still scores only 0.344, against 0.810 when it is shown only the right spans.
+9. **3.1 (more context)** tested whether giving the LLM extra text from elsewhere in the document (the opening, the most deal-like sentences, or the whole document) helps it decide buyer vs target. It did not: scores stayed within about 3 points of no extra text, and with real detected spans the extra text made things 2.2 points worse. Text picked for being deal-relevant did no better than random text of the same length. (One quantised 3B model; exploratory.)
+10. **3.3 (deal summary first)** let the LLM read the document once and write "buyer / target / seller" as a short note, then used the note as a hint when labelling. The hint helped a little (+2.8 points, borderline). But the note itself, scored as a deal table, is good: 0.591, against 0.512 for the plain prompt and 0.370 for RoBERTa trained on 100 documents. The 2,270-document RoBERTa has not been scored this way yet, so this is not yet a win over the encoder.
+11. **1.2 (fine-tuned LLM)** was tried on 2026-12-15 and produced no result: a short test passed, the full training ran out of GPU memory, and the notebook was running an old version of the code. It will be retried on the current code.
 
 ## 4. What we can say right now (the story so far)
 
@@ -69,13 +79,17 @@ Think of the work as three connected threads. Each experiment has an ID (like 1.
 | 7 | Batched serving only cuts the LLM's cost by **1.8x**; it stays about 900x the encoder's cost | Medium (one timing run, vLLM untested) |
 | 8 | **The scoring rule decides who wins** between LLMs and small RoBERTa models | Strong for these systems |
 | 9 | A deal-level score **mostly repeats** the loose `unique` score | Medium (manual checks not done yet) |
+| 10 | An LLM that can pick candidates but not reject wrong ones ("cannot say NONE") is the main remaining weakness; a better detector or extra context does not fix it | Medium (one 3B model, 100 documents) |
+| 11 | **Serving set-up changes the score**: identical prompts give 0.675 (16-bit, two GPUs in parallel) and 0.610 (4-bit, model split) | Medium (two unpaired intervals) |
+| 12 | As a **deal table** an LLM outperforms an encoder trained on 100 documents (0.51 vs 0.37), and a one-call summary gets 0.59 | Weak to medium (the full-data encoder was not scored this way) |
 
 ## 5. What is still missing before a paper
 
 - **A fair size comparison (redo 1.1).** Same number precision for every size, full 5-example prompts.
-- **A fine-tuned LLM (1.2, LoRA).** Code exists but has never run on a GPU. Without it, a reviewer can say "you compared a trained model with an untrained one".
+- **A fine-tuned LLM (1.2, LoRA).** The first GPU attempt (2026-12-15) produced no result: the full training ran out of memory on an old code snapshot. Without a result, a reviewer can say "you compared a trained model with an untrained one".
 - **The 10- and 20-example prompt levels (5.1b).** Needed to say whether the LLM stops improving.
 - **vLLM cost numbers (1.3).** Needed before claiming anything about modern serving.
+- **The encoder at deal level.** Score the 2,270-document RoBERTa as deal tables, so the 3.3 comparison is against the strong encoder.
 - **The manual checks in 4.2** (alias spot check, human preference rating).
 - **Results on the full test set for LLMs.** Every LLM number is on 100 documents, where the uncertainty is about ±3 points.
 

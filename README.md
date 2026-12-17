@@ -13,6 +13,8 @@ Experiments on **entity-role extraction from M&A press releases** (the BUSTER be
 
 ## Experiments
 
+**Scope.** Ten hypotheses are being tested, in priority order: 1.2, 1.1, 2.1, 3.1, 4.2, 1.4, 3.3, 4.1, 5.1, 1.3 (1.1a belongs to 1.1; 5.1a and 5.1b are the two halves of 5.1). All ten have been attempted; the others of the 23 in the hypotheses document are out of scope.
+
 | ID | Question | Status | Headline result | Document |
 |---|---|---|---|---|
 | **1.4** | Does the output format limit LLM extraction? | done | A perfect LLM is capped at 0.483 F1 by label propagation (expansion to unannotated occurrences, not role conflicts). A mention-level format does not help once spans must be detected (-3.5 points). | [`notebooks/1_4`](notebooks/1_4/README.md) |
@@ -24,8 +26,11 @@ Experiments on **entity-role extraction from M&A press releases** (the BUSTER be
 | **4.1** | Does the scoring protocol change which system ranks higher? | done (CPU re-scoring of saved runs) | **Yes.** 20 of 165 pair contrasts in an 11-system panel reverse order beyond noise (BH q = 0.05); 19 of the 20 involve `unique`, and 18 are an LLM (16 Format A, 2 Format B) vs small-data RoBERTa. Kendall tau-b exact vs unique 0.64 [0.45, 0.75]; negative controls clean. | [`notebooks/4_1`](notebooks/4_1/README.md) |
 | **4.2** | Does a deal-level metric rank systems differently? | done, partial (G1 spot check and human study H4.2c not filled) | D1 slot F1 reverses 9 pairs against typed exact and 2 against typed unique; D1 tracks `unique` closely (tau-b 0.89) and exact much less (0.60). Strict deal tuple (D2): 0.02 to 0.33 per system. | [`notebooks/4_2`](notebooks/4_2/README.md) |
 | **2.1** | Does a tuned detector plus an LLM role classifier with NONE beat Format A? | done (run 2026-12-03) | **No gain.** Frozen arm 0.220 vs Format A 0.216 typed F1 (+0.4 points, CI [-3.2, +3.8]: undecided); spurious per gold mention 1.99 vs 2.67, target 1.3 missed. With every gold span among ~25 candidates the model still scores only 0.344 (gold spans alone 0.810): it labels half the distractors instead of answering NONE. Detector threshold grid is flat (span-F1 0.20 to 0.22). | [`notebooks/2_1`](notebooks/2_1/README.md) |
+| **3.1** | Does text from outside the chunk (lead, retrieved deal sentences, full document) fix the role? | done, **exploratory** (run 2026-12-15; not pre-registered; NF4 3B) | **No.** Oracle spans: retrieved - isolated -3.3 points [-7.7, +1.1]; realistic pipeline: **-2.2 [-4.1, -0.4]** (context hurts). Retrieved is no better than a length-matched random control (-2.1 [-5.1, +1.1]). Retrieved context raises wrong-role errors by 34. | [`notebooks/3_1`](notebooks/3_1/README.md) |
+| **3.3** | Does writing the deal tuple first (pass 1) and tagging with it as a hint (pass 2) help? | done (run 2026-12-16) | **Marginal at mention level** (typed F1 0.222 -> 0.250, +2.8 [+0.0, +5.9]; oracle bound +6.7). **Strong at deal level:** pass-1 tuple F1 0.591 vs Format A 0.512 vs RoBERTa trained on 100 documents 0.370 (full-data RoBERTa not yet scored this way). | [`notebooks/3_3`](notebooks/3_3/README.md) |
+| **1.2** | Does a LoRA-tuned LLM match RoBERTa? | **attempted 2026-12-15, no result** | Output Format C round-trips gold labels at 1.000. A 6-step smoke test of Qwen2.5-1.5B passed; full training ran out of memory in all four attempts, on a pinned old code snapshot. To be rerun on current code. | [`notebooks/1_2`](notebooks/1_2/README.md) |
 
-**Open work is tracked in [`instructions/10_todo.md`](instructions/10_todo.md)** (manual steps, re-runs such as the 1.1 redo, code fixes). Not run: 1.2 (LoRA notebooks in `notebooks/1_2` are unexecuted sources); 3.1 and 3.3 are written and sit unexecuted in `indev/` (card: [`instructions/11_spec_3.1_3.3_reconstructed.md`](instructions/11_spec_3.1_3.3_reconstructed.md)). Recommended next run: `notebooks/1_2/1.2_lora_g0_smoke.ipynb`, then 3.1 (see [`instructions/05_roadmap.md`](instructions/05_roadmap.md)). To finish 4.2: fill `notebooks/4_2/workspace/artifacts/4.2_g1_merge_spotcheck.csv` and `4.2c_answers.csv`, then re-run `notebooks/4_2/4.2_deal_metric.ipynb`. To finish 5.1b: find and fix the 10-shot failure, run 10 and 20 shots, make the saturation check return "undecided" on an incomplete grid.
+**Open work is tracked in [`instructions/10_todo.md`](instructions/10_todo.md)** (CPU re-scoring and notebook fixes, re-runs such as the 1.2 retry and the 1.1 redo, code fixes, manual steps). Not finished: 1.2 (no result yet; unpin the old code snapshot, fix the notebook's length statistics, rerun), 1.1 redo, 1.3 vLLM arms, 5.1b 10/20 shots. Recommended next steps: the CPU items of section A0 of the to-do list (score full-data RoBERTa at deal level, paired fp16-vs-NF4 check, 2.1 error anatomy), then the 1.2 rerun (see [`instructions/05_roadmap.md`](instructions/05_roadmap.md)). The 3.1/3.3 design card is [`instructions/11_spec_3.1_3.3_reconstructed.md`](instructions/11_spec_3.1_3.3_reconstructed.md). To finish 4.2: fill `notebooks/4_2/workspace/artifacts/4.2_g1_merge_spotcheck.csv` and `4.2c_answers.csv`, then re-run `notebooks/4_2/4.2_deal_metric.ipynb`. To finish 5.1b: find and fix the 10-shot failure, run 10 and 20 shots, make the saturation check return "undecided" on an incomplete grid.
 
 ## What we know so far, and how far to trust it
 
@@ -41,6 +46,9 @@ Experiments on **entity-role extraction from M&A press releases** (the BUSTER be
 10. **The protocol decides the LLM-vs-encoder order (4.1).** Under `unique` (sets of normalised strings per document and role) Format A's copy-to-every-occurrence step is free, and Format A LLMs move up: Qwen 14B NF4 scores 0.246 exact but 0.532 unique, against 0.315 and 0.335 for RoBERTa trained on 100 documents. Within one family the protocols agree (RoBERTa sizes x seeds, full fold: tau-b 0.91 to 0.97). The panel holds only RoBERTa at 50, 100 and 250 documents (inclusion rule: typed F1 0.10 to 0.50), so this says nothing about full-data RoBERTa.
 11. **A deal-level score mostly repeats `unique` (4.2).** D1 (slot F1 over buyer, target, seller, with alias merging) ranks systems like typed unique (tau-b 0.89) and unlike typed exact (0.60); only 2 pairs reverse against unique. The strict tuple (D2) is low for everyone (best 0.33, Qwen 14B). A perfect Format A LLM scores 0.483 exact but 0.994 D1: the propagation ceiling of 1.4 is an exact-protocol effect.
 12. **The LLM does not abstain (2.1).** Detect-then-type scores like Format A (0.220 vs 0.216). Giving the model the gold span among about 25 detector candidates with NONE-aware shots gives 0.344, against 0.810 with the gold spans alone: 46.6 of the 59 points between pipeline and oracle are lost to labelling wrong candidates instead of saying NONE, 12.4 to missed spans. One 3B model, 100 documents, a primary contrast that mixes serving placements; some "distractors" may be true but unannotated mentions.
+13. **Extra context did not help the 3B labeller (3.1, exploratory).** Lead, retrieved, random and full-document context all score within about 3 points of no context with gold spans (0.58 to 0.61), and with detector spans retrieved context is 2.2 points *worse* (CI [-4.1, -0.4]). Retrieved context behaves like random text of the same length. One NF4 3B model and an untuned retriever: "no gain in this set-up", not "context never helps".
+14. **Serving configuration moves F1 as much as the effects we test.** The same prompts score 0.675 (fp16, data-parallel) and 0.610 (NF4, model-parallel) in 3.3 and 3.1, with parse failures doubling under NF4. Compare numbers only within one serving configuration and label it in every table (extends finding 4).
+15. **At deal level the picture changes (3.3).** Scored as buyer/target/seller tuples, a Format A LLM (0.512) is 14 points ahead of RoBERTa trained on 100 documents (0.370), and a one-call "pass 1" reaches 0.591. Whether this survives the 2,270-document RoBERTa is the open question; it was not scored at tuple level. The hint from a predicted tuple adds only +2.8 points [+0.0, +5.9] to mention-level F1.
 
 ## Repository layout
 
@@ -51,7 +59,7 @@ utils/                     the helper package (imported as buster_lib.utils): co
 notebooks/<id>/            a finished experiment: executed notebook, README.md (hypothesis document), workspace/
 notebooks/<id>/workspace/  prereg/ (committed BEFORE the run) · runs/<run_id>/ (predictions.csv, meta.json, raw_outputs.jsonl)
                            results/ · figures/ · decisions/ · artifacts/
-indev/                     git-ignored: notebooks not yet run, and unexecuted sources of finished ones (see indev/README.md)
+indev/                     git-ignored (not in the 2026-12-17 zip): stale unexecuted sources; the notebooks/ copies are canonical
 ```
 
 ## Conventions
@@ -66,7 +74,7 @@ indev/                     git-ignored: notebooks not yet run, and unexecuted so
 
 ```bash
 pip install -r requirements.txt
-pytest utils                       # 68 tests (2026-12-03: 66 pass, 1 skip, 1 known Windows failure in test_lora.py)
+pytest utils                       # 68 tests (2026-12-17 Linux: 67 pass, 1 skip; on Windows 1 known failure in test_lora.py)
 BUSTER_DRY_RUN=1 jupyter lab       # rehearse any notebook on CPU
 ```
 

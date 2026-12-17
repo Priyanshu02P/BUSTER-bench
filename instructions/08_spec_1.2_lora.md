@@ -1,6 +1,8 @@
 # 08 · Spec: hypothesis 1.2, LoRA-tuned LLM vs RoBERTa
 
-**Status:** DRAFT design, not yet pre-registered. Becomes `notebooks/1_2/workspace/prereg/1.2.md` once gate G0 passes and the open decisions in section 11 are closed. Written against repo HEAD `a5e7890` ("Revert 'fix: OOM peft patches'"); the other `instructions/` files describe the older snapshot `3fb4957`.
+**Status update 2026-12-17:** the first GPU attempt ran on 2026-12-15 (`notebooks/1_2`), with **Qwen2.5-1.5B** instead of this spec's 3B, **on a pinned old snapshot** (`cecf5f1`); gate G1 (Format C round trip) passed at 1.000, gate G0 passed only on the 96-chunk smoke set (longest 1,835 tokens) and the full run OOMed in all four attempts at 2,549 tokens (1.44 GiB = fp32 logits of that sequence). No H1.2 result. Section 2.2's memory arithmetic was for 3B and is not a prediction for the 1.5B run; the observed probe peak at 1,835 tokens was 11.2 GiB on GPU 0 (old loss path). Details and next steps: `notebooks/1_2/README.md`, `10_todo.md` B1.
+
+**Original status:** DRAFT design, not yet pre-registered. Becomes `notebooks/1_2/workspace/prereg/1.2.md` once gate G0 passes and the open decisions in section 11 are closed. Written against repo HEAD `a5e7890` ("Revert 'fix: OOM peft patches'"); the other `instructions/` files describe the older snapshot `3fb4957`.
 **Tags:** `[M]` measured (a file or log says so) · `[D]` derived (my arithmetic, not run) · `[P]` proposed.
 
 ## 0. Answer first

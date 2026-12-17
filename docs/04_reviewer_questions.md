@@ -1,6 +1,6 @@
 # 4 · Reviewer questions and our answers
 
-*Status of the evidence: repository HEAD `a274ca0`, 2026-12-03. Answers are written to be given directly to a reviewer, in a rebuttal or in a live discussion. Each answer gives the short reply first, then the evidence and where to find it, then any limitation we accept. Numbers are typed exact micro-F1 unless stated; "points" means hundredths of F1 (0.035 = 3.5 points).*
+*Status of the evidence: repository HEAD `a274ca0`, 2026-12-03, extended 2026-12-17 with D16 to D19 and revised B1, D14 (zip without `.git`; HEAD unverified). Answers are written to be given directly to a reviewer, in a rebuttal or in a live discussion. Each answer gives the short reply first, then the evidence and where to find it, then any limitation we accept. Numbers are typed exact micro-F1 unless stated; "points" means hundredths of F1 (0.035 = 3.5 points).*
 
 *Your private preparation notes (how strong each answer is, phrases to avoid, what to fix first) are in [`05_review_prep_notes.md`](05_review_prep_notes.md). Do not share that file.*
 
@@ -19,7 +19,7 @@
 | A6 | Why not use BUSTER's silver data? | Out of scope for this study; planned separately |
 | A7 | Are the gold labels reliable? | Taken as given; one known convention issue (repeated names) is measured explicitly |
 | **B. Fairness of the comparison** | | |
-| B1 | Trained encoder vs untrained LLM: is that fair? | It answers a different question; LoRA fine-tuning is in progress |
+| B1 | Trained encoder vs untrained LLM: is that fair? | It answers a different question; a LoRA attempt ran out of memory and is being redone |
 | B2 | Is the size result really about size? | No; we report the confound ourselves and claim only the gap |
 | B3 | Does your post-processing handicap the LLM? | Partly; we measured it (0.483 ceiling) and report a protocol without it |
 | B4 | Why only Qwen2.5? | Control over precision, prompts and serving on our hardware; claims limited to Qwen2.5 3B to 14B |
@@ -64,6 +64,10 @@
 | D13 | Is there a human evaluation? | Prepared (60 blind cases), not yet completed |
 | D14 | What do the quantisation results mean? | F1 barely moves but most answers change |
 | D15 | Is the 0.483 ceiling real or an annotation artefact? | It reflects how repeats were annotated; that is the point |
+| D16 | Does extra document context help the LLM? | Not in our test (-3.3 / -2.2 points); one 4-bit 3B model, exploratory |
+| D17 | Does a two-pass (summary first) approach help? | Barely for mentions (+2.8, borderline); the summary itself is accurate as a deal table |
+| D18 | Does a detector plus an LLM that can say NONE help? | No (+0.4); the model does not abstain |
+| D19 | Where is the fine-tuned LLM, and why did the run fail? | Out of memory on an old code snapshot; no result yet; retry planned |
 | **E. Reproducibility** | | |
 | E1 | Can the results be reproduced? | Yes from saved predictions on a CPU; GPU runs need two T4s |
 | E2 | Are runs deterministic? | Within one set-up yes; batch and precision changes alter outputs |
@@ -110,7 +114,7 @@
 ## B. Fairness of the comparison
 
 ### B1. You compare a fine-tuned encoder with a prompted, untuned LLM. Is that fair?
-**Answer.** The comparison answers a practical question that many teams face: use a few-shot LLM with no labelled data, or label some documents and train a small model? Our learning-curve experiment shows how much labelled data makes training worth it (between 50 and 100 documents here). We agree it does not answer whether a fine-tuned LLM would match the encoder. That arm (LoRA fine-tuning of Qwen2.5) is implemented but has not yet produced results, so in the current version we describe the study as "few-shot LLMs versus a fine-tuned encoder", not "LLMs versus encoders".
+**Answer.** The comparison answers a practical question that many teams face: use a few-shot LLM with no labelled data, or label some documents and train a small model? Our learning-curve experiment shows how much labelled data makes training worth it (between 50 and 100 documents here). We agree it does not answer whether a fine-tuned LLM would match the encoder. That arm (LoRA fine-tuning of Qwen2.5) was attempted on 2026-12-15 but has not produced results (the full training ran out of memory on an outdated code snapshot; a retry is planned), so in the current version we describe the study as "few-shot LLMs versus a fine-tuned encoder", not "LLMs versus encoders".
 
 ### B2. Is the model-size result really about model size?
 **Answer.** No, and we say so. In that experiment the 3B model ran in 16-bit while the 7B and 14B ran in 4-bit, and a prompt-length cap reduced most prompts to about 2 examples. We measured the precision effect separately: switching the 3B from 16-bit to 4-bit moved F1 by −0.5 points, comparable to the size steps themselves. We therefore claim only that **no size from 3B to 14B comes close to RoBERTa** (gaps of 43 to 46 points), not that F1 follows size.
@@ -247,10 +251,26 @@
 **Answer.** It is prepared and not yet completed: 60 blind cases where the deal metric and exact matching prefer different systems, with left/right order randomised and system names hidden, asking which deal table an analyst would rather use. Its decision rule is pre-registered.
 
 ### D14. What do the quantisation results mean in practice?
-**Answer.** F1 alone would suggest 8-bit and 4-bit models are nearly free (except FP4, −5.8 points for the 3B, −2.0 for RoBERTa), but most individual predictions change and 4-bit models produce longer, less well-formed output (parse failures up to 16%). Anyone comparing systems run at different precisions should report agreement, not only F1.
+**Answer.** F1 alone would suggest 8-bit and 4-bit models are nearly free (except FP4, −5.8 points for the 3B, −2.0 for RoBERTa), but most individual predictions change and 4-bit models produce longer, less well-formed output (parse failures up to 16%). Anyone comparing systems run at different precisions should report agreement, not only F1. The same holds for serving set-up: in two later experiments the identical prompts scored 0.675 (16-bit, two GPUs in parallel) and 0.610 (4-bit, model split over two GPUs), with unparsable output doubling in the 4-bit case, so we label the set-up next to every number.
 
 ### D15. Is the 0.483 ceiling a real limit or an annotation artefact?
 **Answer.** Both, and that is the point. It arises because the annotations do not mark every repeat of a name, while Format A labels every repeat. Under exact matching against these annotations, that pipeline cannot exceed 0.483, so LLM numbers under exact matching should be read against it. Under `unique` and deal-level scores the same pipeline reaches 0.99.
+
+### D16. Does giving the LLM more of the document help?
+**Answer.** Not in our test. We gave a 3B model the opening of the document, the most deal-like sentences, random sentences of the same length, or the whole document. With the true names supplied, scores stayed within about 3 points of no context (0.58 to 0.61); with the detector's candidates, deal sentences were 2.2 points worse (CI [-4.1, -0.4]). Deal-relevant text did no better than random text, so the effect is not about content. Limitations we accept: one 4-bit 3B model (the same prompts score 6.5 points higher in 16-bit), a simple keyword retriever, 100 documents, and the run was exploratory, not pre-registered.
+**Evidence.** `notebooks/3_1/README.md`.
+
+### D17. Does writing a deal summary first and using it as a hint help?
+**Answer.** Slightly, and not convincingly, for single mentions: +2.8 points [+0.0, +5.9] (0.222 to 0.250), with the lower end at zero. Detector misses and wrong candidates, which the hint cannot fix, dominate. The summary itself is useful: scored as a deal table it reaches 0.591, against 0.512 for the plain prompt and 0.370 for RoBERTa trained on 100 documents. We have not yet scored the 2,270-document RoBERTa the same way, so we do not claim the LLM beats the encoder at deal level.
+**Evidence.** `notebooks/3_3/README.md`.
+
+### D18. Does a detector plus an LLM that can answer "none" help?
+**Answer.** No. 0.220 against 0.216 for the plain prompt (+0.4 [-3.2, +3.8]). Even with the right name among the candidates the model labels about half the wrong ones instead of answering `NONE` (score 0.344 against 0.810 with only right names), so the weakness is abstention, not role choice. Some "wrong" candidates may be real companies the annotators did not mark; an error analysis of that is planned.
+**Evidence.** `notebooks/2_1/README.md`.
+
+### D19. Where is the fine-tuned LLM, and why did the run fail?
+**Answer.** We attempted LoRA fine-tuning of a 1.5B Qwen on 2026-12-15. Our output format (text copied with role tags) passes the gold labels through perfectly (F1 1.000), and a short training test ran, but the full training ran out of GPU memory. The notebook was running an outdated pinned snapshot of the code, and the failed memory request equals the size of the full-vocabulary scores for the longest training chunk, which the current code is written to avoid (this match is our inference, not yet confirmed on a GPU). We therefore make no claim about fine-tuned LLMs yet and will report the retry, with the model size stated.
+**Evidence.** `notebooks/1_2/README.md`.
 
 ---
 

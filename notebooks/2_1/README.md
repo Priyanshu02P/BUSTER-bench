@@ -55,7 +55,8 @@ Paired contrasts, points (95% CI): S3 - S0 **+0.4 [-3.2, +3.8]**; S3 - S2 +4.0 [
 - **Chunking is not shared.** The detector reads windows of 150 or 200 words (overlap 40); the LLM reads its usual 500-word chunks. The roadmap's "one shared chunking" item is therefore not done.
 - **Some "distractors" may be right.** A distractor is any detector candidate that does not match a gold span. Company mentions the annotators left unlabelled count as spurious, so S5's NONE rate and spurious count partly measure annotation convention, not model error (cf. the propagation question of 1.4 and hypothesis 4.3).
 - One 3B model, one deterministic run per arm, 5 shots. Parse failures reach 17% (S2) and 13% (S5); the cause of the 3x slower S2 and S5 runs was not investigated.
-- The G0 probe result (`g0_probe.json`) was not committed.
+- The G0 probe result (`g0_probe.json`) was not committed (3.1 later committed its own probe, `notebooks/3_1/workspace/artifacts/g0_probe.json`).
+- **Used by later experiments (2026-12-17 note):** 3.1 and 3.3 restored this folder's frozen detector (window 200, threshold 0.3) and dev ids. Their results bear on the open questions here: giving the model more context (3.1) did not reduce the abstention problem, and a predicted deal tuple as hint (3.3) removed only a few wrong-role errors (50 to 42) while spurious predictions stayed at about 870. The error anatomy suggested above is on `instructions/10_todo.md` (A0).
 
 ## Files
 

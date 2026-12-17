@@ -4,17 +4,18 @@
 
 | | Count |
 |---|---|
-| Experiment notebooks executed | **9**: 1.4, 5.1a, 1.1, 1.1a, 5.1b, 1.3, 4.1, 4.2, 2.1 |
-| Fully complete | 5 (1.4, 5.1a, 1.1, 4.1, 2.1) |
+| Experiment notebooks executed | **12**: 1.4, 5.1a, 1.1, 1.1a, 5.1b, 1.3, 4.1, 4.2, 2.1, **3.1, 3.3, 1.2 (attempt, no result)** |
+| Fully complete | 7 (1.4, 5.1a, 1.1, 4.1, 2.1, 3.1, 3.3) |
 | Partial | 4 (1.1a: RoBERTa int8 arm failed; 5.1b: 10- and 20-shot levels did not run; 1.3: both vLLM arms failed; 4.2: G1 spot check and H4.2c human rating not filled) |
-| Pre-registered hypotheses with a verdict | 1.4 (H1 supported, H2 **refuted**, H3 descriptive), 5.1a (H5.1a-1 supported), 1.1 (supported under the written rule, weakly), 1.1a (**not supported / mixed**), 5.1 (**undecided**), 1.3 (**not supported**, HF only), H4.1a (**supported**), H4.2a (**supported**, both lines; alias merge not yet spot-checked), H4.2c (not run), 2.1 (H2.1a **undecided**, H2.1b **not supported**, H2.1c descriptive) |
-| LLM runs (distinct) | 23: 3 (1.4: A, B-oracle, B-stage1) + 3 (1.1: 3B/7B/14B) + 4 (1.1a: 3B fp16 re-run, int8, NF4, FP4) + 4 (5.1b: 0/1/3/5-shot nocap) + 1 (1.3: `..._nocap_hf_batched`) + 8 (2.1: S2, S3, S5 on the FOLD 5 sample; 5 dev runs on 100 FOLD 4 documents; S0 and S4 are reused from 5.1b and 1.4). 4.1/4.2 made no new runs (CPU re-scoring) |
+| Failed | 1 (**1.2**: smoke test passed, full LoRA training OOM in all four attempts, no evaluation) |
+| Pre-registered hypotheses with a verdict | 1.4 (H1 supported, H2 **refuted**, H3 descriptive), 5.1a (H5.1a-1 supported), 1.1 (supported under the written rule, weakly), 1.1a (**not supported / mixed**), 5.1 (**undecided**), 1.3 (**not supported**, HF only), H4.1a (**supported**), H4.2a (**supported**, both lines; alias merge not yet spot-checked), H4.2c (not run), 2.1 (H2.1a **undecided**, H2.1b **not supported**, H2.1c descriptive), **3.1 (exploratory, not registered: H3.1a/b NOT SUPPORTED, H3.1c UNDECIDED), 3.3 (H3.3a SUPPORTED marginal, H3.3b SUPPORTED, H3.3c descriptive)**; 1.2 has no verdict |
+| LLM runs (distinct) | **34**: 3 (1.4: A, B-oracle, B-stage1) + 3 (1.1: 3B/7B/14B) + 4 (1.1a: 3B fp16 re-run, int8, NF4, FP4) + 4 (5.1b: 0/1/3/5-shot nocap) + 1 (1.3: `..._nocap_hf_batched`) + 8 (2.1: S2, S3, S5 on the FOLD 5 sample; 5 dev runs on 100 FOLD 4 documents; S0 and S4 are reused from 5.1b and 1.4) + **7 (3.1: five oracle conditions, two realistic, all NF4 model-parallel)** + **4 (3.3: fp16 `ctx-isolated-oracle`, `tuple-gold-oracle`, `t0-t30w200`, `tuple-pred-t30w200`)**; the pass-1 tuple outputs are a JSONL artifact, not a run. 4.1/4.2 made no new runs (CPU re-scoring). The distinct ids in the folders also include `t14`, precision and 1.3 variants of the same configurations (see F15). **1.2 produced a 6-step smoke adapter only, not an evaluated run** |
 | RoBERTa runs | 26: 21 (5.1a: 7 sizes x 3 seeds) + 5 (1.1a precision arms of seed 13: fp32, fp16, fp16-bs3, NF4, FP4) |
-| Failed runs | 2.1: the first data-parallel attempt crashed (`worker 0 failed`, traceback not kept) so every 2.1 LLM run is model-parallel; RoBERTa int8 (`cublasLt ran into an error!`, not investigated); 5.1b 10-shot (`RuntimeError: data-parallel worker 0 failed:`, traceback lost); 20-shot not attempted |
-| Hypotheses (of 23 in the hypotheses doc) addressed | 1.4, 1.1 (with caveats), 1.3 (HF only), 2.1 (undecided / not supported), 4.1, 4.2 (partial); 5.1 half-done (5.1a done, 5.1b partial); the other 16 not started (see `05_roadmap.md`) |
+| Failed runs | 2.1: the first data-parallel attempt crashed (`worker 0 failed`, traceback not kept) so every 2.1 LLM run is model-parallel; RoBERTa int8 (`cublasLt ran into an error!`, not investigated); 5.1b 10-shot (`RuntimeError: data-parallel worker 0 failed:`, traceback lost); 20-shot not attempted; **1.2: 3 of 4 smoke attempts and 4 of 4 full attempts OOM (tracebacks kept in `notebooks/1_2/workspace/artifacts/*/logs`); 3.1 G0: the 10,000-token probe OOMed (log kept)** |
+| Hypotheses in scope (10: 1.2, 1.1, 2.1, 3.1, 4.2, 1.4, 3.3, 4.1, 5.1, 1.3) | **all ten attempted**: 1.4, 1.1 (with caveats), 1.3 (HF only), 2.1 (undecided / not supported), 3.1 (not supported), 3.3 (supported, marginal), 4.1, 4.2 (partial); 5.1 half-done (5.1a done, 5.1b partial); 1.2 attempted, no result. The other 13 of the 23 are out of scope (see `05_roadmap.md`) |
 | Not in the hypotheses doc | 1.1a (added after the 1.1 confound was found) |
 
-Order of execution (git): 1.4 (11-29) -> 5.1a (11-30) -> 1.1 (11-30) -> 1.1a (12-01) -> 5.1b (12-01) -> 1.3 (12-02) -> 4.1, 4.2, 2.1 (12-03; 2.1's README written 12-15).
+Order of execution (git, then Kaggle log timestamps for the last three): 1.4 (11-29) -> 5.1a (11-30) -> 1.1 (11-30) -> 1.1a (12-01) -> 5.1b (12-01) -> 1.3 (12-02) -> 4.1, 4.2, 2.1 (12-03; 2.1's README written 12-15) -> **1.2 attempt (12-15, morning), 3.1 (12-15, afternoon), 3.3 (12-16)**; READMEs of 1.2, 3.1, 3.3 written 12-17.
 
 ---
 
@@ -199,11 +200,57 @@ RoBERTa: fp32 vs fp16 free (+0.01); NF4 -0.71 (not significant), FP4 -1.98 (sign
 
 ---
 
+## 3.1 · Retrieved deal-relevant context  (done, exploratory, hypothesis not supported) `notebooks/3_1` (README there)
+
+**Question.** Does text from outside the 500-word chunk (lead, retrieved deal sentences, random control, full document) fix role assignment, and is any gain content or length? **Design.** Qwen2.5-3B, **NF4 4-bit weights, fp16 compute, model-parallel**, Format B, 3 shots (same isolated shots in every arm; only the query gets context), 100 FOLD 5 docs. Oracle-span arm (5 conditions) and realistic arm (frozen 2.1 detector, isolated vs retrieved). `ALLOW_UNREGISTERED = True`: **not pre-registered**. Compute about 4.7 GPU-hours (derived).
+**Outcome.**
+
+| Result | Number |
+|---|---|
+| Oracle typed F1: isolated / lead / retrieved / random / full | 0.610 / 0.613 / 0.577 / 0.598 / 0.581 |
+| H3.1a retrieved - isolated | **-3.3 [-7.7, +1.1]** NOT SUPPORTED |
+| Realistic arm, retrieved - isolated | **-2.2 [-4.1, -0.4]** (0.198 vs 0.176), NOT SUPPORTED |
+| H3.1b retrieved - random | -2.1 [-5.1, +1.1] NOT SUPPORTED |
+| H3.1c retrieved - full | -0.4 [-5.7, +4.8], epsilon 5.2, token ratio 0.80: UNDECIDED (the 0.5 ratio is unreachable: shots dominate the prompt) |
+| Wrong-role errors vs isolated | lead -3, retrieved +34 [+14, +54], random +28, full +25 |
+| G1 facts | 61% of chunks are non-first; 12% of gold mentions after the first chunk; lead covers 81% of BUYING/ACQUIRED |
+| G0 probe | 512 to 7,880-token prompts served; 10,000 tokens OOM (peak 14.28 GiB) |
+
+**Verdicts.** H3.1a, H3.1b NOT SUPPORTED; H3.1c UNDECIDED. **Impact.** Closes the "more context" lever for this 3B set-up and suggests (derived) that extra text raises wrong-role errors while lowering abstention. Together with 2.1, the remaining failures are detection and abstention. **Caveats.** NF4 (F25: fp16 scores 6.5 points higher on the same prompts), one model, hand-written retriever, exploratory, parse failures 18-25% of oracle-arm chunks, `ctx_winner` field is not a result.
+
+---
+
+## 3.3 · Two-pass LLM, deal tuple first  (done, H3.3a marginal) `notebooks/3_3` (README there)
+
+**Question.** Does a document-level deal tuple (pass 1) written once and used as a hint (pass 2) improve mention labelling, and is the tuple itself accurate? **Design.** Qwen2.5-3B **fp16, data-parallel**, 3 shots in both passes, 100 FOLD 5 docs, frozen 2.1 detector. Retro CPU check; kill-switch T-gold - T0 on oracle spans; pass 1 (150 lead words + 3 best deal sentences, 3 shots); arms T0-s1 and T-pred.
+**Outcome.**
+
+| Result | Number |
+|---|---|
+| Retro tuple F1 (saved runs): Format A / Format B stage 1 / RoBERTa n=100 | 0.512 / 0.406 / 0.370; Format A - RoBERTa **+14.2 [+8.2, +20.5]** |
+| Kill-switch | T0 0.675, T-gold 0.742, bound **+6.7 [+2.3, +11.1]**: passed |
+| Pass 1 | tuple F1 **0.591 [0.545, 0.638]**, P 0.557, R 0.630, 0/100 parse failures, 187,106 prompt tokens |
+| H3.3a (stage-1 spans) | T0-s1 0.222 vs T-pred 0.250: **+2.8 [+0.0, +5.9]** SUPPORTED, marginal |
+| H3.3b | pass 1 minus Format A +7.9 [+2.3, +13.4], minus Format B +18.5 [+13.2, +24.1], minus RoBERTa n=100 +22.1 [+17.1, +27.3]: SUPPORTED |
+| H3.3c | gold name in tuple: 167/339 correct (49%); not in tuple: 27/135 (20%) |
+
+**Impact.** Moves the LLM-vs-encoder story from mentions to deals: with the right metric the LLM is ahead of a *small-data* RoBERTa, and a one-call tuple is the strongest deal source tested. The mention-level gain of the hint is small, capped by detector recall (0.618) and 869 spurious predictions. **Caveats.** RoBERTa comparator is n=100, not 2,270; 3.3's tuple metric is not 4.2's D1; lower bound of H3.3a is at the rounding edge and unrounded values were not saved; one deterministic 3B run; pass-2 shots carry gold tuples while queries carry predicted ones; the retro message "within 3 points" understates a +14.2 lead.
+
+---
+
+## 1.2 · LoRA-tuned LLM vs RoBERTa  (attempted, no result) `notebooks/1_2` (README there)
+
+**Question.** Does a LoRA-tuned LLM trained on the same 2,270 documents match RoBERTa on ACQUIRED and SELLING at much higher cost? **Design.** Qwen2.5-**1.5B**-Instruct, fp16 LoRA r16 on seven projections, Format C, effective batch 16, micro-batch 2, max length 2,560, one seed; fallback chain DDP mb2, DDP mb1, model-parallel mb2, model-parallel mb1.
+**Outcome.** Format C round-trip ceiling **1.000**. Smoke test (96 chunks, longest 1,835 tokens): three attempts OOM, **model-parallel mb1 passed** (6 steps, val loss 0.0507, ~825 tokens/s). Full run (5,674 chunks, longest 2,549 tokens): **four OOMs, no step**; `oom.json`: 1.44 GiB requested with 122 MiB free. No merge, inference, score or verdict. **The notebook pins `cecf5f1` (old worker); the 1.44 GiB equals fp32 logits of the longest sequence (derived); the length gate and time estimate were vacuous (BatchEncoding length bug).**
+**Impact.** No change to any verdict. Establishes that the Format C pipeline is lossless, the current worker's fixes are still untested on a GPU, and one full run needs about 4.9 h (derived) at the observed speed. **Caveats.** Do not cite as a LoRA result; 1.5B not 3B; see the README's next steps.
+
+---
+
 ## Cross-experiment dependencies
 
 `1.4` decision file (chosen format, sample ids, shot order) -> read by 1.1, 1.1a, 5.1b.
 `5.1a` runs -> read by 1.1 (reference), 1.1a, 5.1b (crossover).
 `1.1` runs/summary -> read by 1.1a, 5.1b.
 `1.1`, `1.3`, `1.4`, `1.1a`, `5.1a`, `5.1b` runs and results tables -> read by 4.1 and 4.2 (panel systems and G0 reference values in `prereg/4.1-4.2_panels.json`).
-`1.4` and `5.1a`/`5.1b` outputs -> read by 2.1; `2.1` frozen detector, dev ids and detector caches -> read by 3.1 and 3.3 (not yet run); `3.1` isolated oracle run -> read by 3.3 as its control.
+`1.4` and `5.1a`/`5.1b` outputs -> read by 2.1; `2.1` frozen detector, dev ids and detector caches -> read by 3.1 and 3.3 (both run); `3.1_summary.json` -> restored by 3.3 (3.3 re-ran its own fp16 `isolated` control because 3.1's run is NF4 model-parallel); `1.3` summary, RoBERTa n=2,270 runs and few-shot runs -> restored by 1.2.
 Each notebook restores these from committed `notebooks/<id>/workspace` on Kaggle; **push before cloning**.
